@@ -1,0 +1,57 @@
+{
+  "provenance": {
+    "source": "project-mvp",
+    "note": "Curated STRIDE templates for candidate threat generation. Not an official Microsoft knowledge base dump."
+  },
+  "categories": {
+    "Spoofing": {
+      "letter": "S",
+      "mitigations": [
+        "mutual authentication",
+        "strong device identity",
+        "credential and key protection"
+      ]
+    },
+    "Tampering": {
+      "letter": "T",
+      "mitigations": [
+        "message integrity protection",
+        "authenticated commands",
+        "secure update verification"
+      ]
+    },
+    "Repudiation": {
+      "letter": "R",
+      "mitigations": [
+        "security-relevant audit logging",
+        "integrity-protected logs",
+        "non-repudiation for privileged actions"
+      ]
+    },
+    "Information Disclosure": {
+      "letter": "I",
+      "mitigations": [
+        "encryption in transit",
+        "access control",
+        "sensitive-data minimization"
+      ]
+    },
+    "Denial of Service": {
+      "letter": "D",
+      "mitigations": [
+        "rate limiting",
+        "resource isolation",
+        "connection limits",
+        "watchdog and recovery"
+      ]
+    },
+    "Elevation of Privilege": {
+      "letter": "E",
+      "mitigations": [
+        "least privilege",
+        "authorization checks",
+        "isolation of privileged components"
+      ]
+    }
+  }
+}

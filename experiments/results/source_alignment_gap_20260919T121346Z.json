@@ -1,0 +1,678 @@
+{
+  "schema_version": "source_alignment_gap_v1",
+  "generated_at": "2026-09-19T12:13:46Z",
+  "architecture_coverage": {
+    "components": 6,
+    "interfaces": 4,
+    "datastores": 1,
+    "flows": 8,
+    "matched_components": 0,
+    "matched_interfaces": 3,
+    "matched_datastores": 1,
+    "matched_flows": 0,
+    "unmatched_components": 6,
+    "unmatched_interfaces": 1,
+    "unmatched_datastores": 0,
+    "unmatched_flows": 8,
+    "component_alignment_rate": 0.0,
+    "interface_alignment_rate": 0.75,
+    "datastore_alignment_rate": 1.0,
+    "flow_alignment_rate": 0.0,
+    "overall_entity_alignment_rate": 0.36363636363636365
+  },
+  "source_coverage": {
+    "components": 1,
+    "interfaces": 11,
+    "datastores": 1,
+    "flows": 1,
+    "matched_components": 0,
+    "matched_interfaces": 3,
+    "matched_datastores": 1,
+    "matched_flows": 0,
+    "unmatched_components": 1,
+    "unmatched_interfaces": 8,
+    "unmatched_datastores": 0,
+    "unmatched_flows": 1,
+    "component_alignment_rate": 0.0,
+    "interface_alignment_rate": 0.2727272727272727,
+    "datastore_alignment_rate": 1.0,
+    "flow_alignment_rate": 0.0,
+    "overall_entity_alignment_rate": 0.3076923076923077
+  },
+  "unmatched": [
+    {
+      "side": "architecture",
+      "kind": "component",
+      "entity_id": "Handler",
+      "name": "Sensor Handler",
+      "reason": "different_granularity",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "Handler",
+        "software component count differs across artifacts"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "component",
+      "entity_id": "JTAG",
+      "name": "JTAG Debug",
+      "reason": "different_granularity",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "JTAG",
+        "JTAG",
+        "same protocol already matched as another entity kind"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "component",
+      "entity_id": "MCU",
+      "name": "Gateway MCU",
+      "reason": "missing_in_other_artifact",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "MCU",
+        "name Gateway MCU not present on implementation"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "component",
+      "entity_id": "MQTT",
+      "name": "MQTT Service",
+      "reason": "different_granularity",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "MQTT",
+        "MQTT",
+        "same protocol already matched as another entity kind"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "component",
+      "entity_id": "UART",
+      "name": "UART Console",
+      "reason": "different_granularity",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "UART",
+        "UART",
+        "same protocol already matched as another entity kind"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "component",
+      "entity_id": "Update",
+      "name": "Firmware Update Manager",
+      "reason": "different_granularity",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "Update",
+        "software component count differs across artifacts"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "data_flow",
+      "entity_id": "flow_1",
+      "name": "MQTT",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "flow_1",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "data_flow",
+      "entity_id": "flow_2",
+      "name": "flow_2",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "flow_2",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "data_flow",
+      "entity_id": "flow_3",
+      "name": "SPI/I2C",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "flow_3",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "data_flow",
+      "entity_id": "flow_4",
+      "name": "Firmware Update",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "flow_4",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "data_flow",
+      "entity_id": "flow_5",
+      "name": "flow_5",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "flow_5",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "data_flow",
+      "entity_id": "flow_6",
+      "name": "flow_6",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "flow_6",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "data_flow",
+      "entity_id": "flow_7",
+      "name": "flow_7",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "flow_7",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "data_flow",
+      "entity_id": "flow_8",
+      "name": "flow_8",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "flow_8",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "architecture",
+      "kind": "interface",
+      "entity_id": "Update__interface",
+      "name": "Firmware Update Manager",
+      "reason": "insufficient_explicit_semantics",
+      "basis": "measured",
+      "evidence": [
+        "Update__interface",
+        "no protocol token"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "component",
+      "entity_id": "src_cmp_embedded_probe",
+      "name": "embedded_probe",
+      "reason": "different_granularity",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "src_cmp_embedded_probe",
+        "software component count differs across artifacts"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "data_flow",
+      "entity_id": "src_flow_flash",
+      "name": "src_flow_flash",
+      "reason": "unsupported_entity_type",
+      "basis": "measured",
+      "evidence": [
+        "src_flow_flash",
+        "Task 1.82 does not align data flows"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "interface",
+      "entity_id": "src_iface_dma",
+      "name": "DMA",
+      "reason": "missing_in_other_artifact",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "src_iface_dma",
+        "DMA",
+        "token absent from architecture"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "interface",
+      "entity_id": "src_iface_gpio",
+      "name": "GPIO",
+      "reason": "missing_in_other_artifact",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "src_iface_gpio",
+        "GPIO",
+        "token absent from architecture"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "interface",
+      "entity_id": "src_iface_i2c",
+      "name": "I2C",
+      "reason": "representation_mismatch",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "src_iface_i2c",
+        "I2C",
+        "protocol present on other artifact data flow"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "interface",
+      "entity_id": "src_iface_mmio",
+      "name": "MMIO",
+      "reason": "missing_in_other_artifact",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "src_iface_mmio",
+        "MMIO",
+        "token absent from architecture"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "interface",
+      "entity_id": "src_iface_network",
+      "name": "NETWORK",
+      "reason": "insufficient_explicit_semantics",
+      "basis": "measured",
+      "evidence": [
+        "src_iface_network",
+        "no protocol token"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "interface",
+      "entity_id": "src_iface_proto_http",
+      "name": "HTTP",
+      "reason": "missing_in_other_artifact",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "src_iface_proto_http",
+        "HTTP",
+        "token absent from architecture"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "interface",
+      "entity_id": "src_iface_proto_https",
+      "name": "HTTPS",
+      "reason": "missing_in_other_artifact",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "src_iface_proto_https",
+        "HTTPS",
+        "token absent from architecture"
+      ]
+    },
+    {
+      "side": "implementation",
+      "kind": "interface",
+      "entity_id": "src_iface_spi",
+      "name": "SPI",
+      "reason": "representation_mismatch",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": [
+        "src_iface_spi",
+        "SPI",
+        "protocol present on other artifact data flow"
+      ]
+    }
+  ],
+  "property_rows": [
+    {
+      "kind": "datastore",
+      "architecture_entity_id": "Flash",
+      "implementation_entity_id": "src_ds_flash",
+      "property_name": "encryption",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "JTAG__interface",
+      "implementation_entity_id": "src_iface_jtag",
+      "property_name": "protocol",
+      "architecture_value": "JTAG",
+      "implementation_value": "JTAG",
+      "known_architecture": true,
+      "known_source": true,
+      "comparable": true,
+      "observability": "no_drift_observable",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "JTAG__interface",
+      "implementation_entity_id": "src_iface_jtag",
+      "property_name": "type",
+      "architecture_value": "physical",
+      "implementation_value": "physical",
+      "known_architecture": true,
+      "known_source": true,
+      "comparable": true,
+      "observability": "no_drift_observable",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "JTAG__interface",
+      "implementation_entity_id": "src_iface_jtag",
+      "property_name": "authentication",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "JTAG__interface",
+      "implementation_entity_id": "src_iface_jtag",
+      "property_name": "encryption",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "JTAG__interface",
+      "implementation_entity_id": "src_iface_jtag",
+      "property_name": "exposure",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "property_name": "protocol",
+      "architecture_value": "MQTT",
+      "implementation_value": "MQTT",
+      "known_architecture": true,
+      "known_source": true,
+      "comparable": true,
+      "observability": "no_drift_observable",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "property_name": "type",
+      "architecture_value": "network",
+      "implementation_value": "network",
+      "known_architecture": true,
+      "known_source": true,
+      "comparable": true,
+      "observability": "no_drift_observable",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "property_name": "authentication",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "property_name": "encryption",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "property_name": "exposure",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "UART__interface",
+      "implementation_entity_id": "src_iface_uart",
+      "property_name": "protocol",
+      "architecture_value": "UART",
+      "implementation_value": "UART",
+      "known_architecture": true,
+      "known_source": true,
+      "comparable": true,
+      "observability": "no_drift_observable",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "UART__interface",
+      "implementation_entity_id": "src_iface_uart",
+      "property_name": "type",
+      "architecture_value": "physical",
+      "implementation_value": "physical",
+      "known_architecture": true,
+      "known_source": true,
+      "comparable": true,
+      "observability": "no_drift_observable",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "UART__interface",
+      "implementation_entity_id": "src_iface_uart",
+      "property_name": "authentication",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "UART__interface",
+      "implementation_entity_id": "src_iface_uart",
+      "property_name": "encryption",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    },
+    {
+      "kind": "interface",
+      "architecture_entity_id": "UART__interface",
+      "implementation_entity_id": "src_iface_uart",
+      "property_name": "exposure",
+      "architecture_value": "unknown",
+      "implementation_value": "unknown",
+      "known_architecture": false,
+      "known_source": false,
+      "comparable": false,
+      "observability": "unknown_both",
+      "basis": "measured"
+    }
+  ],
+  "property_totals": {
+    "known_architecture_only": 0,
+    "known_source_only": 0,
+    "known_both": 6,
+    "unknown_both": 10,
+    "contradiction_capable_pairs": 6,
+    "comparable_property_pairs": 6,
+    "unknown_property_pairs": 10,
+    "unmatched_entity_properties": 52
+  },
+  "drift_findings": 0,
+  "gateway_matched": [
+    "Flash",
+    "JTAG",
+    "MQTT",
+    "UART"
+  ],
+  "synthetic_cases": [
+    {
+      "case_id": "A",
+      "expected": "normalized_name",
+      "actual_methods": [
+        "normalized_name"
+      ],
+      "unmatched_reasons": [],
+      "passed": true,
+      "notes": "Same protocol, different IDs/types, same normalized name."
+    },
+    {
+      "case_id": "B",
+      "expected": "protocol_type",
+      "actual_methods": [
+        "protocol_type"
+      ],
+      "unmatched_reasons": [],
+      "passed": true,
+      "notes": "Same protocol/type, different names."
+    },
+    {
+      "case_id": "C",
+      "expected": "storage_semantics",
+      "actual_methods": [
+        "storage_semantics"
+      ],
+      "unmatched_reasons": [],
+      "passed": true,
+      "notes": "Flash storage semantics with different IDs/names."
+    },
+    {
+      "case_id": "D",
+      "expected": "ambiguous",
+      "actual_methods": [],
+      "unmatched_reasons": [
+        "ambiguous"
+      ],
+      "passed": true,
+      "notes": "Two equal HTTPS candidates remain unmatched."
+    },
+    {
+      "case_id": "E",
+      "expected": "missing_in_other_artifact",
+      "actual_methods": [],
+      "unmatched_reasons": [
+        "missing_in_other_artifact"
+      ],
+      "passed": true,
+      "notes": "Entity absent from the other artifact."
+    },
+    {
+      "case_id": "F",
+      "expected": "missing_in_other_artifact",
+      "actual_methods": [],
+      "unmatched_reasons": [
+        "missing_in_other_artifact"
+      ],
+      "passed": true,
+      "notes": "Entity absent from the other artifact."
+    }
+  ],
+  "research_answers": [
+    {
+      "question": "RQ1",
+      "answer": "Architecture C+I+DS alignment rate=0.36363636363636365; source C+I+DS alignment rate=0.3076923076923077.",
+      "basis": "measured"
+    },
+    {
+      "question": "RQ2",
+      "answer": "Representation/granularity unmatched entity IDs=['Handler', 'JTAG', 'MQTT', 'UART', 'Update', 'src_cmp_embedded_probe', 'src_iface_i2c', 'src_iface_spi'].",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "question": "RQ3",
+      "answer": "Missing-in-other-artifact entity IDs=['MCU', 'src_iface_dma', 'src_iface_gpio', 'src_iface_mmio', 'src_iface_proto_http', 'src_iface_proto_https'].",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "question": "RQ4",
+      "answer": "Comparable matched property fraction=0.375 (6/16).",
+      "basis": "measured"
+    },
+    {
+      "question": "RQ5",
+      "answer": "comparable_property_pairs=6; Task 1.82 drift findings=0; unknown_property_pairs=10; unmatched_entity_properties=52.",
+      "basis": "measured"
+    }
+  ],
+  "repeatable": true,
+  "notes": [
+    "Deterministic alignment is intentionally conservative.",
+    "Unmatched entities and UNKNOWN properties reduce drift observability, but they are not themselves evidence of insecurity.",
+    "Flows are outside Task 1.82 matching (unsupported_entity_type).",
+    "HTTP/HTTPS cannot align to MQTT; that is an alignment limitation, not a vulnerability.",
+    "This evaluation does not change matching rules and does not compute a quality score."
+  ]
+}

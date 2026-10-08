@@ -1,0 +1,46 @@
+{
+  "case_id": "F",
+  "expected_findings": 0,
+  "property_name": "encryption",
+  "architecture": {
+    "interfaces": [
+      {
+        "id": "TLS__interface",
+        "name": "edge",
+        "protocol": "HTTPS",
+        "encrypted": "enabled",
+        "authenticated": "unknown"
+      }
+    ]
+  },
+  "implementation": {
+    "interfaces": [
+      {
+        "id": "src_tls_a",
+        "name": "sock0",
+        "protocol": null,
+        "encrypted": "disabled",
+        "authenticated": "unknown"
+      },
+      {
+        "id": "src_tls_b",
+        "name": "sock1",
+        "protocol": null,
+        "encrypted": "disabled",
+        "authenticated": "unknown"
+      }
+    ]
+  },
+  "identity_bindings": [
+    {
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls_a",
+      "implementation_kind": "interface"
+    },
+    {
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls_b",
+      "implementation_kind": "interface"
+    }
+  ]
+}

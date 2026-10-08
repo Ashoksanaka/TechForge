@@ -1,0 +1,166 @@
+{
+  "schema_version": "identity_binding_project_integration_v1",
+  "task": "1.98",
+  "timestamp": "2026-09-19T18:32:00Z",
+  "workflow_path": [
+    "architecture mermaid",
+    "ConfigurationArtifact interfaces + identity_bindings",
+    "findings_for_models \u2192 align_and_compare overlay",
+    "existing compare_drift",
+    "DriftFindingView / ProjectAnalyzeResponse"
+  ],
+  "request_contract": [
+    "identity_bindings remain on ConfigurationArtifact",
+    "empty/absent bindings keep exact-ID compare_drift",
+    "no second IdentityBinding schema"
+  ],
+  "no_binding_control": {
+    "case_id": "no_binding",
+    "finding_count": 0,
+    "identity_binding_id": null,
+    "passed": true,
+    "detail": "Handler unmatched without binding"
+  },
+  "valid_binding_case": {
+    "case_id": "valid_binding",
+    "finding_count": 1,
+    "identity_binding_id": "cfg_bind_Handler__interface_handle_request__interface_interface",
+    "passed": true,
+    "detail": "Handler__interface \u2194 handle_request__interface encryption enabled vs disabled"
+  },
+  "unresolved_cases": [
+    {
+      "case_id": "unresolved_impl",
+      "finding_count": 0,
+      "identity_binding_id": null,
+      "passed": true,
+      "detail": "missing impl"
+    },
+    {
+      "case_id": "unresolved_arch",
+      "finding_count": 0,
+      "identity_binding_id": null,
+      "passed": true,
+      "detail": "missing arch"
+    }
+  ],
+  "ambiguous_cases": [
+    {
+      "case_id": "one_to_many",
+      "finding_count": 0,
+      "identity_binding_id": null,
+      "passed": true,
+      "detail": "1:n"
+    },
+    {
+      "case_id": "many_to_one",
+      "finding_count": 0,
+      "identity_binding_id": null,
+      "passed": true,
+      "detail": "n:1"
+    }
+  ],
+  "conflicting_cases": [
+    {
+      "case_id": "conflicting_l1",
+      "finding_count": 2,
+      "identity_binding_id": null,
+      "passed": true,
+      "detail": "L1 App__interface preserved; identity_binding_id null"
+    }
+  ],
+  "unknown_safety": [
+    {
+      "case_id": "known_unknown",
+      "finding_count": 0,
+      "identity_binding_id": null,
+      "passed": true,
+      "detail": "known expected / unknown observed"
+    },
+    {
+      "case_id": "unknown_expected",
+      "finding_count": 0,
+      "identity_binding_id": null,
+      "passed": true,
+      "detail": "unknown expected / known observed"
+    },
+    {
+      "case_id": "match",
+      "finding_count": 0,
+      "identity_binding_id": null,
+      "passed": true,
+      "detail": "matching encryption"
+    }
+  ],
+  "provenance": {
+    "architecture_entity_id": "Handler__interface",
+    "implementation_entity_id": "handle_request__interface",
+    "identity_binding_id": "cfg_bind_Handler__interface_handle_request__interface_interface",
+    "architecture_evidence_id": "ev_1",
+    "implementation_evidence_id": "cfg_interface_handle_request__interface",
+    "identity_binding_evidence_ids": [
+      "cfg_bind_ev_cfg_bind_Handler__interface_handle_request__interface_interface"
+    ],
+    "complete": true
+  },
+  "attack_model_isolation": {
+    "handler_threats_without": 12,
+    "handler_threats_with_binding": 12,
+    "handler_same": true,
+    "gateway_threats_without": 58,
+    "gateway_threats_with_unresolved_binding": 58,
+    "gateway_same": true,
+    "gateway_surfaces_same": true,
+    "freeze": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "freeze_passed": true
+  },
+  "gateway_baseline": {
+    "l1_l2": [
+      "Flash",
+      "JTAG",
+      "MQTT",
+      "UART"
+    ],
+    "l3_accepted": 0,
+    "drift": 0,
+    "freeze": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "freeze_passed": true
+  },
+  "frontend": [
+    "Drift Detection optional configuration JSON posts identity_bindings",
+    "Analyze Project reuses Observed Configuration JSON",
+    "empty JSON/bindings keeps mermaid-only Detect Drift"
+  ],
+  "persistence": [
+    "old_record_loads=True",
+    "new_finding_has_binding_id=True"
+  ],
+  "regression": {
+    "align_canonical_models_unbound": true,
+    "freeze_passed": true,
+    "no_binding_findings": true
+  },
+  "repeatable": true,
+  "notes": [
+    "Capability is configuration-declared correspondence, not inference.",
+    "compare_drift semantics are unchanged."
+  ]
+}

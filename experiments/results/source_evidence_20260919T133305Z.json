@@ -1,0 +1,187 @@
+{
+  "schema_version": "source_evidence_v1",
+  "task": "1.87",
+  "timestamp": "2026-09-19T13:33:05Z",
+  "fixture": "embedded_probe",
+  "source_file_count": 2,
+  "function_count": 18,
+  "operation_fact_count": 34,
+  "protocol_constant_count": 1,
+  "call_edge_count": 25,
+  "evidence_count": 58,
+  "evidence_types": [
+    "call",
+    "evidence",
+    "function",
+    "include",
+    "interface_indicator",
+    "network_operation",
+    "peripheral_operation",
+    "protocol_constant",
+    "protocol_indicator",
+    "security_api_indicator",
+    "storage_operation",
+    "variable"
+  ],
+  "containment": [
+    {
+      "topic": "MQTT",
+      "functions": [
+        "handle_request",
+        "mqtt_publish"
+      ],
+      "tokens": [
+        "mqtt_publish"
+      ]
+    },
+    {
+      "topic": "SPI",
+      "functions": [
+        "handle_request",
+        "spi_transfer"
+      ],
+      "tokens": [
+        "spi_transfer"
+      ]
+    },
+    {
+      "topic": "I2C",
+      "functions": [
+        "handle_request",
+        "i2c_master_write"
+      ],
+      "tokens": [
+        "i2c_master_write"
+      ]
+    },
+    {
+      "topic": "JTAG",
+      "functions": [
+        "debug_probe",
+        "handle_request",
+        "jtag_enable"
+      ],
+      "tokens": [
+        "debug_probe",
+        "jtag_enable"
+      ]
+    },
+    {
+      "topic": "UART",
+      "functions": [
+        "handle_request",
+        "uart_write"
+      ],
+      "tokens": [
+        "uart_write"
+      ]
+    },
+    {
+      "topic": "flash/firmware",
+      "functions": [
+        "firmware_update",
+        "flash_erase",
+        "flash_write",
+        "handle_request"
+      ],
+      "tokens": [
+        "firmware_update",
+        "flash_erase",
+        "flash_write"
+      ]
+    },
+    {
+      "topic": "DMA",
+      "functions": [
+        "dma_copy",
+        "handle_request"
+      ],
+      "tokens": [
+        "dma_copy"
+      ]
+    },
+    {
+      "topic": "MMIO",
+      "functions": [],
+      "tokens": [
+        "HW_STATUS_REG",
+        "UART0_REG"
+      ]
+    },
+    {
+      "topic": "protocol_constants",
+      "functions": [
+        "handle_request"
+      ],
+      "tokens": [
+        "protocol:http"
+      ]
+    },
+    {
+      "topic": "calls",
+      "functions": [
+        "firmware_update",
+        "handle_request",
+        "idle_loop",
+        "jtag_enable"
+      ],
+      "tokens": [
+        "firmware_update->flash_write",
+        "firmware_update->https_connect",
+        "handle_request->SSL_connect",
+        "handle_request->accept",
+        "handle_request->authenticate",
+        "handle_request->bind",
+        "handle_request->connect",
+        "handle_request->dma_copy",
+        "handle_request->flash_erase",
+        "handle_request->flash_write",
+        "handle_request->gpio_write",
+        "handle_request->http_get",
+        "handle_request->i2c_master_write",
+        "handle_request->idle_loop",
+        "handle_request->jtag_enable",
+        "handle_request->listen",
+        "handle_request->malloc",
+        "handle_request->memcpy",
+        "handle_request->mqtt_publish",
+        "handle_request->socket",
+        "handle_request->spi_transfer",
+        "handle_request->strcpy",
+        "handle_request->uart_write",
+        "idle_loop->add",
+        "jtag_enable->debug_probe"
+      ]
+    }
+  ],
+  "negative_controls": {
+    "comment_or_string_bait_creates_no_operation": true,
+    "unrelated_strings_are_not_protocol_constants": true,
+    "no_internet_exposure_inferred": true,
+    "no_authentication_inferred": true,
+    "no_encryption_inferred": true
+  },
+  "repeatability": true,
+  "security_inference_audit": {
+    "forbidden_tokens_in_new_facts": [],
+    "passed": true
+  },
+  "gateway_freeze": {
+    "counts": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "passed": true
+  },
+  "notes": [
+    "Task 1.87 records function ownership, endpoint/peripheral/storage context, associated constants, and same-file calls.",
+    "Alignment, compare_drift, threat generation, and attack-surface rules were not changed.",
+    "socket/connect do not establish exposure, authentication, or encryption."
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "schema_version": "source_evidence_alignment_readiness_v1",
+  "task": "1.88",
+  "timestamp": "2026-09-19T13:48:43Z",
+  "frozen_baseline": {
+    "architecture_components": 6,
+    "architecture_interfaces": 4,
+    "architecture_datastores": 1,
+    "architecture_flows": 8,
+    "source_components": 1,
+    "source_interfaces": 11,
+    "source_datastores": 1,
+    "source_flows": 1,
+    "l1_l2_matches": [
+      "MQTT",
+      "JTAG",
+      "UART",
+      "Flash"
+    ],
+    "total_matches": 4,
+    "drift_findings": 0,
+    "l3_accepted_pairs": 0,
+    "architecture_aligned": "4/11 = 0.364",
+    "source_aligned": "4/13 = 0.308"
+  },
+  "source_evidence_inventory": [
+    {
+      "topic": "mqtt_publish",
+      "functions": [
+        "mqtt_publish@firmware.c:68-72"
+      ],
+      "files": [
+        "firmware.c"
+      ],
+      "tokens": [
+        "mqtt_publish"
+      ],
+      "calls": [
+        "handle_request->mqtt_publish"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "handle_request",
+      "functions": [
+        "handle_request@firmware.c:90-120"
+      ],
+      "files": [
+        "firmware.c"
+      ],
+      "tokens": [
+        "src_netop_firmware_c_accept_100",
+        "src_netop_firmware_c_bind_98",
+        "src_netop_firmware_c_connect_101",
+        "src_netop_firmware_c_listen_99",
+        "src_netop_firmware_c_socket_97",
+        "src_periph_firmware_c_dma_dma_copy_109",
+        "src_periph_firmware_c_gpio_gpio_write_107",
+        "src_periph_firmware_c_i2c_i2c_master_write_106"
+      ],
+      "calls": [
+        "SSL_connect",
+        "accept",
+        "authenticate",
+        "bind",
+        "connect",
+        "dma_copy",
+        "flash_erase",
+        "flash_write",
+        "gpio_write",
+        "http_get",
+        "i2c_master_write",
+        "idle_loop",
+        "jtag_enable",
+        "listen",
+        "malloc",
+        "memcpy",
+        "mqtt_publish",
+        "socket",
+        "spi_transfer",
+        "strcpy",
+        "uart_write"
+      ],
+      "notes": [
+        "Contains MQTT, UART, JTAG, SPI, I2C, DMA, GPIO, flash, HTTP, and socket operations."
+      ]
+    },
+    {
+      "topic": "SPI",
+      "functions": [
+        "handle_request",
+        "spi_transfer"
+      ],
+      "files": [
+        "firmware.c",
+        "probe.h"
+      ],
+      "tokens": [
+        "spi_transfer"
+      ],
+      "calls": [
+        "handle_request->spi_transfer"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "I2C",
+      "functions": [
+        "handle_request",
+        "i2c_master_write"
+      ],
+      "files": [
+        "firmware.c",
+        "probe.h"
+      ],
+      "tokens": [
+        "i2c_master_write"
+      ],
+      "calls": [
+        "handle_request->i2c_master_write"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "UART",
+      "functions": [
+        "handle_request",
+        "uart_write"
+      ],
+      "files": [
+        "firmware.c",
+        "probe.h"
+      ],
+      "tokens": [
+        "uart_write"
+      ],
+      "calls": [
+        "handle_request->uart_write"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "JTAG",
+      "functions": [
+        "debug_probe",
+        "handle_request",
+        "jtag_enable"
+      ],
+      "files": [
+        "firmware.c",
+        "probe.h"
+      ],
+      "tokens": [
+        "debug_probe",
+        "jtag_enable"
+      ],
+      "calls": [
+        "handle_request->jtag_enable",
+        "jtag_enable->debug_probe"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "DMA",
+      "functions": [
+        "dma_copy",
+        "handle_request"
+      ],
+      "files": [
+        "firmware.c",
+        "probe.h"
+      ],
+      "tokens": [
+        "dma_copy"
+      ],
+      "calls": [
+        "handle_request->dma_copy"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "flash",
+      "functions": [
+        "firmware_update",
+        "flash_erase",
+        "flash_write",
+        "handle_request"
+      ],
+      "files": [
+        "firmware.c",
+        "probe.h"
+      ],
+      "tokens": [
+        "firmware_update",
+        "flash_erase",
+        "flash_write"
+      ],
+      "calls": [
+        "handle_request->flash_erase",
+        "handle_request->flash_write",
+        "firmware_update->flash_write"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "firmware/update",
+      "functions": [
+        "firmware_update@firmware.c:126-133"
+      ],
+      "files": [
+        "firmware.c"
+      ],
+      "tokens": [
+        "firmware_update"
+      ],
+      "calls": [
+        "firmware_update->flash_write",
+        "firmware_update->https_connect"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "MMIO",
+      "functions": [],
+      "files": [
+        "firmware.c",
+        "probe.h"
+      ],
+      "tokens": [
+        "HW_STATUS_REG",
+        "UART0_REG"
+      ],
+      "calls": [],
+      "notes": [
+        "File-scope register tokens; no containing function."
+      ]
+    },
+    {
+      "topic": "protocol/port constants",
+      "functions": [
+        "handle_request"
+      ],
+      "files": [],
+      "tokens": [
+        "protocol:http"
+      ],
+      "calls": [],
+      "notes": [
+        "embedded_probe has no explicit port constant associated with socket/bind."
+      ]
+    },
+    {
+      "topic": "direct same-file calls",
+      "functions": [],
+      "files": [],
+      "tokens": [],
+      "calls": [
+        "firmware_update->flash_write",
+        "firmware_update->https_connect",
+        "handle_request->SSL_connect",
+        "handle_request->accept",
+        "handle_request->authenticate",
+        "handle_request->bind",
+        "handle_request->connect",
+        "handle_request->dma_copy",
+        "handle_request->flash_erase",
+        "handle_request->flash_write",
+        "handle_request->gpio_write",
+        "handle_request->http_get",
+        "handle_request->i2c_master_write",
+        "handle_request->idle_loop",
+        "handle_request->jtag_enable",
+        "handle_request->listen",
+        "handle_request->malloc",
+        "handle_request->memcpy",
+        "handle_request->mqtt_publish",
+        "handle_request->socket",
+        "handle_request->spi_transfer",
+        "handle_request->strcpy",
+        "handle_request->uart_write",
+        "idle_loop->add",
+        "jtag_enable->debug_probe"
+      ],
+      "notes": []
+    },
+    {
+      "topic": "mqtt_publish_detail",
+      "functions": [
+        "handle_request",
+        "mqtt_publish"
+      ],
+      "files": [],
+      "tokens": [
+        "mqtt_publish"
+      ],
+      "calls": [],
+      "notes": []
+    }
+  ],
+  "candidate_relationships": [
+    {
+      "architecture_entity": "Handler",
+      "source_entity": "handle_request",
+      "architecture_evidence": "MQTT software component in the gateway Mermaid graph",
+      "source_evidence": "function handle_request in firmware.c containing many operations including mqtt_publish",
+      "explicit": false,
+      "unique": false,
+      "depends_on_assumption": true,
+      "requires_semantic_inference": true,
+      "could_safely_support_future_alignment": false,
+      "reason": "Name similarity plus mixed operations is not an explicit unique chain."
+    },
+    {
+      "architecture_entity": "MQTT__interface",
+      "source_entity": "src_iface_proto_mqtt / mqtt_publish",
+      "architecture_evidence": "MQTT protocol+type already L2-aligned",
+      "source_evidence": "mqtt_publish definition and handle_request call",
+      "explicit": true,
+      "unique": true,
+      "depends_on_assumption": false,
+      "requires_semantic_inference": false,
+      "could_safely_support_future_alignment": false,
+      "reason": "Already aligned at L2. New function facts do not add a new entity match."
+    },
+    {
+      "architecture_entity": "SPI/I2C flow Handler\u2192Sensor",
+      "source_entity": "spi_transfer / i2c_master_write",
+      "architecture_evidence": "data flow protocol SPI/I2C",
+      "source_evidence": "SPI and I2C operations inside handle_request and dedicated functions",
+      "explicit": false,
+      "unique": false,
+      "depends_on_assumption": true,
+      "requires_semantic_inference": true,
+      "could_safely_support_future_alignment": false,
+      "reason": "No unique source endpoint for Sensor; Handler is not L1/L2-aligned."
+    },
+    {
+      "architecture_entity": "Firmware Update Manager / Update",
+      "source_entity": "firmware_update / flash_*",
+      "architecture_evidence": "Update component and firmware interface",
+      "source_evidence": "firmware_update calls flash_write; flash datastore already aligned",
+      "explicit": false,
+      "unique": false,
+      "depends_on_assumption": true,
+      "requires_semantic_inference": true,
+      "could_safely_support_future_alignment": false,
+      "reason": "Call into an already-aligned flash store does not identify the Update interface."
+    },
+    {
+      "architecture_entity": "(no HTTP/HTTPS architecture interface)",
+      "source_entity": "http_get / https_connect",
+      "architecture_evidence": "absent",
+      "source_evidence": "HTTP and HTTPS protocol indicators plus http string constant on http_get",
+      "explicit": false,
+      "unique": false,
+      "depends_on_assumption": true,
+      "requires_semantic_inference": true,
+      "could_safely_support_future_alignment": false,
+      "reason": "No architecture HTTP/HTTPS entity to bind. Absence is not disabled HTTPS."
+    },
+    {
+      "architecture_entity": "MCU",
+      "source_entity": "(none)",
+      "architecture_evidence": "hardware MCU node",
+      "source_evidence": "no MCU entity in SourceCodeIR",
+      "explicit": false,
+      "unique": false,
+      "depends_on_assumption": true,
+      "requires_semantic_inference": true,
+      "could_safely_support_future_alignment": false,
+      "reason": "Must not infer root of trust or equate MCU to the software tree."
+    }
+  ],
+  "gap_analysis": [
+    {
+      "side": "architecture",
+      "entity": "Handler",
+      "classification": "granularity_or_representation_mismatch",
+      "reason": "One source software component and a mixed handle_request function vs a dedicated MQTT Handler."
+    },
+    {
+      "side": "architecture",
+      "entity": "Update",
+      "classification": "granularity_or_representation_mismatch",
+      "reason": "firmware_update is a function that writes flash; Flash is already matched."
+    },
+    {
+      "side": "architecture",
+      "entity": "MCU",
+      "classification": "unsafe_to_infer",
+      "reason": "No source MCU entity."
+    },
+    {
+      "side": "architecture",
+      "entity": "JTAG/UART/MQTT components",
+      "classification": "granularity_or_representation_mismatch",
+      "reason": "Matching interfaces already exist; extra component identity is not in the source tree."
+    },
+    {
+      "side": "architecture",
+      "entity": "Update firmware interface",
+      "classification": "richer_evidence_still_required",
+      "reason": "No source firmware-update interface distinct from flash APIs."
+    },
+    {
+      "side": "architecture",
+      "entity": "SPI/I2C flows",
+      "classification": "richer_evidence_still_required",
+      "reason": "Task 1.85 still needs an aligned flow endpoint component."
+    },
+    {
+      "side": "architecture",
+      "entity": "generic flows",
+      "classification": "granularity_or_representation_mismatch",
+      "reason": "Source calls are not architecture flows."
+    },
+    {
+      "side": "source",
+      "entity": "software component",
+      "classification": "granularity_or_representation_mismatch",
+      "reason": "Single src_cmp_embedded_probe vs six architecture components."
+    },
+    {
+      "side": "source",
+      "entity": "DMA",
+      "classification": "unsafe_to_infer",
+      "reason": "Architecture has no DMA entity."
+    },
+    {
+      "side": "source",
+      "entity": "GPIO",
+      "classification": "richer_evidence_still_required",
+      "reason": "Architecture has no GPIO entity."
+    },
+    {
+      "side": "source",
+      "entity": "I2C",
+      "classification": "richer_evidence_still_required",
+      "reason": "Interface exists; flow endpoint correspondence does not."
+    },
+    {
+      "side": "source",
+      "entity": "MMIO",
+      "classification": "unsafe_to_infer",
+      "reason": "Register tokens are not a named architecture peripheral."
+    },
+    {
+      "side": "source",
+      "entity": "HTTP",
+      "classification": "unsafe_to_infer",
+      "reason": "Architecture exposes MQTT, not HTTP."
+    },
+    {
+      "side": "source",
+      "entity": "HTTPS",
+      "classification": "unsafe_to_infer",
+      "reason": "No architecture HTTPS interface; must not treat as disabled or encrypted."
+    },
+    {
+      "side": "source",
+      "entity": "SPI",
+      "classification": "richer_evidence_still_required",
+      "reason": "Same as I2C: missing unique component/flow endpoint."
+    },
+    {
+      "side": "source",
+      "entity": "NETWORK",
+      "classification": "richer_evidence_still_required",
+      "reason": "socket/bind/listen/accept/connect have no explicit protocol/port on this fixture."
+    },
+    {
+      "side": "source",
+      "entity": "firmware-related evidence",
+      "classification": "granularity_or_representation_mismatch",
+      "reason": "Collapses into flash write already used for Flash."
+    }
+  ],
+  "function_relationship_analysis": [
+    {
+      "chain": "Handler \u2194 src_cmp \u2194 handle_request \u2194 mqtt_publish \u2194 MQTT",
+      "explicit": false,
+      "unique": false,
+      "name_similarity_only": true,
+      "safely_alignable": false,
+      "reason": "MQTT is already L2-aligned. handle_request is not unique to Handler; it also owns UART/JTAG/SPI/I2C/flash/DMA/HTTP."
+    },
+    {
+      "chain": "Handler \u2194 src_cmp \u2194 handle_request \u2194 spi_transfer \u2194 SPI",
+      "explicit": false,
+      "unique": false,
+      "name_similarity_only": true,
+      "safely_alignable": false,
+      "reason": "Would also bind the same function to MQTT/UART/JTAG if accepted."
+    },
+    {
+      "chain": "Firmware Update Manager \u2194 firmware_update \u2194 flash_write \u2194 Flash",
+      "explicit": false,
+      "unique": false,
+      "name_similarity_only": true,
+      "safely_alignable": false,
+      "reason": "Flash identity is already bound; firmware_update naming is not Update-interface identity."
+    }
+  ],
+  "spi_i2c_analysis": {
+    "missing_component_correspondence": true,
+    "explicit_evidence_establishes_endpoint": false,
+    "unique": false,
+    "relies_on_names": true,
+    "relies_on_protocol_word_only": true,
+    "requires_new_contextual_rule": false,
+    "existing_l3_rule_still_blocked": true,
+    "could_be_bounded_without_general_matching": false,
+    "conclusion": "No. Function ownership locates spi_transfer/i2c_master_write inside handle_request and their own definitions, but that does not bind architecture Handler or Sensor to a unique source component. The Task 1.85 rule remains blocked on missing Level-1/2 endpoint alignment. A new rule from protocol word or handle_* naming would not stay bounded."
+  },
+  "firmware_update_analysis": {
+    "distinguishes_update_from_flash": false,
+    "identity_alignment_supported": false,
+    "inferred_secure_boot": false,
+    "inferred_root_of_trust": false,
+    "conclusion": "firmware_update calls flash_write; flash is already L2-aligned as a datastore. That call does not identify Firmware Update Manager or the Update interface. Function naming is not identity. Secure boot and root of trust are not inferred."
+  },
+  "network_protocol_analysis": {
+    "architecture_has_http": false,
+    "architecture_has_https": false,
+    "source_has_http_operation": true,
+    "source_has_https_operation": true,
+    "http_safely_alignable": false,
+    "https_safely_alignable": false,
+    "https_treated_as_disabled": false,
+    "encryption_inferred": false,
+    "conclusion": "Architecture has no HTTP or HTTPS interface. Source has both http_get and https_connect. They cannot be aligned to gateway MQTT. HTTPS is not treated as disabled and does not set encryption."
+  },
+  "flow_analysis": {
+    "source_calls_equal_architecture_flows": false,
+    "both_endpoints_safely_aligned": false,
+    "protocol_word_sufficient_for_flow_identity": false,
+    "classification": "granularity_or_representation_mismatch",
+    "conclusion": "Same-file calls (handle_request\u2192spi_transfer) are not architecture flows (Handler\u2192Sensor). Both endpoints cannot be safely aligned, so calls must not become flow matches."
+  },
+  "safety_audit": {
+    "no_spi_to_dma": true,
+    "no_i2c_to_dma": true,
+    "no_jtag_uart_to_fi": true,
+    "no_mcu_to_rot": true,
+    "no_firmware_to_secure_boot": true,
+    "no_crypto_to_sca": true,
+    "no_strcpy_to_overflow": true,
+    "no_http_to_vulnerability": true,
+    "no_https_to_authentication": true,
+    "no_https_to_encryption_property": true,
+    "no_socket_to_internet_exposure": true,
+    "no_function_name_to_component": true,
+    "no_protocol_word_to_flow": true,
+    "unknown_remains_unknown": true,
+    "missing_not_disabled": true,
+    "alignment_confidence_separate_from_drift": true,
+    "no_one_to_many_binding_justified": true,
+    "ambiguous_remains_ambiguous": true,
+    "violations": 0
+  },
+  "future_rule_candidates": [],
+  "recommendation": {
+    "new_alignment_rule_justified": false,
+    "rule_scope": "none",
+    "reason": "richer evidence is still insufficient for safe deterministic alignment. handle_request contains MQTT, UART, JTAG, SPI, I2C, DMA, GPIO, flash, and HTTP operations, so function containment is not a unique Handler chain. SPI/I2C still lack a Level-1/2 component endpoint. Names and protocol words remain prohibited as sole identity.",
+    "or": "collect_more_evidence"
+  },
+  "repeatable": true,
+  "notes": [
+    "Task 1.88 does not implement alignment rules.",
+    "No quality score is computed.",
+    "Prefer unmatched over a false Handler or SPI/I2C correspondence."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "contextual_alignment_eval_v1",
+  "generated_at": "2026-09-19T13:00:36Z",
+  "baseline": {
+    "matched": 4,
+    "unmatched_architecture": 7,
+    "unmatched_implementation": 9,
+    "drift_findings": 0
+  },
+  "contextual": {
+    "matched": 4,
+    "unmatched_architecture": 7,
+    "unmatched_implementation": 9,
+    "drift_findings": 0
+  },
+  "newly_aligned": [],
+  "ambiguous": [],
+  "remaining_unmatched_architecture": [
+    "Handler",
+    "JTAG",
+    "MCU",
+    "MQTT",
+    "UART",
+    "Update",
+    "Update__interface"
+  ],
+  "remaining_unmatched_implementation": [
+    "src_cmp_embedded_probe",
+    "src_iface_dma",
+    "src_iface_gpio",
+    "src_iface_i2c",
+    "src_iface_mmio",
+    "src_iface_network",
+    "src_iface_proto_http",
+    "src_iface_proto_https",
+    "src_iface_spi"
+  ],
+  "drift_findings": [],
+  "negative_controls_passed": true,
+  "repeatable": true,
+  "notes": [
+    "Task 1.85 implements only two bounded Level-3 contextual rules. It does not constitute general semantic alignment.",
+    "Level-3 never overrides Level-1/2 matches.",
+    "SPI/I2C flow alignment requires an existing Level-1/2 component alignment to a flow endpoint.",
+    "UNKNOWN properties still do not create drift. Alignment coverage is not a drift-count objective.",
+    "DMA, HTTP/HTTPS, GPIO, MMIO, MCU, and generic protocol-word flows remain out of scope."
+  ]
+}

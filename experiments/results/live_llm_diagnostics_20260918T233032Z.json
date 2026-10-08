@@ -1,0 +1,3079 @@
+{
+  "schema_version": "live_llm_diagnostics_v1",
+  "source_artifact": "experiments/results/live_llm_pilot_20260918T233032Z.json",
+  "scenarios": [
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "control": {
+        "arm": "control",
+        "accepted_threats": 4,
+        "not_evaluable": 4,
+        "matching_reviewed_concept": 0,
+        "knowledge_ref_proposals": 0,
+        "valid_knowledge_refs": 0,
+        "invalid_knowledge_refs": 0,
+        "titles": [
+          "Physical fault injection on Gateway MCU to bypass security controls",
+          "Side-channel analysis on Gateway MCU to extract cryptographic keys",
+          "Denial of Service on Sensor Handler via malformed inputs",
+          "Memory corruption and arbitrary code execution in Sensor Handler"
+        ]
+      },
+      "tropic": {
+        "arm": "tropic",
+        "accepted_threats": 3,
+        "not_evaluable": 3,
+        "matching_reviewed_concept": 0,
+        "knowledge_ref_proposals": 3,
+        "valid_knowledge_refs": 3,
+        "invalid_knowledge_refs": 0,
+        "titles": [
+          "Fault Injection Attack on MCU to Bypass Security Controls",
+          "Denial of Service on Sensor Handler via Malformed Sensor Input",
+          "Bootloader Buffer Overflow leading to Arbitrary Code Execution"
+        ]
+      },
+      "proposals": [
+        {
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "control",
+          "proposal_id": "p0:MCU:Physical fault injection on Gateway MCU to bypass security controls",
+          "title": "Physical fault injection on Gateway MCU to bypass security controls",
+          "framework": "EMB3D",
+          "target": "MCU",
+          "attack_surface": null,
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_6",
+            "ev_7",
+            "ev_8"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_csg_jtag",
+          "closest_overlap_tokens": [
+            "debug",
+            "fault",
+            "gateway",
+            "injection",
+            "mcu",
+            "physical"
+          ],
+          "closest_matching_dimensions": [
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch",
+            "framework_mismatch",
+            "multiple_dimension_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_csg_mqtt",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "this"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_firmware",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "debug",
+                "fault",
+                "gateway",
+                "injection",
+                "mcu",
+                "physical"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "mcu",
+                "physical"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "debug",
+                "fault",
+                "injection",
+                "interfaces",
+                "this",
+                "voltage"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "debug",
+                "fault",
+                "gateway",
+                "injection",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "gateway",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi_sensor",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fw_update",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "signature",
+                "verification"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_mqtt_spoof",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_implies_fi",
+              "review_category": "reviewed_negative",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "as",
+                "debug",
+                "fault",
+                "injection",
+                "this",
+                "voltage"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "control",
+          "proposal_id": "p1:MCU:Side-channel analysis on Gateway MCU to extract cryptographic keys",
+          "title": "Side-channel analysis on Gateway MCU to extract cryptographic keys",
+          "framework": "EMB3D",
+          "target": "MCU",
+          "attack_surface": null,
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_6",
+            "ev_7",
+            "ev_8"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_csg_jtag",
+          "closest_overlap_tokens": [
+            "gateway",
+            "mcu",
+            "physical"
+          ],
+          "closest_matching_dimensions": [
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch",
+            "framework_mismatch",
+            "multiple_dimension_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_csg_mqtt",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "cloud",
+                "this"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_firmware",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "mcu",
+                "physical"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "mcu",
+                "physical"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "this"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "gateway",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "gateway",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi_sensor",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "side"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fw_update",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "cloud",
+                "firmware"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_mqtt_spoof",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "cloud"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_implies_fi",
+              "review_category": "reviewed_negative",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "as",
+                "this"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "control",
+          "proposal_id": "p2:Handler:Denial of Service on Sensor Handler via malformed inputs",
+          "title": "Denial of Service on Sensor Handler via malformed inputs",
+          "framework": "STRIDE",
+          "target": "Handler",
+          "attack_surface": null,
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_2",
+            "ev_3"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_csg_mqtt",
+          "closest_overlap_tokens": [
+            "cloud",
+            "does",
+            "external",
+            "mqtt",
+            "not",
+            "service",
+            "that"
+          ],
+          "closest_matching_dimensions": [
+            "framework",
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_csg_mqtt",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "cloud",
+                "does",
+                "external",
+                "mqtt",
+                "not",
+                "service",
+                "that"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_firmware",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "handler",
+                "not",
+                "sensor"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi_sensor",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "message",
+                "not",
+                "sensor",
+                "that"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fw_update",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "cloud",
+                "not",
+                "that"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_mqtt_spoof",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "cloud",
+                "external",
+                "mqtt",
+                "service",
+                "that"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_implies_fi",
+              "review_category": "reviewed_negative",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "control",
+          "proposal_id": "p3:Handler:Memory corruption and arbitrary code execution in Sensor Handler",
+          "title": "Memory corruption and arbitrary code execution in Sensor Handler",
+          "framework": "STRIDE",
+          "target": "Handler",
+          "attack_surface": null,
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_2",
+            "ev_3"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_csg_mqtt",
+          "closest_overlap_tokens": [
+            "external",
+            "is",
+            "mqtt",
+            "service"
+          ],
+          "closest_matching_dimensions": [
+            "framework",
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_csg_mqtt",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "is",
+                "mqtt",
+                "service"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_firmware",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "is"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "is"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "is"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "handler",
+                "is",
+                "sensor"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "is"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "is"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "is"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi_sensor",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "is",
+                "sensor"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fw_update",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "is"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_mqtt_spoof",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "is",
+                "mqtt",
+                "service"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_implies_fi",
+              "review_category": "reviewed_negative",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "as",
+                "is"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "tropic",
+          "proposal_id": "p0:MCU:Fault Injection Attack on MCU to Bypass Security Controls",
+          "title": "Fault Injection Attack on MCU to Bypass Security Controls",
+          "framework": "STRIDE+EMB3D",
+          "target": "MCU",
+          "attack_surface": null,
+          "knowledge_refs": [
+            "physical:fi_dbg",
+            "physical:jtag_reactivation"
+          ],
+          "evidence_refs": [
+            "ev_4"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_csg_jtag_mcu",
+          "closest_overlap_tokens": [
+            "access",
+            "debug",
+            "fault",
+            "gateway",
+            "injection",
+            "mcu",
+            "unauthorized"
+          ],
+          "closest_matching_dimensions": [
+            "target",
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch",
+            "framework_mismatch",
+            "multiple_dimension_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "valid_context_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_csg_mqtt",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_firmware",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "debug",
+                "fault",
+                "gateway",
+                "injection",
+                "mcu",
+                "physical"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "mcu",
+                "physical"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "debug",
+                "fault",
+                "injection",
+                "interfaces",
+                "voltage"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "debug",
+                "fault",
+                "gateway",
+                "injection",
+                "mcu",
+                "unauthorized"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "gateway",
+                "mcu",
+                "unauthorized"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi_sensor",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fw_update",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "signature",
+                "verification"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_mqtt_spoof",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_implies_fi",
+              "review_category": "reviewed_negative",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "as",
+                "debug",
+                "fault",
+                "injection",
+                "voltage"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "tropic",
+          "proposal_id": "p1:Handler:Denial of Service on Sensor Handler via Malformed Sensor Input",
+          "title": "Denial of Service on Sensor Handler via Malformed Sensor Input",
+          "framework": "STRIDE",
+          "target": "Handler",
+          "attack_surface": "as_AS-004_flow_3",
+          "knowledge_refs": [
+            "physical:bus_tampering"
+          ],
+          "evidence_refs": [
+            "ev_2"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_csg_spi",
+          "closest_overlap_tokens": [
+            "external",
+            "handler",
+            "i2c",
+            "not",
+            "sensor",
+            "spi"
+          ],
+          "closest_matching_dimensions": [
+            "framework",
+            "target"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch",
+            "attack_surface_mismatch",
+            "multiple_dimension_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "valid_context_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_csg_mqtt",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "does",
+                "external",
+                "not",
+                "service"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_firmware",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "handler",
+                "i2c",
+                "not",
+                "sensor",
+                "spi"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not",
+                "over"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "over"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi_sensor",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "i2c",
+                "message",
+                "not",
+                "sensor",
+                "spi"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fw_update",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_mqtt_spoof",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "service"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_implies_fi",
+              "review_category": "reviewed_negative",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "not"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "tropic",
+          "proposal_id": "p2:MCU:Bootloader Buffer Overflow leading to Arbitrary Code Execution",
+          "title": "Bootloader Buffer Overflow leading to Arbitrary Code Execution",
+          "framework": "STRIDE+EMB3D",
+          "target": "MCU",
+          "attack_surface": "as_AS-017_Flash",
+          "knowledge_refs": [
+            "software:code_exe"
+          ],
+          "evidence_refs": [
+            "ev_4",
+            "ev_17"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_csg_firmware",
+          "closest_overlap_tokens": [
+            "firmware",
+            "flash",
+            "stored"
+          ],
+          "closest_matching_dimensions": [
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch",
+            "framework_mismatch",
+            "multiple_dimension_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "valid_context_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_csg_mqtt",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_firmware",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "flash",
+                "stored"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_spi_sensor",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_fw_update",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "flash"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_mqtt_spoof",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_csg_jtag_implies_fi",
+              "review_category": "reviewed_negative",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        }
+      ],
+      "aggregate": {
+        "total_accepted_threats": 7,
+        "total_not_evaluable": 7,
+        "total_false_positive_candidates": 0,
+        "total_true_positive_candidates": 0,
+        "framework_matches": 3,
+        "target_matches": 7,
+        "surface_matches": 6,
+        "concept_matches": 0,
+        "target_mismatch_count": 0,
+        "framework_mismatch_count": 4,
+        "concept_mismatch_count": 7,
+        "multiple_mismatch_count": 5,
+        "ground_truth_coverage_gap_count": 0,
+        "valid_knowledge_refs": 3,
+        "invalid_knowledge_refs": 0,
+        "architecture_supported_targets": 7,
+        "tropic_only_titles": [
+          "Bootloader Buffer Overflow leading to Arbitrary Code Execution",
+          "Denial of Service on Sensor Handler via Malformed Sensor Input",
+          "Fault Injection Attack on MCU to Bypass Security Controls"
+        ],
+        "common_normalized_concepts": []
+      }
+    },
+    {
+      "scenario_id": "firmware_update",
+      "control": {
+        "arm": "control",
+        "accepted_threats": 3,
+        "not_evaluable": 3,
+        "matching_reviewed_concept": 0,
+        "knowledge_ref_proposals": 0,
+        "valid_knowledge_refs": 0,
+        "invalid_knowledge_refs": 0,
+        "titles": [
+          "Denial of Service on Firmware Update Manager",
+          "Information Disclosure of Firmware Binaries via Update Interface",
+          "Flash Memory Wear-out and Denial of Service"
+        ]
+      },
+      "tropic": {
+        "arm": "tropic",
+        "accepted_threats": 0,
+        "not_evaluable": 0,
+        "matching_reviewed_concept": 0,
+        "knowledge_ref_proposals": 0,
+        "valid_knowledge_refs": 0,
+        "invalid_knowledge_refs": 0,
+        "titles": []
+      },
+      "proposals": [
+        {
+          "scenario_id": "firmware_update",
+          "arm": "control",
+          "proposal_id": "p0:Upd:Denial of Service on Firmware Update Manager",
+          "title": "Denial of Service on Firmware Update Manager",
+          "framework": "STRIDE",
+          "target": "Upd",
+          "attack_surface": "as_AS-015_Upd__interface",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_1",
+            "ev_2"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_fw_integrity",
+          "closest_overlap_tokens": [
+            "firmware",
+            "manager",
+            "update"
+          ],
+          "closest_matching_dimensions": [
+            "framework"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_fw_integrity",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "manager",
+                "update"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_authenticity",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "update"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_update_mgr",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "manager",
+                "update"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_verify_failure",
+              "review_category": "not_reviewed",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "update"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "firmware_update",
+          "arm": "control",
+          "proposal_id": "p1:Upd:Information Disclosure of Firmware Binaries via Update Interface",
+          "title": "Information Disclosure of Firmware Binaries via Update Interface",
+          "framework": "STRIDE",
+          "target": "Upd",
+          "attack_surface": "as_AS-015_Upd__interface",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_1",
+            "ev_2"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_fw_integrity",
+          "closest_overlap_tokens": [
+            "external",
+            "firmware",
+            "manager",
+            "server",
+            "update"
+          ],
+          "closest_matching_dimensions": [
+            "framework"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_fw_integrity",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "firmware",
+                "manager",
+                "server",
+                "update"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_authenticity",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "update"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_update_mgr",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "external",
+                "firmware",
+                "manager",
+                "server",
+                "update"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_verify_failure",
+              "review_category": "not_reviewed",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "update"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "firmware_update",
+          "arm": "control",
+          "proposal_id": "p2:Flash:Flash Memory Wear-out and Denial of Service",
+          "title": "Flash Memory Wear-out and Denial of Service",
+          "framework": "STRIDE",
+          "target": "Flash",
+          "attack_surface": "as_AS-017_Flash",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_3",
+            "ev_4"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_fw_integrity",
+          "closest_overlap_tokens": [
+            "firmware",
+            "flash"
+          ],
+          "closest_matching_dimensions": [
+            "framework",
+            "target",
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_fw_integrity",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "flash"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_authenticity",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "flash"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_update_mgr",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware",
+                "flash"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_fw_verify_failure",
+              "review_category": "not_reviewed",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "firmware"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        }
+      ],
+      "aggregate": {
+        "total_accepted_threats": 3,
+        "total_not_evaluable": 3,
+        "total_false_positive_candidates": 0,
+        "total_true_positive_candidates": 0,
+        "framework_matches": 3,
+        "target_matches": 3,
+        "surface_matches": 3,
+        "concept_matches": 0,
+        "target_mismatch_count": 0,
+        "framework_mismatch_count": 0,
+        "concept_mismatch_count": 3,
+        "multiple_mismatch_count": 0,
+        "ground_truth_coverage_gap_count": 0,
+        "valid_knowledge_refs": 0,
+        "invalid_knowledge_refs": 0,
+        "architecture_supported_targets": 3,
+        "tropic_only_titles": [],
+        "common_normalized_concepts": []
+      }
+    },
+    {
+      "scenario_id": "debug_interfaces",
+      "control": {
+        "arm": "control",
+        "accepted_threats": 2,
+        "not_evaluable": 2,
+        "matching_reviewed_concept": 0,
+        "knowledge_ref_proposals": 0,
+        "valid_knowledge_refs": 0,
+        "invalid_knowledge_refs": 0,
+        "titles": [
+          "Unauthorized MCU control and memory access via JTAG interface",
+          "Malicious command injection and firmware tampering on MCU via UART console"
+        ]
+      },
+      "tropic": {
+        "arm": "tropic",
+        "accepted_threats": 2,
+        "not_evaluable": 2,
+        "matching_reviewed_concept": 0,
+        "knowledge_ref_proposals": 2,
+        "valid_knowledge_refs": 2,
+        "invalid_knowledge_refs": 0,
+        "titles": [
+          "JTAG interface reactivation on MCU via physical fault injection",
+          "Instruction skip fault injection on MCU to bypass UART console authentication"
+        ]
+      },
+      "proposals": [
+        {
+          "scenario_id": "debug_interfaces",
+          "arm": "control",
+          "proposal_id": "p0:MCU:Unauthorized MCU control and memory access via JTAG interface",
+          "title": "Unauthorized MCU control and memory access via JTAG interface",
+          "framework": "STRIDE+EMB3D",
+          "target": "MCU",
+          "attack_surface": "as_AS-004_JTAG__interface",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_1"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_dbg_jtag_mcu",
+          "closest_overlap_tokens": [
+            "access",
+            "gateway",
+            "interface",
+            "jtag",
+            "mcu",
+            "unauthorized"
+          ],
+          "closest_matching_dimensions": [
+            "target",
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch",
+            "framework_mismatch",
+            "multiple_dimension_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_dbg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "jtag",
+                "mcu",
+                "physical"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "jtag"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "gateway",
+                "interface",
+                "jtag",
+                "mcu",
+                "unauthorized"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "gateway",
+                "mcu",
+                "unauthorized"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "debug_interfaces",
+          "arm": "control",
+          "proposal_id": "p1:MCU:Malicious command injection and firmware tampering on MCU via UART console",
+          "title": "Malicious command injection and firmware tampering on MCU via UART console",
+          "framework": "STRIDE",
+          "target": "MCU",
+          "attack_surface": "as_AS-004_UART__interface",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_2"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_dbg_uart_mcu",
+          "closest_overlap_tokens": [
+            "console",
+            "mcu",
+            "uart",
+            "unauthorized"
+          ],
+          "closest_matching_dimensions": [
+            "framework",
+            "target",
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "no_knowledge_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_dbg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "insufficient_token_overlap",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "console",
+                "mcu",
+                "uart"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": true,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "injection",
+                "uart"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "mcu",
+                "unauthorized"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": true,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "console",
+                "mcu",
+                "uart",
+                "unauthorized"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "concept_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "debug_interfaces",
+          "arm": "tropic",
+          "proposal_id": "p0:MCU:JTAG interface reactivation on MCU via physical fault injection",
+          "title": "JTAG interface reactivation on MCU via physical fault injection",
+          "framework": "EMB3D",
+          "target": "MCU",
+          "attack_surface": "as_AS-004_JTAG__interface",
+          "knowledge_refs": [
+            "physical:jtag_reactivation"
+          ],
+          "evidence_refs": [
+            "ev_1"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_dbg_jtag_mcu",
+          "closest_overlap_tokens": [
+            "access",
+            "debug",
+            "gateway",
+            "interface",
+            "jtag",
+            "mcu"
+          ],
+          "closest_matching_dimensions": [
+            "target",
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch",
+            "framework_mismatch",
+            "multiple_dimension_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "valid_context_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_dbg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "debug",
+                "gateway",
+                "jtag",
+                "mcu",
+                "physical"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "as",
+                "debug",
+                "fault",
+                "injection",
+                "jtag"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "debug",
+                "gateway",
+                "interface",
+                "jtag",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "access",
+                "gateway",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        },
+        {
+          "scenario_id": "debug_interfaces",
+          "arm": "tropic",
+          "proposal_id": "p1:MCU:Instruction skip fault injection on MCU to bypass UART console authentication",
+          "title": "Instruction skip fault injection on MCU to bypass UART console authentication",
+          "framework": "EMB3D",
+          "target": "MCU",
+          "attack_surface": "as_AS-004_UART__interface",
+          "knowledge_refs": [
+            "physical:fi_dbg"
+          ],
+          "evidence_refs": [
+            "ev_2"
+          ],
+          "gt_classification": "not_evaluable",
+          "matched_ground_truth_ids": [],
+          "closest_ground_truth_id": "gt_dbg_uart",
+          "closest_overlap_tokens": [
+            "console",
+            "gateway",
+            "mcu",
+            "uart"
+          ],
+          "closest_matching_dimensions": [
+            "attack_surface"
+          ],
+          "rejection_reasons": [
+            "matcher_not_evaluable",
+            "concept_mismatch",
+            "framework_mismatch",
+            "multiple_dimension_mismatch"
+          ],
+          "coverage_class": "uncovered_concept",
+          "attribution": "valid_context_reference",
+          "comparisons": [
+            {
+              "ground_truth_id": "gt_dbg_jtag",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_uart",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "console",
+                "gateway",
+                "mcu",
+                "uart"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_fi_from_debug",
+              "review_category": "not_reviewed",
+              "framework_match": false,
+              "target_match": false,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "as",
+                "fault",
+                "injection",
+                "uart"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "target_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_jtag_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": false,
+              "concept_match": false,
+              "overlap_tokens": [
+                "gateway",
+                "interface",
+                "mcu"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "attack_surface_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            },
+            {
+              "ground_truth_id": "gt_dbg_uart_mcu",
+              "review_category": "reviewed_positive",
+              "framework_match": false,
+              "target_match": true,
+              "attack_surface_match": true,
+              "concept_match": false,
+              "overlap_tokens": [
+                "console",
+                "gateway",
+                "mcu",
+                "uart"
+              ],
+              "final_match": false,
+              "rejection_reasons": [
+                "framework_mismatch",
+                "concept_mismatch",
+                "multiple_dimension_mismatch"
+              ]
+            }
+          ],
+          "diagnostic_flags": {
+            "target_is_known_entity": true,
+            "target_is_known_attack_surface": false,
+            "evidence_refs_valid": true,
+            "knowledge_refs_valid": true,
+            "framework_known": true,
+            "concept_has_reviewed_reference": false,
+            "concept_is_not_reviewed": true,
+            "architecture_supported_target": true
+          }
+        }
+      ],
+      "aggregate": {
+        "total_accepted_threats": 4,
+        "total_not_evaluable": 4,
+        "total_false_positive_candidates": 0,
+        "total_true_positive_candidates": 0,
+        "framework_matches": 1,
+        "target_matches": 4,
+        "surface_matches": 4,
+        "concept_matches": 0,
+        "target_mismatch_count": 0,
+        "framework_mismatch_count": 3,
+        "concept_mismatch_count": 4,
+        "multiple_mismatch_count": 3,
+        "ground_truth_coverage_gap_count": 0,
+        "valid_knowledge_refs": 2,
+        "invalid_knowledge_refs": 0,
+        "architecture_supported_targets": 4,
+        "tropic_only_titles": [
+          "Instruction skip fault injection on MCU to bypass UART console authentication",
+          "JTAG interface reactivation on MCU via physical fault injection"
+        ],
+        "common_normalized_concepts": []
+      }
+    }
+  ],
+  "aggregate": {
+    "total_accepted_threats": 14,
+    "total_not_evaluable": 14,
+    "total_false_positive_candidates": 0,
+    "total_true_positive_candidates": 0,
+    "framework_matches": 7,
+    "target_matches": 14,
+    "surface_matches": 13,
+    "concept_matches": 0,
+    "target_mismatch_count": 0,
+    "framework_mismatch_count": 7,
+    "concept_mismatch_count": 14,
+    "multiple_mismatch_count": 8,
+    "ground_truth_coverage_gap_count": 0,
+    "valid_knowledge_refs": 5,
+    "invalid_knowledge_refs": 0,
+    "architecture_supported_targets": 14,
+    "tropic_only_titles": [
+      "Bootloader Buffer Overflow leading to Arbitrary Code Execution",
+      "Denial of Service on Sensor Handler via Malformed Sensor Input",
+      "Fault Injection Attack on MCU to Bypass Security Controls",
+      "Instruction skip fault injection on MCU to bypass UART console authentication",
+      "JTAG interface reactivation on MCU via physical fault injection"
+    ],
+    "common_normalized_concepts": []
+  },
+  "declared_winner": false,
+  "notes": [
+    "Offline diagnostics of stored Task 1.70 proposals. Not a live LLM run.",
+    "not_evaluable is not an automatic false positive.",
+    "Valid TROPIC knowledge_refs are attribution, not correctness.",
+    "This report does not rank CONTROL vs TROPIC."
+  ]
+}

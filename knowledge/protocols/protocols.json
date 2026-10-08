@@ -1,0 +1,59 @@
+{
+  "MQTT": {
+    "interface_type": "network"
+  },
+  "HTTP": {
+    "interface_type": "network",
+    "encrypted": "disabled"
+  },
+  "HTTPS": {
+    "interface_type": "network",
+    "encrypted": "enabled"
+  },
+  "TCP": {
+    "interface_type": "network"
+  },
+  "UDP": {
+    "interface_type": "network"
+  },
+  "DNS": {
+    "interface_type": "network"
+  },
+  "DHCP": {
+    "interface_type": "network"
+  },
+  "Wi-Fi": {
+    "interface_type": "wireless",
+    "aliases": ["WIFI", "WiFi"]
+  },
+  "Bluetooth": {
+    "interface_type": "wireless"
+  },
+  "ZigBee": {
+    "interface_type": "wireless"
+  },
+  "Cellular": {
+    "interface_type": "wireless"
+  },
+  "JTAG": {
+    "interface_type": "physical"
+  },
+  "UART": {
+    "interface_type": "physical"
+  },
+  "USB": {
+    "interface_type": "physical"
+  },
+  "SPI": {
+    "interface_type": "peripheral"
+  },
+  "I2C": {
+    "interface_type": "peripheral"
+  },
+  "CAN": {
+    "interface_type": "peripheral"
+  },
+  "GPIO": {
+    "interface_type": "peripheral"
+  }
+}

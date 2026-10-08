@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+.venv/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store

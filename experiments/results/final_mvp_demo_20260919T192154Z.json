@@ -1,0 +1,160 @@
+{
+  "schema_version": "final_mvp_demo_v1",
+  "task": "2.0",
+  "timestamp": "2026-09-19T19:21:54Z",
+  "revision": null,
+  "scenario": "connected_sensor_gateway",
+  "pipeline_mode": "analyze_project",
+  "demo_entry_point": "python -m app.evaluation.final_mvp_demo",
+  "canonical_model_summary": {
+    "components": 6,
+    "interfaces": 4,
+    "data_flows": 8,
+    "system": "architectures/connected_sensor_gateway.mmd"
+  },
+  "attack_surface_summary": {
+    "count": 15,
+    "ids": [
+      "as_AS-001_MQTT__interface",
+      "as_AS-004_MQTT__interface",
+      "as_AS-015_Update__interface",
+      "as_AS-004_JTAG__interface",
+      "as_AS-008_JTAG__interface"
+    ]
+  },
+  "threat_summary": {
+    "count": 58,
+    "label": "candidate threat",
+    "frameworks": [
+      "EMB3D",
+      "STRIDE"
+    ]
+  },
+  "attack_tree_summary": {
+    "count": 58
+  },
+  "security_test_summary": {
+    "count": 117,
+    "status": "specifications; not hardware execution"
+  },
+  "validation_summary": {
+    "count": 117,
+    "harness": "safe local validation"
+  },
+  "ai_status": {
+    "mode": "MockLLMProvider",
+    "ai_enabled": true,
+    "ai_output_status": "evaluated",
+    "accepted_threats": 1,
+    "accepted_paths": 1,
+    "accepted_tests": 1,
+    "rejected": 5,
+    "label": "AI proposal; accepted/rejected; evidence-backed; not a confirmed finding",
+    "deterministic_counts_unchanged": true
+  },
+  "drift_status": {
+    "source_fixture_findings": 0,
+    "source_l1_l2": [
+      "Flash",
+      "JTAG",
+      "MQTT",
+      "UART"
+    ],
+    "no_binding_findings": 0,
+    "valid_binding_findings": 1,
+    "unresolved_findings": 0,
+    "unknown_findings": 0,
+    "presentation": "drift finding between expected and observed security properties"
+  },
+  "provenance_summary": {
+    "complete": true,
+    "architecture_entity_id": "Handler__interface",
+    "implementation_entity_id": "handle_request__interface",
+    "identity_binding_id": "cfg_bind_Handler__interface_handle_request__interface_interface",
+    "architecture_evidence_id": "ev_1",
+    "implementation_evidence_id": "cfg_interface_handle_request__interface",
+    "identity_binding_evidence_ids": [
+      "cfg_bind_ev_cfg_bind_Handler__interface_handle_request__interface_interface"
+    ],
+    "expected": "enabled",
+    "observed": "disabled"
+  },
+  "evaluation_status": {
+    "acceptance": "PASS",
+    "not_accuracy": true
+  },
+  "deterministic_counts": [
+    6,
+    4,
+    8,
+    15,
+    58,
+    58,
+    117,
+    117
+  ],
+  "ai_mode": "MockLLMProvider (default; live Gemini/NVIDIA not required)",
+  "drift_mode": "configuration IdentityBinding overlay + gateway vs embedded_probe control",
+  "binding_mode": "optional explicit 1:1 ConfigurationArtifact.identity_bindings",
+  "acceptance_checks": [
+    {
+      "case_id": "A_baseline",
+      "passed": true,
+      "detail": "(6, 4, 8, 15, 58, 58, 117, 117)"
+    },
+    {
+      "case_id": "B_ai_mock",
+      "passed": true,
+      "detail": "status=evaluated accepted_threats=1 rejected=5"
+    },
+    {
+      "case_id": "C_no_binding",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "case_id": "D_valid_binding",
+      "passed": true,
+      "detail": "encryption"
+    },
+    {
+      "case_id": "E_unresolved",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "case_id": "F_unknown",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "case_id": "attack_model_isolation",
+      "passed": true,
+      "detail": "bindings do not change surfaces/threats"
+    },
+    {
+      "case_id": "source_fixture_no_binding_drift",
+      "passed": true,
+      "detail": "0"
+    }
+  ],
+  "provenance_checks": [
+    {
+      "case_id": "binding_provenance",
+      "passed": true,
+      "detail": "cfg_bind_Handler__interface_handle_request__interface_interface"
+    }
+  ],
+  "test_results": {
+    "backend": "see compose pytest",
+    "frontend": "see vitest"
+  },
+  "pass_fail_status": "PASS",
+  "production_semantics_changed": false,
+  "secrets_absent": true,
+  "repeatable": true,
+  "notes": [
+    "Demo consolidates existing analyze_project; it does not add correspondence intelligence.",
+    "Live providers remain optional and must not fail the deterministic demo."
+  ]
+}

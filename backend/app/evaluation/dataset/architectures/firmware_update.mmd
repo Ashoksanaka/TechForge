@@ -1,0 +1,8 @@
+flowchart LR
+    Server[External Update Server]
+    Upd[Firmware Update Manager]
+    Flash[(Firmware Flash)]
+    MCU[Gateway MCU]
+    Server -->|Firmware Update| Upd
+    Upd --> Flash
+    MCU --> Flash

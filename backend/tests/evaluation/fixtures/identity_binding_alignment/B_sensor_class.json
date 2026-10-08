@@ -1,0 +1,9 @@
+{
+  "identity_bindings": [
+    {
+      "architecture_entity_id": "Sensor",
+      "implementation_entity_id": "SensorDriver",
+      "implementation_kind": "module"
+    }
+  ]
+}

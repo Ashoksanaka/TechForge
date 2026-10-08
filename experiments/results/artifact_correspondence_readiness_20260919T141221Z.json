@@ -1,0 +1,662 @@
+{
+  "schema_version": "artifact_correspondence_readiness_v1",
+  "task": "1.90",
+  "timestamp": "2026-09-19T14:12:21Z",
+  "frozen_baseline": {
+    "architecture_components": 6,
+    "architecture_interfaces": 4,
+    "architecture_datastores": 1,
+    "architecture_flows": 8,
+    "source_components": 1,
+    "source_interfaces": 11,
+    "source_datastores": 1,
+    "source_flows": 1,
+    "l1_l2_matches": [
+      "MQTT",
+      "JTAG",
+      "UART",
+      "Flash"
+    ],
+    "total_matches": 4,
+    "l3_accepted_pairs": 0,
+    "drift_findings": 0
+  },
+  "evidence_graph_inventory": {
+    "source_files": 15,
+    "headers": 3,
+    "namespaces": 4,
+    "classes": 4,
+    "structs": 1,
+    "functions": 32,
+    "operations": 34,
+    "constants": 1,
+    "calls": 25,
+    "includes": 7,
+    "declaration_definitions": 8,
+    "architecture_components": 6,
+    "architecture_interfaces": 4,
+    "architecture_flows": 8,
+    "architecture_datastores": 1
+  },
+  "correspondence_candidates": [
+    {
+      "architecture_entity": "MQTT__interface",
+      "source_entity": "mqtt_publish / src_iface_proto_mqtt",
+      "architecture_evidence_ids": [
+        "ev_2"
+      ],
+      "source_evidence_ids": [
+        "src_evidence_4c7604e6a72e",
+        "src_evidence_55cc55a15822"
+      ],
+      "correspondence_type": "protocol",
+      "unique": true,
+      "explicit": true,
+      "requires_semantic_inference": false,
+      "survives_renaming": true,
+      "rename_class": "exact_semantic_identity",
+      "already_captured_by_l1_l2": true,
+      "new_safe_correspondence": false,
+      "reason": "Already L2 protocol_type. Not a new capability."
+    },
+    {
+      "architecture_entity": "JTAG__interface",
+      "source_entity": "jtag_enable / debug_probe",
+      "architecture_evidence_ids": [
+        "ev_8"
+      ],
+      "source_evidence_ids": [
+        "src_evidence_1ff74fb57054",
+        "src_evidence_416d6b8f72b9",
+        "src_evidence_6044126ceaeb",
+        "src_evidence_94d4a721f7d9",
+        "src_evidence_9e66186f44c8"
+      ],
+      "correspondence_type": "hardware_interface",
+      "unique": true,
+      "explicit": true,
+      "requires_semantic_inference": false,
+      "survives_renaming": true,
+      "rename_class": "exact_semantic_identity",
+      "already_captured_by_l1_l2": true,
+      "new_safe_correspondence": false,
+      "reason": "Already L2. Structure/ownership does not add a new entity pair."
+    },
+    {
+      "architecture_entity": "UART__interface",
+      "source_entity": "uart_write",
+      "architecture_evidence_ids": [
+        "ev_9"
+      ],
+      "source_evidence_ids": [
+        "src_evidence_953eaa8ff423",
+        "src_evidence_cee3a210c847",
+        "src_evidence_db408ab0734a"
+      ],
+      "correspondence_type": "hardware_interface",
+      "unique": true,
+      "explicit": true,
+      "requires_semantic_inference": false,
+      "survives_renaming": true,
+      "rename_class": "exact_semantic_identity",
+      "already_captured_by_l1_l2": true,
+      "new_safe_correspondence": false,
+      "reason": "Already L2."
+    },
+    {
+      "architecture_entity": "Flash",
+      "source_entity": "flash_erase / flash_write",
+      "architecture_evidence_ids": [
+        "ev_5"
+      ],
+      "source_evidence_ids": [
+        "src_evidence_233d1c2fa943",
+        "src_evidence_56b4b0f075c8",
+        "src_evidence_b62267c25a3c",
+        "src_evidence_b88253fb6ecc",
+        "src_evidence_d8f604a17dbd",
+        "src_evidence_e816f21d65a4",
+        "src_evidence_ff0603ade820"
+      ],
+      "correspondence_type": "storage",
+      "unique": true,
+      "explicit": true,
+      "requires_semantic_inference": false,
+      "survives_renaming": true,
+      "rename_class": "exact_semantic_identity",
+      "already_captured_by_l1_l2": true,
+      "new_safe_correspondence": false,
+      "reason": "Already L2 storage_semantics."
+    },
+    {
+      "architecture_entity": "Handler",
+      "source_entity": "handle_request",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_4dc8427ab78e"
+      ],
+      "correspondence_type": "function",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Mixed operations; name similarity only. Would fail a rename test."
+    },
+    {
+      "architecture_entity": "Gateway / Handler",
+      "source_entity": "namespace gateway",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_4daf4d506f61"
+      ],
+      "correspondence_type": "structural",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Source spelling. Not architecture identity."
+    },
+    {
+      "architecture_entity": "Sensor",
+      "source_entity": "class SensorDriver",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_15c478de796f",
+        "src_evidence_885b7856d3c8"
+      ],
+      "correspondence_type": "structural",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Class name is not hardware identity. Two SensorDriver classes exist in fixtures."
+    },
+    {
+      "architecture_entity": "MQTT component",
+      "source_entity": "class MqttClient",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_8af1a65eb89a"
+      ],
+      "correspondence_type": "structural",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "MQTT interface is already aligned; the class is extra spelling, not a new component bind."
+    },
+    {
+      "architecture_entity": "SPI/I2C flow Handler\u2192Sensor",
+      "source_entity": "spi_transfer / i2c_master_write / handle_request",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_33c83a05f785",
+        "src_evidence_5a2fadf57eee",
+        "src_evidence_7caefe48c75c",
+        "src_evidence_a70a753c1133",
+        "src_evidence_cc3a6aeb0c5d",
+        "src_evidence_e81927adca54"
+      ],
+      "correspondence_type": "call_flow",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "protocol_only_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Protocol words without aligned endpoints. Task 1.85 remains blocked."
+    },
+    {
+      "architecture_entity": "Firmware Update Manager / Update",
+      "source_entity": "firmware_update",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_3362b554b9a1"
+      ],
+      "correspondence_type": "firmware_update",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Calls already-aligned flash. Function name is not Update-interface identity."
+    },
+    {
+      "architecture_entity": "(no HTTP/HTTPS architecture interface)",
+      "source_entity": "http_get / https_connect",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_13105ed5e9c6",
+        "src_evidence_308cd750e21c",
+        "src_evidence_63cea7534b45",
+        "src_evidence_8cf61cace7ce"
+      ],
+      "correspondence_type": "network_protocol",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "unsupported_inference",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Architecture has no HTTP/HTTPS entity. Absence is not a correspondence."
+    },
+    {
+      "architecture_entity": "Handler\u2192Sensor flow",
+      "source_entity": "handle_request\u2192spi_transfer call",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_a70a753c1133"
+      ],
+      "correspondence_type": "call_flow",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "unsupported_inference",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Same-file calls are not architecture flows; endpoints are not both aligned."
+    }
+  ],
+  "correspondence_categories": [
+    {
+      "category": "protocol",
+      "already_captured": true,
+      "new_safe_correspondence": false,
+      "conclusion": "Already L1/L2; not new."
+    },
+    {
+      "category": "hardware_interface",
+      "already_captured": true,
+      "new_safe_correspondence": false,
+      "conclusion": "Already L1/L2; not new."
+    },
+    {
+      "category": "storage",
+      "already_captured": true,
+      "new_safe_correspondence": false,
+      "conclusion": "Already L1/L2; not new."
+    },
+    {
+      "category": "structural",
+      "already_captured": false,
+      "new_safe_correspondence": false,
+      "conclusion": "No explicit unique bind."
+    },
+    {
+      "category": "function",
+      "already_captured": false,
+      "new_safe_correspondence": false,
+      "conclusion": "No explicit unique bind."
+    },
+    {
+      "category": "call_flow",
+      "already_captured": false,
+      "new_safe_correspondence": false,
+      "conclusion": "No explicit unique bind."
+    },
+    {
+      "category": "firmware_update",
+      "already_captured": false,
+      "new_safe_correspondence": false,
+      "conclusion": "No explicit unique bind."
+    },
+    {
+      "category": "network_protocol",
+      "already_captured": false,
+      "new_safe_correspondence": false,
+      "conclusion": "No explicit unique bind."
+    }
+  ],
+  "rename_survival_analysis": [
+    {
+      "architecture_entity": "MQTT__interface",
+      "source_entity": "mqtt_publish / src_iface_proto_mqtt",
+      "architecture_evidence_ids": [
+        "ev_2"
+      ],
+      "source_evidence_ids": [
+        "src_evidence_4c7604e6a72e",
+        "src_evidence_55cc55a15822"
+      ],
+      "correspondence_type": "protocol",
+      "unique": true,
+      "explicit": true,
+      "requires_semantic_inference": false,
+      "survives_renaming": true,
+      "rename_class": "exact_semantic_identity",
+      "already_captured_by_l1_l2": true,
+      "new_safe_correspondence": false,
+      "reason": "Already L2 protocol_type. Not a new capability."
+    },
+    {
+      "architecture_entity": "JTAG__interface",
+      "source_entity": "jtag_enable / debug_probe",
+      "architecture_evidence_ids": [
+        "ev_8"
+      ],
+      "source_evidence_ids": [
+        "src_evidence_1ff74fb57054",
+        "src_evidence_416d6b8f72b9",
+        "src_evidence_6044126ceaeb",
+        "src_evidence_94d4a721f7d9",
+        "src_evidence_9e66186f44c8"
+      ],
+      "correspondence_type": "hardware_interface",
+      "unique": true,
+      "explicit": true,
+      "requires_semantic_inference": false,
+      "survives_renaming": true,
+      "rename_class": "exact_semantic_identity",
+      "already_captured_by_l1_l2": true,
+      "new_safe_correspondence": false,
+      "reason": "Already L2. Structure/ownership does not add a new entity pair."
+    },
+    {
+      "architecture_entity": "UART__interface",
+      "source_entity": "uart_write",
+      "architecture_evidence_ids": [
+        "ev_9"
+      ],
+      "source_evidence_ids": [
+        "src_evidence_953eaa8ff423",
+        "src_evidence_cee3a210c847",
+        "src_evidence_db408ab0734a"
+      ],
+      "correspondence_type": "hardware_interface",
+      "unique": true,
+      "explicit": true,
+      "requires_semantic_inference": false,
+      "survives_renaming": true,
+      "rename_class": "exact_semantic_identity",
+      "already_captured_by_l1_l2": true,
+      "new_safe_correspondence": false,
+      "reason": "Already L2."
+    },
+    {
+      "architecture_entity": "Flash",
+      "source_entity": "flash_erase / flash_write",
+      "architecture_evidence_ids": [
+        "ev_5"
+      ],
+      "source_evidence_ids": [
+        "src_evidence_233d1c2fa943",
+        "src_evidence_56b4b0f075c8",
+        "src_evidence_b62267c25a3c",
+        "src_evidence_b88253fb6ecc",
+        "src_evidence_d8f604a17dbd",
+        "src_evidence_e816f21d65a4",
+        "src_evidence_ff0603ade820"
+      ],
+      "correspondence_type": "storage",
+      "unique": true,
+      "explicit": true,
+      "requires_semantic_inference": false,
+      "survives_renaming": true,
+      "rename_class": "exact_semantic_identity",
+      "already_captured_by_l1_l2": true,
+      "new_safe_correspondence": false,
+      "reason": "Already L2 storage_semantics."
+    },
+    {
+      "architecture_entity": "Handler",
+      "source_entity": "handle_request",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_4dc8427ab78e"
+      ],
+      "correspondence_type": "function",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Mixed operations; name similarity only. Would fail a rename test."
+    },
+    {
+      "architecture_entity": "Gateway / Handler",
+      "source_entity": "namespace gateway",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_4daf4d506f61"
+      ],
+      "correspondence_type": "structural",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Source spelling. Not architecture identity."
+    },
+    {
+      "architecture_entity": "Sensor",
+      "source_entity": "class SensorDriver",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_15c478de796f",
+        "src_evidence_885b7856d3c8"
+      ],
+      "correspondence_type": "structural",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Class name is not hardware identity. Two SensorDriver classes exist in fixtures."
+    },
+    {
+      "architecture_entity": "MQTT component",
+      "source_entity": "class MqttClient",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_8af1a65eb89a"
+      ],
+      "correspondence_type": "structural",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "MQTT interface is already aligned; the class is extra spelling, not a new component bind."
+    },
+    {
+      "architecture_entity": "SPI/I2C flow Handler\u2192Sensor",
+      "source_entity": "spi_transfer / i2c_master_write / handle_request",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_33c83a05f785",
+        "src_evidence_5a2fadf57eee",
+        "src_evidence_7caefe48c75c",
+        "src_evidence_a70a753c1133",
+        "src_evidence_cc3a6aeb0c5d",
+        "src_evidence_e81927adca54"
+      ],
+      "correspondence_type": "call_flow",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "protocol_only_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Protocol words without aligned endpoints. Task 1.85 remains blocked."
+    },
+    {
+      "architecture_entity": "Firmware Update Manager / Update",
+      "source_entity": "firmware_update",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_3362b554b9a1"
+      ],
+      "correspondence_type": "firmware_update",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "name_dependent_relationship",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Calls already-aligned flash. Function name is not Update-interface identity."
+    },
+    {
+      "architecture_entity": "(no HTTP/HTTPS architecture interface)",
+      "source_entity": "http_get / https_connect",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_13105ed5e9c6",
+        "src_evidence_308cd750e21c",
+        "src_evidence_63cea7534b45",
+        "src_evidence_8cf61cace7ce"
+      ],
+      "correspondence_type": "network_protocol",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "unsupported_inference",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Architecture has no HTTP/HTTPS entity. Absence is not a correspondence."
+    },
+    {
+      "architecture_entity": "Handler\u2192Sensor flow",
+      "source_entity": "handle_request\u2192spi_transfer call",
+      "architecture_evidence_ids": [],
+      "source_evidence_ids": [
+        "src_evidence_a70a753c1133"
+      ],
+      "correspondence_type": "call_flow",
+      "unique": false,
+      "explicit": false,
+      "requires_semantic_inference": true,
+      "survives_renaming": false,
+      "rename_class": "unsupported_inference",
+      "already_captured_by_l1_l2": false,
+      "new_safe_correspondence": false,
+      "reason": "Same-file calls are not architecture flows; endpoints are not both aligned."
+    }
+  ],
+  "evidence_loss_analysis": [
+    {
+      "fact": "source class implements a named architecture interface",
+      "classification": "not_present_in_artifact",
+      "evidence": "No implements/extends token binding a class to MQTT__interface or similar."
+    },
+    {
+      "fact": "source function receives/returns a known device handle",
+      "classification": "not_present_in_artifact",
+      "evidence": "i2c 0x50 is a numeric literal, not a named architecture device."
+    },
+    {
+      "fact": "source variable binds to a peripheral instance",
+      "classification": "present_only_ambiguously",
+      "evidence": "UART0_REG/HW_STATUS_REG are MMIO tokens, not architecture UART/MCU identity."
+    },
+    {
+      "fact": "source declaration identifies a device or protocol endpoint",
+      "classification": "available_but_currently_discarded",
+      "evidence": "uart_write/jtag_enable declarations exist but add no identity beyond already-aligned protocol tokens."
+    },
+    {
+      "fact": "registration table maps a driver/service to an identifier",
+      "classification": "not_present_in_artifact",
+      "evidence": "No table in embedded_probe or source_structure fixtures."
+    },
+    {
+      "fact": "configuration structure binds a service to a port/protocol",
+      "classification": "not_present_in_artifact",
+      "evidence": "embedded_probe has no associated port constant on socket/bind."
+    },
+    {
+      "fact": "firmware-update registration identifies an update handler",
+      "classification": "not_present_in_artifact",
+      "evidence": "firmware_update is a function name only."
+    },
+    {
+      "fact": "Handler \u2194 handle_request unique chain",
+      "classification": "requires_semantic_inference",
+      "evidence": "handle_request owns MQTT plus UART/JTAG/SPI/I2C/flash/DMA/HTTP."
+    },
+    {
+      "fact": "namespace gateway \u2194 Gateway component",
+      "classification": "requires_semantic_inference",
+      "evidence": "Name spelling in a controlled C++ fixture, not the gateway Mermaid component set."
+    }
+  ],
+  "safety_audit": {
+    "no_handler_equals_handle_request": true,
+    "no_sensor_equals_spi_i2c": true,
+    "no_gateway_equals_namespace": true,
+    "no_sensordriver_equals_sensor": true,
+    "no_mqttclient_equals_mqtt_component": true,
+    "no_firmware_equals_update_manager": true,
+    "no_class_equals_hardware": true,
+    "no_spi_i2c_equals_dma": true,
+    "no_jtag_uart_equals_fi": true,
+    "no_mcu_equals_rot": true,
+    "no_firmware_equals_secure_boot": true,
+    "no_https_equals_encryption": true,
+    "no_http_equals_vulnerability": true,
+    "no_socket_equals_exposure": true,
+    "no_call_equals_flow": true,
+    "no_protocol_word_equals_flow": true,
+    "unknown_remains_unknown": true,
+    "absence_remains_absence": true,
+    "ambiguous_remains_ambiguous": true,
+    "no_one_to_many": true,
+    "no_l3_override": true,
+    "no_drift_from_uncertain_correspondence": true,
+    "violations": 0
+  },
+  "decision": {
+    "outcome": "NO_NEW_CORRESPONDENCE",
+    "rule_name": null,
+    "reason": "The current artifacts do not contain a safe new deterministic relationship. MQTT/JTAG/UART/Flash are already L1/L2. Remaining pairs require names, mixed function containment, missing architecture entities, or missing flow endpoints.",
+    "continue_investing_in_deterministic_alignment": false,
+    "next_investment": "Stop adding matcher rules against these fixtures. Further deterministic alignment would need a different implementation artifact with explicit unique component/endpoint bindings."
+  },
+  "regression": {
+    "gateway_counts": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "gateway_passed": true,
+    "alignment_files_unchanged": true
+  },
+  "repeatable": true,
+  "notes": [
+    "Task 1.90 does not implement alignment or CanonicalModel mapping.",
+    "No coverage improvement is reported.",
+    "Prefer unmatched over Handler, SensorDriver, or gateway-namespace identity."
+  ]
+}

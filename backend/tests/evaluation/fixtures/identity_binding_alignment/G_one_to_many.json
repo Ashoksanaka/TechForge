@@ -1,0 +1,14 @@
+{
+  "identity_bindings": [
+    {
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function"
+    },
+    {
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_firmware_update",
+      "implementation_kind": "function"
+    }
+  ]
+}

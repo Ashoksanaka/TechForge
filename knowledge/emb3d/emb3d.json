@@ -1,0 +1,89 @@
+{
+  "provenance": {
+    "source": "project-mvp",
+    "note": "Curated EMB3D-inspired categories for this project. No official EMB3D technique IDs are claimed."
+  },
+  "categories": {
+    "debug_interface": {
+      "title": "Debug interface abuse",
+      "mitigations": [
+        "disable or lock debug access in production",
+        "authenticated debug enablement",
+        "physical access controls"
+      ]
+    },
+    "jtag": {
+      "title": "JTAG debug access",
+      "mitigations": [
+        "disable or lock debug access in production",
+        "authenticated debug enablement",
+        "physical access controls"
+      ]
+    },
+    "uart": {
+      "title": "UART console abuse",
+      "mitigations": [
+        "disable or lock debug access in production",
+        "authenticated debug enablement",
+        "physical access controls"
+      ]
+    },
+    "firmware_update": {
+      "title": "Firmware update abuse",
+      "mitigations": [
+        "signed firmware",
+        "secure boot chain",
+        "rollback protection",
+        "authenticated update channel"
+      ]
+    },
+    "firmware_storage": {
+      "title": "Firmware storage manipulation",
+      "mitigations": [
+        "signed firmware",
+        "secure boot chain",
+        "storage access control"
+      ]
+    },
+    "peripheral_bus": {
+      "title": "Peripheral bus manipulation",
+      "mitigations": [
+        "authenticated peripheral commands where applicable",
+        "bus access control",
+        "integrity protection for sensor or actuator data"
+      ]
+    },
+    "memory_access": {
+      "title": "Memory access abuse",
+      "mitigations": [
+        "memory protection",
+        "least privilege for DMA/MMIO",
+        "isolation of shared memory"
+      ]
+    },
+    "physical_access": {
+      "title": "Physical access to debug or I/O",
+      "mitigations": [
+        "physical access controls",
+        "tamper evidence",
+        "disable unused connectors in production"
+      ]
+    },
+    "sensitive_data": {
+      "title": "Sensitive data exposure",
+      "mitigations": [
+        "encryption at rest",
+        "access control",
+        "sensitive-data minimization"
+      ]
+    },
+    "privileged_interaction": {
+      "title": "Privileged hardware or software interaction",
+      "mitigations": [
+        "least privilege",
+        "authorization checks",
+        "isolation of privileged components"
+      ]
+    }
+  }
+}

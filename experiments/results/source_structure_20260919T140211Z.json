@@ -1,0 +1,112 @@
+{
+  "schema_version": "source_structure_v1",
+  "task": "1.89",
+  "timestamp": "2026-09-19T14:02:11Z",
+  "fixture_inventory": [
+    "a_namespace.cpp",
+    "b_class.cpp",
+    "c_struct.cpp",
+    "d_nested.cpp",
+    "e_decl.h",
+    "e_def.cpp",
+    "f_include.cpp",
+    "g_second.cpp",
+    "gateway_style.cpp",
+    "h_clash.h",
+    "h_clash_a.cpp",
+    "h_clash_b.cpp",
+    "i_bait.cpp"
+  ],
+  "structural_unit_counts": {
+    "translation_unit": 11,
+    "header": 2,
+    "namespace": 4,
+    "class_count": 4,
+    "struct": 1,
+    "enum": 0,
+    "function": 14
+  },
+  "containment_relationships": [
+    "class:MqttClient -> function:publish",
+    "class:Nested -> function:leaf",
+    "class:SensorDriver -> function:read_bus",
+    "class:SensorDriver -> function:read_i2c",
+    "class:SensorDriver -> function:read_spi",
+    "namespace:gateway -> class:MqttClient",
+    "namespace:gateway -> class:SensorDriver",
+    "namespace:inner -> class:Nested",
+    "namespace:outer -> namespace:inner",
+    "namespace:sensor -> function:sample",
+    "translation_unit:a_namespace.cpp -> namespace:sensor",
+    "translation_unit:b_class.cpp -> class:SensorDriver",
+    "translation_unit:c_struct.cpp -> function:use_state",
+    "translation_unit:c_struct.cpp -> struct:SensorState",
+    "translation_unit:d_nested.cpp -> namespace:outer",
+    "translation_unit:e_def.cpp -> function:named_entry",
+    "translation_unit:f_include.cpp -> function:include_user",
+    "translation_unit:g_second.cpp -> function:other_file",
+    "translation_unit:gateway_style.cpp -> namespace:gateway",
+    "translation_unit:h_clash_a.cpp -> function:clash",
+    "translation_unit:h_clash_a.cpp -> function:clash_other",
+    "translation_unit:h_clash_b.cpp -> function:clash",
+    "translation_unit:i_bait.cpp -> function:comments_only"
+  ],
+  "include_relationships": [
+    "e_def.cpp includes e_decl.h -> e_decl.h",
+    "f_include.cpp includes e_decl.h -> e_decl.h"
+  ],
+  "declaration_definition_relationships": [
+    "named_entry: e_decl.h -> e_def.cpp"
+  ],
+  "evidence_count": 30,
+  "evidence_types": [
+    "declaration",
+    "declaration_definition",
+    "evidence",
+    "function",
+    "include",
+    "structural_unit"
+  ],
+  "ambiguous_or_unresolved_cases": [
+    "ambiguous declaration/definition identifier clash"
+  ],
+  "negative_controls": {
+    "no_handler_identity": true,
+    "no_sensor_identity": true,
+    "no_gateway_identity": true,
+    "no_mcu_identity": true,
+    "no_update_manager_identity": true,
+    "no_trust_boundary": true,
+    "no_authentication_property": true,
+    "no_encryption_property": true,
+    "no_internet_exposure": true,
+    "no_vulnerability": true,
+    "no_stride_emb3d_threat": true,
+    "no_secure_boot": true,
+    "no_root_of_trust": true,
+    "no_fault_injection": true,
+    "no_side_channel": true,
+    "names_are_not_architecture_identity": true
+  },
+  "repeatability": true,
+  "canonical_projection_unchanged": true,
+  "alignment_files_unchanged": true,
+  "gateway_freeze": {
+    "counts": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "passed": true
+  },
+  "notes": [
+    "Namespaces/classes/structs are source syntax. They are not architecture components.",
+    "This task does not change alignment coverage.",
+    "Names such as gateway or SensorDriver remain insufficient for architecture identity."
+  ]
+}

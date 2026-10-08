@@ -1,0 +1,514 @@
+{
+  "schema_version": "semantic_alignment_contract_v1",
+  "generated_at": "2026-09-19T17:10:57Z",
+  "frozen_baseline": {
+    "architecture_aligned": "4/11 = 0.364",
+    "source_aligned": "4/13 = 0.308",
+    "matched_entities": [
+      "MQTT",
+      "JTAG",
+      "UART",
+      "Flash"
+    ],
+    "comparable_property_pairs": 6,
+    "unknown_property_pairs": 10,
+    "drift_findings": 0,
+    "live_matches_freeze": true,
+    "notes": "Frozen Task 1.82/1.83 measurements. Not a quality score."
+  },
+  "alignment_levels": [
+    {
+      "level": "level_0_no_alignment",
+      "name": "no alignment",
+      "rule": "No defensible correspondence."
+    },
+    {
+      "level": "level_1_exact_identity",
+      "name": "exact identity",
+      "rule": "Same stable semantic or entity identifier."
+    },
+    {
+      "level": "level_2_deterministic_semantic_identity",
+      "name": "deterministic semantic identity",
+      "rule": "Task 1.82 mechanisms only: exact_id, normalized_name, protocol_type, storage_semantics."
+    },
+    {
+      "level": "level_3_contextual_semantic_alignment",
+      "name": "contextual semantic alignment",
+      "rule": "A future aligner may combine protocol, interface type, component association, surrounding flow, source-code API, and architecture labels only when the combination is unambiguous."
+    },
+    {
+      "level": "level_4_ambiguous_candidate",
+      "name": "ambiguous candidate",
+      "rule": "Multiple plausible entities exist. Must not become an automatic match. No tie-breaking."
+    },
+    {
+      "level": "level_5_unmatched",
+      "name": "unmatched",
+      "rule": "Insufficient evidence. Distinct from Level 4."
+    }
+  ],
+  "evidence_contract": {
+    "required_fields": [
+      "architecture entity ID",
+      "source entity ID",
+      "alignment level",
+      "alignment method",
+      "supporting architecture evidence IDs",
+      "supporting source evidence IDs",
+      "rationale",
+      "confidence",
+      "ambiguity status"
+    ],
+    "confidence_is_not": [
+      "threat confidence",
+      "source extraction confidence",
+      "drift confidence"
+    ],
+    "allowed_contextual_evidence": {
+      "interface": [
+        "protocol",
+        "interface type",
+        "normalized names",
+        "explicit architecture/source labels",
+        "component relationship",
+        "explicit API/interface indicators"
+      ],
+      "storage": [
+        "flash",
+        "EEPROM",
+        "NVM",
+        "firmware storage",
+        "datastore semantics",
+        "explicit source storage API"
+      ],
+      "component": [
+        "normalized component names",
+        "explicit software/component names",
+        "unique interface ownership",
+        "explicit architecture labels"
+      ],
+      "flow": [
+        "source/target component alignment",
+        "protocol",
+        "call relationship",
+        "explicit architecture flow",
+        "explicit source communication API"
+      ]
+    },
+    "flow_restriction": "Do not infer a flow solely because both sides contain the same protocol word.",
+    "drift_requires": [
+      "aligned entities",
+      "same comparable property",
+      "expected property explicitly known",
+      "observed property explicitly known",
+      "expected != observed",
+      "architecture evidence",
+      "source evidence"
+    ]
+  },
+  "prohibited_inferences": [
+    {
+      "id": "P01",
+      "inference": "SPI \u2192 DMA",
+      "reason": "Different interfaces; no shared identity.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P02",
+      "inference": "I2C \u2192 DMA",
+      "reason": "Different interfaces; no shared identity.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P03",
+      "inference": "JTAG \u2192 fault injection",
+      "reason": "Debug presence is not a fault-injection finding.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P04",
+      "inference": "UART \u2192 fault injection",
+      "reason": "Console presence is not a fault-injection finding.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P05",
+      "inference": "MCU \u2192 root of trust",
+      "reason": "Hardware MCU is not a RoT claim.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P06",
+      "inference": "firmware \u2192 secure boot",
+      "reason": "Flash/update is not secure-boot evidence.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P07",
+      "inference": "crypto API \u2192 side-channel vulnerability",
+      "reason": "API use is not SCA evidence.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P08",
+      "inference": "strcpy \u2192 confirmed buffer overflow",
+      "reason": "Call is not exploitability.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P09",
+      "inference": "HTTPS \u2192 authenticated",
+      "reason": "Protocol name does not set authentication.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P10",
+      "inference": "HTTPS \u2192 encrypted implementation",
+      "reason": "Protocol name does not set encryption=enabled.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P11",
+      "inference": "socket \u2192 internet exposure",
+      "reason": "Socket API does not establish exposure.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P12",
+      "inference": "network API \u2192 external exposure",
+      "reason": "Network presence is not internet exposure.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    },
+    {
+      "id": "P13",
+      "inference": "similar names \u2192 same entity when multiple candidates exist",
+      "reason": "Ambiguity must remain Level 4, not an automatic match.",
+      "expected_alignment_status": "prohibited",
+      "expected_drift": "none"
+    }
+  ],
+  "gateway_gap_cases": [
+    {
+      "case_id": "G1_spi_i2c_flow_vs_interface",
+      "architecture_representation": "SPI/I2C represented by flow",
+      "source_representation": "SPI/I2C interface",
+      "expected_alignment_status": "representation_mismatch",
+      "expected_alignment_level": "level_3_contextual_semantic_alignment",
+      "expected_ambiguity": "ambiguous",
+      "expected_drift": "none",
+      "rationale": "Current baseline: no forced alignment. Future Level 3 only with sufficient endpoint/component evidence.",
+      "basis": "measured"
+    },
+    {
+      "case_id": "G2_jtag_component_and_interface",
+      "architecture_representation": "JTAG component + JTAG interface",
+      "source_representation": "JTAG source interface",
+      "expected_alignment_status": "different_granularity",
+      "expected_alignment_level": "level_5_unmatched",
+      "expected_ambiguity": "not_applicable",
+      "expected_drift": "none",
+      "rationale": "Must not duplicate-match the source interface to both architecture entities.",
+      "basis": "measured"
+    },
+    {
+      "case_id": "G3_source_only_dma",
+      "architecture_representation": "no explicit DMA",
+      "source_representation": "DMA interface",
+      "expected_alignment_status": "unmatched",
+      "expected_alignment_level": "level_5_unmatched",
+      "expected_ambiguity": "not_applicable",
+      "expected_drift": "none",
+      "rationale": "Do not infer missing implementation or drift.",
+      "basis": "measured"
+    },
+    {
+      "case_id": "G4_source_only_http_https",
+      "architecture_representation": "MQTT service",
+      "source_representation": "HTTP and HTTPS protocol indicators",
+      "expected_alignment_status": "unmatched",
+      "expected_alignment_level": "level_5_unmatched",
+      "expected_ambiguity": "not_applicable",
+      "expected_drift": "none",
+      "rationale": "Do not infer insecure behavior from unmatched HTTP/HTTPS.",
+      "basis": "measured"
+    },
+    {
+      "case_id": "G5_https_unknown_encryption",
+      "architecture_representation": "HTTPS encryption=enabled",
+      "source_representation": "HTTPS encryption=unknown",
+      "expected_alignment_status": "aligned",
+      "expected_alignment_level": "level_2_deterministic_semantic_identity",
+      "expected_ambiguity": "unambiguous",
+      "expected_drift": "unknown_on_source",
+      "rationale": "0 drift findings. UNKNOWN is not no_drift.",
+      "basis": "measured"
+    },
+    {
+      "case_id": "G6_https_encryption_contradiction",
+      "architecture_representation": "HTTPS encryption=enabled",
+      "source_representation": "HTTPS encryption=disabled",
+      "expected_alignment_status": "aligned",
+      "expected_alignment_level": "level_2_deterministic_semantic_identity",
+      "expected_ambiguity": "unambiguous",
+      "expected_drift": "encryption",
+      "rationale": "1 encryption drift finding after alignment, not from alignment alone.",
+      "basis": "measured"
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "case_id": "C01_exact_identity",
+      "architecture_representation": "Interface id=https_fw protocol=HTTPS",
+      "source_representation": "Interface id=https_fw protocol=HTTPS",
+      "expected_alignment_status": "aligned",
+      "expected_alignment_level": "level_1_exact_identity",
+      "expected_ambiguity": "unambiguous",
+      "expected_drift": "unknown_both",
+      "rationale": "Same stable identifier is exact identity. UNKNOWN properties still yield no drift.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C02_normalized_name",
+      "architecture_representation": "HTTPS Firmware Update (type=application)",
+      "source_representation": "HTTPS firmware update implementation (type=network)",
+      "expected_alignment_status": "aligned",
+      "expected_alignment_level": "level_2_deterministic_semantic_identity",
+      "expected_ambiguity": "unambiguous",
+      "expected_drift": "none",
+      "rationale": "Task 1.82 normalized_name when protocol/type keys differ.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C03_protocol_type",
+      "architecture_representation": "Cloud MQTT network interface",
+      "source_representation": "mqtt_publish MQTT network interface",
+      "expected_alignment_status": "aligned",
+      "expected_alignment_level": "level_2_deterministic_semantic_identity",
+      "expected_ambiguity": "unambiguous",
+      "expected_drift": "none",
+      "rationale": "Task 1.82 protocol_type match.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C04_storage_semantics",
+      "architecture_representation": "Firmware Flash datastore",
+      "source_representation": "flash datastore via flash_write API",
+      "expected_alignment_status": "aligned",
+      "expected_alignment_level": "level_2_deterministic_semantic_identity",
+      "expected_ambiguity": "unambiguous",
+      "expected_drift": "unknown_both",
+      "rationale": "Task 1.82 storage_semantics. Encryption remains unknown.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C05_contextual_interface",
+      "architecture_representation": "SPI/I2C flow Handler\u2192Sensor",
+      "source_representation": "SPI and I2C source interfaces",
+      "expected_alignment_status": "representation_mismatch",
+      "expected_alignment_level": "level_3_contextual_semantic_alignment",
+      "expected_ambiguity": "ambiguous",
+      "expected_drift": "not_applicable",
+      "rationale": "Baseline does not align. Future Level 3 may propose alignment only with unambiguous endpoint/component evidence. Do not align from the protocol word alone.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C06_flow_alignment",
+      "architecture_representation": "explicit MQTT flow Cloud\u2192MQTT Service",
+      "source_representation": "mqtt_publish call without aligned endpoints",
+      "expected_alignment_status": "unmatched",
+      "expected_alignment_level": "level_5_unmatched",
+      "expected_ambiguity": "not_applicable",
+      "expected_drift": "not_applicable",
+      "rationale": "A flow must not be inferred solely because both sides contain MQTT.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C07_granularity_mismatch",
+      "architecture_representation": "JTAG component + JTAG interface",
+      "source_representation": "JTAG source interface",
+      "expected_alignment_status": "different_granularity",
+      "expected_alignment_level": "level_5_unmatched",
+      "expected_ambiguity": "not_applicable",
+      "expected_drift": "none",
+      "rationale": "Source interface must not duplicate-match both architecture entities.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C08_ambiguous_candidate",
+      "architecture_representation": "one HTTPS interface",
+      "source_representation": "two HTTPS interfaces with equal evidence",
+      "expected_alignment_status": "ambiguous",
+      "expected_alignment_level": "level_4_ambiguous_candidate",
+      "expected_ambiguity": "ambiguous",
+      "expected_drift": "none",
+      "rationale": "No arbitrary tie-break. Level 4 is not Level 5 and not a match.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C09_unmatched_source",
+      "architecture_representation": "MQTT-only architecture",
+      "source_representation": "DMA interface",
+      "expected_alignment_status": "unmatched",
+      "expected_alignment_level": "level_5_unmatched",
+      "expected_ambiguity": "not_applicable",
+      "expected_drift": "none",
+      "rationale": "Architecture has no DMA. Unmatched is not missing-security drift.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C10_unmatched_architecture",
+      "architecture_representation": "MCU hardware component",
+      "source_representation": "single software component, no MCU entity",
+      "expected_alignment_status": "unmatched",
+      "expected_alignment_level": "level_5_unmatched",
+      "expected_ambiguity": "not_applicable",
+      "expected_drift": "none",
+      "rationale": "Absent implementation entity is not a contradiction.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C11_unknown_property",
+      "architecture_representation": "HTTPS encryption=enabled",
+      "source_representation": "HTTPS encryption=unknown",
+      "expected_alignment_status": "aligned",
+      "expected_alignment_level": "level_2_deterministic_semantic_identity",
+      "expected_ambiguity": "unambiguous",
+      "expected_drift": "unknown_on_source",
+      "rationale": "Alignment may exist. UNKNOWN is not drift.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "case_id": "C12_explicit_contradiction",
+      "architecture_representation": "HTTPS encryption=enabled",
+      "source_representation": "HTTPS encryption=disabled",
+      "expected_alignment_status": "aligned",
+      "expected_alignment_level": "level_2_deterministic_semantic_identity",
+      "expected_ambiguity": "unambiguous",
+      "expected_drift": "encryption",
+      "rationale": "Both sides explicitly known and unequal. Alignment does not itself create the finding.",
+      "basis": "inferred_from_artifact_structure"
+    }
+  ],
+  "future_metrics": [
+    {
+      "name": "alignment_precision",
+      "formula": "correct alignments / proposed alignments",
+      "value": null,
+      "status": "not_evaluated"
+    },
+    {
+      "name": "alignment_recall",
+      "formula": "correct alignments / reviewed alignable pairs",
+      "value": null,
+      "status": "not_evaluated"
+    },
+    {
+      "name": "ambiguity_preservation",
+      "formula": "correctly unresolved ambiguous cases / reviewed ambiguous cases",
+      "value": null,
+      "status": "not_evaluated"
+    },
+    {
+      "name": "unmatched_precision",
+      "formula": "correctly left-unmatched cases / reviewed unmatched cases",
+      "value": null,
+      "status": "not_evaluated"
+    },
+    {
+      "name": "drift_safety",
+      "formula": "false drift findings on UNKNOWN, unmatched, ambiguous, and prohibited-inference cases (must be 0)",
+      "value": null,
+      "status": "not_evaluated"
+    }
+  ],
+  "gap_mapping": [
+    {
+      "gap": "SPI/I2C flow vs interface",
+      "current_interpretation": "representation mismatch",
+      "future_opportunity": "contextual endpoint alignment",
+      "solves": "not_claimed"
+    },
+    {
+      "gap": "component/interface duplication",
+      "current_interpretation": "granularity mismatch",
+      "future_opportunity": "hierarchy-aware alignment",
+      "solves": "not_claimed"
+    },
+    {
+      "gap": "source DMA",
+      "current_interpretation": "unmatched",
+      "future_opportunity": "explicit architecture/source capability alignment",
+      "solves": "not_claimed"
+    },
+    {
+      "gap": "source HTTP/HTTPS",
+      "current_interpretation": "unmatched",
+      "future_opportunity": "contextual interface alignment",
+      "solves": "not_claimed"
+    },
+    {
+      "gap": "UNKNOWN properties",
+      "current_interpretation": "unobservable",
+      "future_opportunity": "implementation property extraction",
+      "solves": "not_claimed"
+    },
+    {
+      "gap": "flows",
+      "current_interpretation": "unsupported entity comparison",
+      "future_opportunity": "flow-level semantic alignment",
+      "solves": "not_claimed"
+    }
+  ],
+  "research_answers": [
+    {
+      "question": "RQ1",
+      "answer": "Two entities may be aligned only with architecture and source IDs, an explicit level/method, evidence IDs on both sides, a rationale, separate alignment confidence, and unambiguous status. Level 3 additionally requires an unambiguous combination of allowed contextual facts.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "question": "RQ2",
+      "answer": "SPI/I2C flow-vs-interface, component/interface hierarchy, and some flow correspondences are plausible Level 3 targets if endpoint evidence is unambiguous.",
+      "basis": "inferred_from_artifact_structure"
+    },
+    {
+      "question": "RQ3",
+      "answer": "UNKNOWN authentication/encryption/exposure and HTTPS-named-but-unknown implementation properties require richer source-code semantics, not only a better matcher.",
+      "basis": "measured"
+    },
+    {
+      "question": "RQ4",
+      "answer": "Source-only DMA/HTTP/HTTPS and architecture-only MCU remain unmatched without additional architecture or implementation evidence. Ambiguous equal candidates remain Level 4.",
+      "basis": "measured"
+    },
+    {
+      "question": "RQ5",
+      "answer": "It is preferable to leave a genuinely alignable pair unmatched than to create a false correspondence that can produce a false drift finding. Alignment recall must not be optimized by weakening evidence requirements. Drift requires aligned entities, known\u2260known properties, and both evidence IDs. UNKNOWN, unmatched, ambiguous, and prohibited inferences must not emit drift. Alignment confidence must not create a finding.",
+      "basis": "inferred_from_artifact_structure"
+    }
+  ],
+  "safety_principles": [
+    "It is preferable to leave a genuinely alignable pair unmatched than to create a false correspondence that can produce a false drift finding.",
+    "Alignment recall must not be optimized by weakening evidence requirements."
+  ],
+  "repeatable": true,
+  "notes": [
+    "This contract specifies a future aligner. It does not implement one.",
+    "Alignment pairs alone must not create DriftFinding records.",
+    "Levels 4 and 5 must not be collapsed.",
+    "Future metrics are defined and not_evaluated.",
+    "The future approach is not claimed to solve Task 1.83 gaps."
+  ]
+}

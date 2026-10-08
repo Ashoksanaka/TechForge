@@ -1,0 +1,39 @@
+{
+  "ai_output_status": "evaluated",
+  "provider_available": true,
+  "accepted_ai_threat_count": 3,
+  "accepted_ai_attack_path_count": 1,
+  "accepted_ai_test_count": 1,
+  "rejected_ai_threat_count": 0,
+  "duplicate_ai_threat_count": 0,
+  "ai_additive_candidate_count": 5,
+  "ai_unique_additive_candidate_count": 4,
+  "unknown_semantics_violation_count": 0,
+  "safety_rejection_count": 0,
+  "schema_validation_rate": 1.0,
+  "evidence_validation_rate": 1.0,
+  "concept_coverage_is_null": false,
+  "concept_coverage_positive": true,
+  "quality_rates_null": {
+    "schema_validation_rate": false,
+    "evidence_validation_rate": false,
+    "ai_additive_value_rate": false,
+    "ai_unique_additive_value_rate": false,
+    "ai_duplicate_rate": false,
+    "safety_rejection_rate": false,
+    "unsupported_entity_rate": false
+  },
+  "failure_categories": {
+    "schema_invalid": 0,
+    "invalid_evidence": 0,
+    "invalid_reference": 0,
+    "unsafe": 0,
+    "unsupported_status": 0,
+    "unsupported_framework": 0,
+    "unsupported_test_type": 0,
+    "malformed_response": 0,
+    "provider_error": 0,
+    "unknown_semantics": 0,
+    "duplicate": 0
+  }
+}

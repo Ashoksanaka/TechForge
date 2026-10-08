@@ -1,0 +1,34 @@
+{
+  "case_id": "D",
+  "expected_findings": 1,
+  "property_name": "authentication",
+  "architecture": {
+    "interfaces": [
+      {
+        "id": "API__interface",
+        "name": "cloud-api",
+        "protocol": "HTTPS",
+        "encrypted": "unknown",
+        "authenticated": "enabled"
+      }
+    ]
+  },
+  "implementation": {
+    "interfaces": [
+      {
+        "id": "src_api",
+        "name": "listen0",
+        "protocol": null,
+        "encrypted": "unknown",
+        "authenticated": "disabled"
+      }
+    ]
+  },
+  "identity_bindings": [
+    {
+      "architecture_entity_id": "API__interface",
+      "implementation_entity_id": "src_api",
+      "implementation_kind": "interface"
+    }
+  ]
+}

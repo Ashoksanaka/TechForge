@@ -1,0 +1,247 @@
+{
+  "schema_version": "source_alignment_eval_v1",
+  "generated_at": "2026-09-19T13:00:36Z",
+  "controlled_cases": [
+    {
+      "case_id": "A",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "properties": [],
+      "unmatched_architecture": 0,
+      "unmatched_implementation": 0,
+      "passed": true
+    },
+    {
+      "case_id": "B",
+      "expected_findings": 1,
+      "actual_findings": 1,
+      "properties": [
+        "protocol"
+      ],
+      "unmatched_architecture": 0,
+      "unmatched_implementation": 0,
+      "passed": true
+    },
+    {
+      "case_id": "C",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "properties": [],
+      "unmatched_architecture": 0,
+      "unmatched_implementation": 0,
+      "passed": true
+    },
+    {
+      "case_id": "D",
+      "expected_findings": 1,
+      "actual_findings": 1,
+      "properties": [
+        "encryption"
+      ],
+      "unmatched_architecture": 0,
+      "unmatched_implementation": 0,
+      "passed": true
+    },
+    {
+      "case_id": "E",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "properties": [],
+      "unmatched_architecture": 0,
+      "unmatched_implementation": 0,
+      "passed": true
+    },
+    {
+      "case_id": "F",
+      "expected_findings": 1,
+      "actual_findings": 1,
+      "properties": [
+        "authentication"
+      ],
+      "unmatched_architecture": 0,
+      "unmatched_implementation": 0,
+      "passed": true
+    },
+    {
+      "case_id": "G",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "properties": [],
+      "unmatched_architecture": 1,
+      "unmatched_implementation": 0,
+      "passed": true
+    },
+    {
+      "case_id": "H",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "properties": [],
+      "unmatched_architecture": 0,
+      "unmatched_implementation": 1,
+      "passed": true
+    }
+  ],
+  "gateway": {
+    "matched": [
+      {
+        "kind": "datastore",
+        "architecture_entity_id": "Flash",
+        "implementation_entity_id": "src_ds_flash",
+        "alignment_method": "storage_semantics",
+        "confidence": 0.85
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": "JTAG__interface",
+        "implementation_entity_id": "src_iface_jtag",
+        "alignment_method": "protocol_type",
+        "confidence": 0.85
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": "MQTT__interface",
+        "implementation_entity_id": "src_iface_proto_mqtt",
+        "alignment_method": "protocol_type",
+        "confidence": 0.85
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": "UART__interface",
+        "implementation_entity_id": "src_iface_uart",
+        "alignment_method": "protocol_type",
+        "confidence": 0.85
+      }
+    ],
+    "unmatched_architecture": [
+      {
+        "kind": "component",
+        "architecture_entity_id": "Handler",
+        "implementation_entity_id": null,
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "component",
+        "architecture_entity_id": "JTAG",
+        "implementation_entity_id": null,
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "component",
+        "architecture_entity_id": "MCU",
+        "implementation_entity_id": null,
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "component",
+        "architecture_entity_id": "MQTT",
+        "implementation_entity_id": null,
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "component",
+        "architecture_entity_id": "UART",
+        "implementation_entity_id": null,
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "component",
+        "architecture_entity_id": "Update",
+        "implementation_entity_id": null,
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": "Update__interface",
+        "implementation_entity_id": null,
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      }
+    ],
+    "unmatched_implementation": [
+      {
+        "kind": "component",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_cmp_embedded_probe",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_iface_dma",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_iface_gpio",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_iface_i2c",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_iface_mmio",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_iface_network",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_iface_proto_http",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_iface_proto_https",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      },
+      {
+        "kind": "interface",
+        "architecture_entity_id": null,
+        "implementation_entity_id": "src_iface_spi",
+        "alignment_method": "unmatched",
+        "confidence": 0.0
+      }
+    ],
+    "alignment_methods": [
+      "protocol_type",
+      "storage_semantics"
+    ],
+    "drift_findings": [],
+    "drift_count": 0
+  },
+  "repeatable": true,
+  "evidence_integrity": true,
+  "controlled_passed": true,
+  "notes": [
+    "This is an alignment/drift evaluation artifact, not a vulnerability-detection score.",
+    "UNKNOWN implementation properties and unmatched entities are not drift.",
+    "Architecture and source fixtures are different artifacts; unmatched entities are expected.",
+    "Threat, surface, tree, and test counts are not compared."
+  ]
+}

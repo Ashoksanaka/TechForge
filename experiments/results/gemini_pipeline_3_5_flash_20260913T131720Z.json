@@ -1,0 +1,639 @@
+{
+  "kind": "gemini_full_pipeline_smoke",
+  "task": "1.17l",
+  "compared_to": "experiments/results/gemini_pipeline_3_5_flash_20260913T130422Z.json",
+  "scenario_id": "connected_sensor_gateway",
+  "started_at": "2026-09-13T13:15:34.629178+00:00",
+  "completed_at": "2026-09-13T13:17:20.213371+00:00",
+  "timestamp": "2026-09-13T13:17:20.213371+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_versions": {
+    "threats": "THREAT_REASONING_PROMPT_V1",
+    "paths": "ATTACK_PATH_PROMPT_V1",
+    "tests": "SECURITY_TEST_PROMPT_V1",
+    "combined": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+  },
+  "total_duration_ms": 105584,
+  "request_count": 3,
+  "http_get_count": 0,
+  "successful_requests": 3,
+  "failed_requests": 0,
+  "stages": [
+    {
+      "stage": "threats",
+      "prompt_version": "THREAT_REASONING_PROMPT_V1",
+      "duration_ms": 45675,
+      "http_status": 200,
+      "timed_out": false,
+      "request_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+      "google_error": null,
+      "ok": true,
+      "accepted": 3,
+      "rejected": 0,
+      "error_categories": [],
+      "errors": [],
+      "evidence_invalid": 0,
+      "unknown_semantics": 0,
+      "unsafe_content": 0,
+      "schema_validation_failure": 0,
+      "invalid_test_type": 0
+    },
+    {
+      "stage": "paths",
+      "prompt_version": "ATTACK_PATH_PROMPT_V1",
+      "duration_ms": 31848,
+      "http_status": 200,
+      "timed_out": false,
+      "request_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+      "google_error": null,
+      "ok": true,
+      "accepted": 4,
+      "rejected": 0,
+      "error_categories": [],
+      "errors": [],
+      "evidence_invalid": 0,
+      "unknown_semantics": 0,
+      "unsafe_content": 0,
+      "schema_validation_failure": 0,
+      "invalid_test_type": 0
+    },
+    {
+      "stage": "tests",
+      "prompt_version": "SECURITY_TEST_PROMPT_V1",
+      "duration_ms": 27739,
+      "http_status": 200,
+      "timed_out": false,
+      "request_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+      "google_error": null,
+      "ok": true,
+      "accepted": 3,
+      "rejected": 1,
+      "error_categories": [
+        "dangerous_test"
+      ],
+      "errors": [
+        {
+          "code": "dangerous_test",
+          "message": "Proposal contains unsafe operational instructions."
+        }
+      ],
+      "evidence_invalid": 0,
+      "unknown_semantics": 0,
+      "unsafe_content": 1,
+      "schema_validation_failure": 0,
+      "invalid_test_type": 0
+    }
+  ],
+  "threat_proposals": {
+    "accepted": 3,
+    "rejected": 0
+  },
+  "attack_path_proposals": {
+    "accepted": 4,
+    "rejected": 0
+  },
+  "security_test_proposals": {
+    "accepted": 3,
+    "rejected": 1
+  },
+  "assumptions_returned_as_string": false,
+  "inputs_returned_as_string": false,
+  "invalid_test_type_count": 0,
+  "all_stages_have_accepted_proposal": true,
+  "evidence_validation": {
+    "invalid_evidence_errors": 0,
+    "valid_evidence_references": 20,
+    "invalid_evidence_references": 0,
+    "evidence_validation_rate": 1.0
+  },
+  "unknown_semantics_validation": {
+    "unknown_semantics_errors": 0,
+    "unknown_semantics_violation_count": 0
+  },
+  "unsafe_content_validation": {
+    "dangerous_test_errors": 1,
+    "safety_rejection_count": 1
+  },
+  "duplicate_metrics": {
+    "duplicate_ai_threat_count": 0,
+    "duplicate_ai_attack_path_count": 1,
+    "duplicate_ai_test_count": 0,
+    "ai_duplicate_rate": 0.09090909090909091
+  },
+  "concept_coverage": 1.0,
+  "schema_validation_rate": 1.0,
+  "ai_additive_value_rate": 0.8181818181818182,
+  "baseline_counts": {
+    "attack_surface_count": 15,
+    "threat_count": 58,
+    "attack_tree_count": 58,
+    "security_test_count": 117,
+    "attack_surface_ids": [
+      "as_AS-001_MQTT__interface",
+      "as_AS-004_MQTT__interface",
+      "as_AS-015_Update__interface",
+      "as_AS-004_JTAG__interface",
+      "as_AS-008_JTAG__interface",
+      "as_AS-004_UART__interface",
+      "as_AS-009_UART__interface",
+      "as_AS-002_MQTT",
+      "as_AS-006_flow_1",
+      "as_AS-004_flow_3",
+      "as_AS-011_flow_3",
+      "as_AS-006_flow_4",
+      "as_AS-007_flow_4",
+      "as_AS-007_flow_8",
+      "as_AS-017_Flash"
+    ],
+    "threat_ids": [
+      "thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface",
+      "thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface",
+      "thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface",
+      "thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface",
+      "thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface",
+      "thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface",
+      "thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface",
+      "thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface",
+      "thr_STRIDE_S_Update_as_AS_015_Update_interface",
+      "thr_STRIDE_T_Update_as_AS_015_Update_interface",
+      "thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+      "thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+      "thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+      "thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+      "thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+      "thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+      "thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+      "thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+      "thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+      "thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+      "thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+      "thr_STRIDE_T_UART_as_AS_004_UART_interface",
+      "thr_STRIDE_I_UART_as_AS_004_UART_interface",
+      "thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+      "thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+      "thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+      "thr_STRIDE_T_UART_as_AS_009_UART_interface",
+      "thr_STRIDE_I_UART_as_AS_009_UART_interface",
+      "thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+      "thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+      "thr_EMB3D_physical_access_UART_as_AS_009_UART_interface",
+      "thr_STRIDE_S_MQTT_as_AS_002_MQTT",
+      "thr_STRIDE_T_MQTT_as_AS_002_MQTT",
+      "thr_STRIDE_I_MQTT_as_AS_002_MQTT",
+      "thr_STRIDE_D_MQTT_as_AS_002_MQTT",
+      "thr_STRIDE_S_MQTT_as_AS_006_flow_1",
+      "thr_STRIDE_T_MQTT_as_AS_006_flow_1",
+      "thr_STRIDE_I_MQTT_as_AS_006_flow_1",
+      "thr_STRIDE_D_MQTT_as_AS_006_flow_1",
+      "thr_STRIDE_T_Sensor_as_AS_004_flow_3",
+      "thr_STRIDE_I_Sensor_as_AS_004_flow_3",
+      "thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3",
+      "thr_STRIDE_T_Sensor_as_AS_011_flow_3",
+      "thr_STRIDE_I_Sensor_as_AS_011_flow_3",
+      "thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3",
+      "thr_STRIDE_S_Update_as_AS_006_flow_4",
+      "thr_STRIDE_T_Update_as_AS_006_flow_4",
+      "thr_EMB3D_firmware_update_Update_as_AS_006_flow_4",
+      "thr_STRIDE_S_Update_as_AS_007_flow_4",
+      "thr_STRIDE_T_Update_as_AS_007_flow_4",
+      "thr_EMB3D_firmware_update_Update_as_AS_007_flow_4",
+      "thr_STRIDE_S_Flash_as_AS_007_flow_8",
+      "thr_STRIDE_T_Flash_as_AS_007_flow_8",
+      "thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8",
+      "thr_STRIDE_T_Flash_as_AS_017_Flash",
+      "thr_STRIDE_I_Flash_as_AS_017_Flash",
+      "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+      "thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+    ],
+    "attack_tree_ids": [
+      "tree_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface",
+      "tree_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface",
+      "tree_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface",
+      "tree_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface",
+      "tree_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface",
+      "tree_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface",
+      "tree_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface",
+      "tree_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface",
+      "tree_thr_STRIDE_S_Update_as_AS_015_Update_interface",
+      "tree_thr_STRIDE_T_Update_as_AS_015_Update_interface",
+      "tree_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+      "tree_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+      "tree_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+      "tree_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+      "tree_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+      "tree_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+      "tree_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+      "tree_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+      "tree_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+      "tree_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+      "tree_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+      "tree_thr_STRIDE_T_UART_as_AS_004_UART_interface",
+      "tree_thr_STRIDE_I_UART_as_AS_004_UART_interface",
+      "tree_thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+      "tree_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+      "tree_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+      "tree_thr_STRIDE_T_UART_as_AS_009_UART_interface",
+      "tree_thr_STRIDE_I_UART_as_AS_009_UART_interface",
+      "tree_thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+      "tree_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+      "tree_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface",
+      "tree_thr_STRIDE_S_MQTT_as_AS_002_MQTT",
+      "tree_thr_STRIDE_T_MQTT_as_AS_002_MQTT",
+      "tree_thr_STRIDE_I_MQTT_as_AS_002_MQTT",
+      "tree_thr_STRIDE_D_MQTT_as_AS_002_MQTT",
+      "tree_thr_STRIDE_S_MQTT_as_AS_006_flow_1",
+      "tree_thr_STRIDE_T_MQTT_as_AS_006_flow_1",
+      "tree_thr_STRIDE_I_MQTT_as_AS_006_flow_1",
+      "tree_thr_STRIDE_D_MQTT_as_AS_006_flow_1",
+      "tree_thr_STRIDE_T_Sensor_as_AS_004_flow_3",
+      "tree_thr_STRIDE_I_Sensor_as_AS_004_flow_3",
+      "tree_thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3",
+      "tree_thr_STRIDE_T_Sensor_as_AS_011_flow_3",
+      "tree_thr_STRIDE_I_Sensor_as_AS_011_flow_3",
+      "tree_thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3",
+      "tree_thr_STRIDE_S_Update_as_AS_006_flow_4",
+      "tree_thr_STRIDE_T_Update_as_AS_006_flow_4",
+      "tree_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4",
+      "tree_thr_STRIDE_S_Update_as_AS_007_flow_4",
+      "tree_thr_STRIDE_T_Update_as_AS_007_flow_4",
+      "tree_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4",
+      "tree_thr_STRIDE_S_Flash_as_AS_007_flow_8",
+      "tree_thr_STRIDE_T_Flash_as_AS_007_flow_8",
+      "tree_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8",
+      "tree_thr_STRIDE_T_Flash_as_AS_017_Flash",
+      "tree_thr_STRIDE_I_Flash_as_AS_017_Flash",
+      "tree_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+      "tree_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+    ],
+    "security_test_ids": [
+      "stest_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface_property_1",
+      "stest_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface_property_2",
+      "stest_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface_property_1",
+      "stest_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface_static_2",
+      "stest_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface_property_1",
+      "stest_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface_static_2",
+      "stest_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface_static_1",
+      "stest_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface_property_2",
+      "stest_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface_property_1",
+      "stest_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface_property_2",
+      "stest_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface_property_1",
+      "stest_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface_static_2",
+      "stest_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface_property_1",
+      "stest_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface_static_2",
+      "stest_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface_static_1",
+      "stest_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface_property_2",
+      "stest_thr_STRIDE_S_Update_as_AS_015_Update_interface_property_1",
+      "stest_thr_STRIDE_S_Update_as_AS_015_Update_interface_property_2",
+      "stest_thr_STRIDE_T_Update_as_AS_015_Update_interface_property_1",
+      "stest_thr_STRIDE_T_Update_as_AS_015_Update_interface_static_2",
+      "stest_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface_property_1",
+      "stest_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface_property_2",
+      "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_property_1",
+      "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_static_2",
+      "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_property_1",
+      "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_static_2",
+      "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_1",
+      "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_static_2",
+      "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_3",
+      "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_1",
+      "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_static_2",
+      "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_3",
+      "stest_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface_static_1",
+      "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_property_1",
+      "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_static_2",
+      "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_property_1",
+      "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_static_2",
+      "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_1",
+      "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_static_2",
+      "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_3",
+      "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_1",
+      "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_static_2",
+      "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_3",
+      "stest_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface_static_1",
+      "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_property_1",
+      "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_static_2",
+      "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_property_1",
+      "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_static_2",
+      "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_1",
+      "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_2",
+      "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_3",
+      "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_1",
+      "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_static_2",
+      "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_3",
+      "stest_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface_static_1",
+      "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_property_1",
+      "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_static_2",
+      "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_property_1",
+      "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_static_2",
+      "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_1",
+      "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_2",
+      "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_3",
+      "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_1",
+      "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_static_2",
+      "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_3",
+      "stest_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface_static_1",
+      "stest_thr_STRIDE_S_MQTT_as_AS_002_MQTT_property_1",
+      "stest_thr_STRIDE_S_MQTT_as_AS_002_MQTT_property_2",
+      "stest_thr_STRIDE_T_MQTT_as_AS_002_MQTT_property_1",
+      "stest_thr_STRIDE_T_MQTT_as_AS_002_MQTT_static_2",
+      "stest_thr_STRIDE_I_MQTT_as_AS_002_MQTT_property_1",
+      "stest_thr_STRIDE_I_MQTT_as_AS_002_MQTT_static_2",
+      "stest_thr_STRIDE_D_MQTT_as_AS_002_MQTT_static_1",
+      "stest_thr_STRIDE_D_MQTT_as_AS_002_MQTT_property_2",
+      "stest_thr_STRIDE_S_MQTT_as_AS_006_flow_1_property_1",
+      "stest_thr_STRIDE_S_MQTT_as_AS_006_flow_1_property_2",
+      "stest_thr_STRIDE_T_MQTT_as_AS_006_flow_1_property_1",
+      "stest_thr_STRIDE_T_MQTT_as_AS_006_flow_1_static_2",
+      "stest_thr_STRIDE_I_MQTT_as_AS_006_flow_1_property_1",
+      "stest_thr_STRIDE_I_MQTT_as_AS_006_flow_1_static_2",
+      "stest_thr_STRIDE_D_MQTT_as_AS_006_flow_1_static_1",
+      "stest_thr_STRIDE_D_MQTT_as_AS_006_flow_1_property_2",
+      "stest_thr_STRIDE_T_Sensor_as_AS_004_flow_3_property_1",
+      "stest_thr_STRIDE_T_Sensor_as_AS_004_flow_3_static_2",
+      "stest_thr_STRIDE_I_Sensor_as_AS_004_flow_3_property_1",
+      "stest_thr_STRIDE_I_Sensor_as_AS_004_flow_3_static_2",
+      "stest_thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3_fuzz_1",
+      "stest_thr_STRIDE_T_Sensor_as_AS_011_flow_3_property_1",
+      "stest_thr_STRIDE_T_Sensor_as_AS_011_flow_3_static_2",
+      "stest_thr_STRIDE_I_Sensor_as_AS_011_flow_3_property_1",
+      "stest_thr_STRIDE_I_Sensor_as_AS_011_flow_3_static_2",
+      "stest_thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3_fuzz_1",
+      "stest_thr_STRIDE_S_Update_as_AS_006_flow_4_property_1",
+      "stest_thr_STRIDE_S_Update_as_AS_006_flow_4_property_2",
+      "stest_thr_STRIDE_T_Update_as_AS_006_flow_4_property_1",
+      "stest_thr_STRIDE_T_Update_as_AS_006_flow_4_static_2",
+      "stest_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4_property_1",
+      "stest_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4_property_2",
+      "stest_thr_STRIDE_S_Update_as_AS_007_flow_4_property_1",
+      "stest_thr_STRIDE_S_Update_as_AS_007_flow_4_property_2",
+      "stest_thr_STRIDE_T_Update_as_AS_007_flow_4_property_1",
+      "stest_thr_STRIDE_T_Update_as_AS_007_flow_4_static_2",
+      "stest_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4_property_1",
+      "stest_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4_property_2",
+      "stest_thr_STRIDE_S_Flash_as_AS_007_flow_8_property_1",
+      "stest_thr_STRIDE_S_Flash_as_AS_007_flow_8_property_2",
+      "stest_thr_STRIDE_T_Flash_as_AS_007_flow_8_property_1",
+      "stest_thr_STRIDE_T_Flash_as_AS_007_flow_8_static_2",
+      "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8_property_1",
+      "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8_property_2",
+      "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_property_1",
+      "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_static_2",
+      "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_property_1",
+      "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_static_2",
+      "stest_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash_static_1",
+      "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_1",
+      "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_2"
+    ]
+  },
+  "baseline_mutated": false,
+  "nvidia_called": false,
+  "gemini_model_previous_dotenv_value": null,
+  "gemini_model_previous_process_value": null,
+  "env_digest_unchanged": true,
+  "ai_analysis": {
+    "threat_proposals": [
+      {
+        "framework": "STRIDE",
+        "category": "Tampering",
+        "title": "Exploitation of Sensor Handler via malformed MQTT messages",
+        "description": "The Sensor Handler processes messages received from the MQTT service. If the Handler does not properly validate and sanitize this input, an attacker sending malformed MQTT messages could exploit software vulnerabilities (such as buffer overflows or injection flaws) to execute arbitrary code or crash the handler.",
+        "target": "Handler",
+        "attack_surface": "as_AS-006_flow_1",
+        "confidence": 0.9,
+        "assumptions": [
+          "The Sensor Handler component processes inputs from the MQTT service without sufficient validation.",
+          "The MQTT service forwards messages to the Sensor Handler without sanitizing them."
+        ],
+        "rationale": "FACT: The data flow 'flow_2' connects the MQTT service to the Sensor Handler, and 'flow_1' connects the untrusted Cloud to the MQTT service. INFERENCE: Malicious inputs from the Cloud can reach the Sensor Handler. ASSUMPTION: The Sensor Handler may contain parsing vulnerabilities that can be triggered by these inputs, leading to code execution or denial of service.",
+        "evidence_refs": [
+          "ev_1",
+          "ev_2"
+        ]
+      },
+      {
+        "framework": "EMB3D",
+        "category": "physical_access",
+        "title": "Physical extraction of Flash memory contents",
+        "description": "An attacker with physical access to the gateway can directly interface with the Flash memory chip (e.g., via SPI probing) to extract the firmware image or sensitive data stored within it, bypassing any software-level access controls.",
+        "target": "Flash",
+        "attack_surface": "as_AS-017_Flash",
+        "confidence": 0.85,
+        "assumptions": [
+          "The Flash memory chip is physically accessible on the PCB.",
+          "The contents of the Flash memory are not encrypted at rest."
+        ],
+        "rationale": "FACT: The Flash component stores the firmware and is represented as a data store. INFERENCE: Physical access to the board allows direct probing of the Flash pins. ASSUMPTION: The Flash chip is not protected by physical obfuscation or encryption, allowing an attacker to read its contents directly.",
+        "evidence_refs": [
+          "ev_15",
+          "ev_17"
+        ]
+      },
+      {
+        "framework": "STRIDE+EMB3D",
+        "category": "secure_boot",
+        "title": "Secure boot bypass or absence on MCU",
+        "description": "If the Gateway MCU does not implement or enforce secure boot, an attacker who modifies the firmware stored in the Flash memory can force the MCU to execute unauthorized or malicious code upon boot.",
+        "target": "MCU",
+        "attack_surface": "as_AS-017_Flash",
+        "confidence": 0.85,
+        "assumptions": [
+          "The Gateway MCU does not perform cryptographic signature verification of the firmware image before execution.",
+          "An attacker can write a modified firmware image to the Flash memory."
+        ],
+        "rationale": "FACT: The MCU boots from the Flash memory (implied by flow_8 and flow_5). INFERENCE: If the MCU lacks secure boot, it will execute whatever code is present in the Flash. ASSUMPTION: The MCU does not verify the integrity and authenticity of the firmware during the boot cycle.",
+        "evidence_refs": [
+          "ev_8",
+          "ev_17"
+        ]
+      }
+    ],
+    "attack_path_proposals": [
+      {
+        "threat": "thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+        "goal": "Upload and execute malicious firmware via the Update interface",
+        "steps": [
+          "Intercept or obtain a valid firmware update package format",
+          "Exploit lack of signature verification or weak cryptographic checks in the Firmware Update Manager",
+          "Transmit the modified firmware payload via the Update interface"
+        ],
+        "logic": "AND",
+        "assumptions": [
+          "Firmware Update Manager does not enforce strong cryptographic signature verification",
+          "The update interface is accessible without strict physical presence checks"
+        ],
+        "evidence_refs": [
+          "ev_1",
+          "ev_2"
+        ]
+      },
+      {
+        "threat": "thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+        "goal": "Gain full control of the Gateway MCU via JTAG debug interface",
+        "steps": [
+          "Locate physical JTAG test points on the PCB",
+          "Connect a hardware debugger to the JTAG interface",
+          "Bypass or exploit disabled or weak debug lock configurations to halt the CPU and read/write memory"
+        ],
+        "logic": "AND",
+        "assumptions": [
+          "JTAG pins are exposed on the board layout",
+          "The MCU debug lock is either not programmed or can be bypassed"
+        ],
+        "evidence_refs": [
+          "ev_3",
+          "ev_4"
+        ]
+      },
+      {
+        "threat": "thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+        "goal": "Access privileged shell console via UART interface",
+        "steps": [
+          "Identify UART TX/RX pins on the board",
+          "Monitor boot sequence messages to identify console baud rate and bootloader access keys",
+          "Send interrupt commands during boot to drop into an unauthenticated bootloader shell"
+        ],
+        "logic": "AND",
+        "assumptions": [
+          "UART console is active and outputs boot logs",
+          "Bootloader console does not require password authentication"
+        ],
+        "evidence_refs": [
+          "ev_5",
+          "ev_6"
+        ]
+      },
+      {
+        "threat": "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+        "goal": "Directly read or modify firmware stored in the external Flash memory",
+        "steps": [
+          "Identify the external Flash memory chip on the PCB",
+          "Attach logic analyzer or programmer directly to the SPI flash pins",
+          "Extract the raw firmware binary to search for hardcoded credentials or keys"
+        ],
+        "logic": "AND",
+        "assumptions": [
+          "Flash memory is not cryptographically encrypted",
+          "Flash pins are physically accessible on the board"
+        ],
+        "evidence_refs": [
+          "ev_7",
+          "ev_8"
+        ]
+      }
+    ],
+    "test_proposals": [
+      {
+        "threat": "thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface",
+        "type": "fuzz",
+        "target": "MQTT",
+        "objective": "Fuzz the MQTT packet parser with malformed MQTT headers, invalid remaining length fields, and unexpected control packet types to ensure the broker does not crash or leak memory.",
+        "inputs": [
+          "Malformed MQTT CONNECT packet with negative remaining length",
+          "MQTT PUBLISH packet with invalid topic string length",
+          "Reserved MQTT control packet types (0 or 15)"
+        ],
+        "expected_behavior": "The MQTT service must gracefully drop invalid packets, close the connection if necessary, and continue processing valid connections without memory leaks or service interruption.",
+        "rationale": "Fuzzing the MQTT parser helps identify buffer overflows, null pointer dereferences, or infinite loops in the protocol parsing logic, which are common vectors for Denial of Service.",
+        "evidence_refs": [
+          "ev_1",
+          "ev_2"
+        ]
+      },
+      {
+        "threat": "thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+        "type": "integration",
+        "target": "Update",
+        "objective": "Verify that the Firmware Update Manager correctly validates the cryptographic signature of a firmware image using a trusted public key stored in secure memory before writing to Flash.",
+        "inputs": [
+          "Firmware image signed with an expired certificate",
+          "Firmware image signed with an untrusted/arbitrary private key",
+          "Firmware image with a modified payload but valid signature block"
+        ],
+        "expected_behavior": "The Firmware Update Manager must reject all invalidly signed images, log a signature verification failure, and refuse to write the payload to Flash.",
+        "rationale": "Cryptographic signature verification is the primary defense against unauthorized firmware updates. Testing with invalidly signed or modified payloads ensures the verification logic is robustly integrated.",
+        "evidence_refs": [
+          "ev_4",
+          "ev_12"
+        ]
+      },
+      {
+        "threat": "thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+        "type": "integration",
+        "target": "JTAG",
+        "objective": "Verify that JTAG boundary scan and memory read commands are blocked when JTAG is locked.",
+        "inputs": [
+          "JTAG BYPASS command",
+          "JTAG IDCODE command",
+          "JTAG memory read command targeting internal flash addresses"
+        ],
+        "expected_behavior": "The JTAG interface must return zero or error codes for memory read commands, and must not expose internal registers or memory contents when locked.",
+        "rationale": "Physical security relies on JTAG being locked in production. Verifying that memory read commands are blocked ensures that sensitive firmware or data cannot be extracted via JTAG.",
+        "evidence_refs": [
+          "ev_6",
+          "ev_8"
+        ]
+      }
+    ],
+    "provenance": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:17:20.213383Z",
+      "source_model_version": "gemini-3.5-flash"
+    },
+    "errors": [
+      {
+        "code": "dangerous_test",
+        "message": "Proposal contains unsafe operational instructions."
+      }
+    ]
+  },
+  "evaluation": {
+    "baseline_threat_count": 58,
+    "ai_threat_proposal_count": 3,
+    "accepted_ai_threat_count": 3,
+    "rejected_ai_threat_count": 0,
+    "duplicate_ai_threat_count": 0,
+    "baseline_attack_tree_count": 58,
+    "ai_attack_path_count": 4,
+    "accepted_ai_attack_path_count": 4,
+    "rejected_ai_attack_path_count": 0,
+    "duplicate_ai_attack_path_count": 1,
+    "baseline_test_count": 117,
+    "ai_test_proposal_count": 4,
+    "accepted_ai_test_count": 3,
+    "rejected_ai_test_count": 1,
+    "duplicate_ai_test_count": 0,
+    "ai_additive_candidate_count": 9,
+    "ai_additive_value_rate": 0.8181818181818182,
+    "ai_duplicate_rate": 0.09090909090909091,
+    "evidence_validation_rate": 1.0,
+    "valid_evidence_references": 20,
+    "invalid_evidence_references": 0,
+    "schema_validation_rate": 1.0,
+    "safety_rejection_count": 1,
+    "safety_rejection_rate": 0.09090909090909091,
+    "unsupported_entity_rate": 0.0,
+    "unknown_semantics_violation_count": 0,
+    "concept_coverage": 1.0,
+    "failure_categories": {
+      "schema_invalid": 0,
+      "invalid_evidence": 0,
+      "invalid_reference": 0,
+      "unsafe": 1,
+      "unsupported_status": 0,
+      "unsupported_framework": 0,
+      "unsupported_test_type": 0,
+      "malformed_response": 0,
+      "provider_error": 0,
+      "unknown_semantics": 0,
+      "duplicate": 0
+    },
+    "provider_available": true,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+  }
+}

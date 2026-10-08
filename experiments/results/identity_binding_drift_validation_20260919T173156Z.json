@@ -1,0 +1,381 @@
+{
+  "schema_version": "identity_binding_drift_validation_v1",
+  "task": "1.95",
+  "timestamp": "2026-09-19T17:31:56Z",
+  "controlled_cases": [
+    {
+      "case_id": "A",
+      "expected_findings": 1,
+      "actual_findings": 1,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "findings=1 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "B",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "C",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "D",
+      "expected_findings": 1,
+      "actual_findings": 1,
+      "property_name": "authentication",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "API__interface",
+      "implementation_entity_id": "src_api",
+      "passed": true,
+      "detail": "findings=1 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "E",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "UNRESOLVED_ENTITY"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "missing_impl",
+      "passed": true,
+      "detail": "findings=0 classifications=['UNRESOLVED_ENTITY']"
+    },
+    {
+      "case_id": "F",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "AMBIGUOUS_BINDING",
+        "AMBIGUOUS_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls_a",
+      "passed": true,
+      "detail": "findings=0 classifications=['AMBIGUOUS_BINDING', 'AMBIGUOUS_BINDING']"
+    },
+    {
+      "case_id": "G",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "CONFLICTING_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_other",
+      "passed": true,
+      "detail": "findings=0 classifications=['CONFLICTING_BINDING']"
+    }
+  ],
+  "binding_results": [
+    {
+      "case_id": "A",
+      "expected_findings": 1,
+      "actual_findings": 1,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "findings=1 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "B",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "C",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "D",
+      "expected_findings": 1,
+      "actual_findings": 1,
+      "property_name": "authentication",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "API__interface",
+      "implementation_entity_id": "src_api",
+      "passed": true,
+      "detail": "findings=1 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "E",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "UNRESOLVED_ENTITY"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "missing_impl",
+      "passed": true,
+      "detail": "findings=0 classifications=['UNRESOLVED_ENTITY']"
+    },
+    {
+      "case_id": "F",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "AMBIGUOUS_BINDING",
+        "AMBIGUOUS_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls_a",
+      "passed": true,
+      "detail": "findings=0 classifications=['AMBIGUOUS_BINDING', 'AMBIGUOUS_BINDING']"
+    },
+    {
+      "case_id": "G",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "CONFLICTING_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_other",
+      "passed": true,
+      "detail": "findings=0 classifications=['CONFLICTING_BINDING']"
+    }
+  ],
+  "drift_results": [
+    {
+      "case_id": "A",
+      "entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "property_name": "encryption",
+      "expected": "enabled",
+      "observed": "disabled",
+      "reason": "Architecture evidence states encryption=enabled, while implementation/configuration evidence states encryption=disabled.",
+      "severity": "unknown",
+      "confidence": 0.5,
+      "status": "candidate",
+      "architecture_evidence_id": "e_arch",
+      "implementation_evidence_id": "e_src",
+      "binding_id": "cfg_bind_TLS__interface_src_tls_interface",
+      "binding_provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=TLS__interface implementation_entity_id=src_tls",
+      "provenance_complete": true
+    },
+    {
+      "case_id": "D",
+      "entity_id": "API__interface",
+      "implementation_entity_id": "src_api",
+      "property_name": "authentication",
+      "expected": "enabled",
+      "observed": "disabled",
+      "reason": "Architecture evidence states authentication=enabled, while implementation/configuration evidence states authentication=disabled.",
+      "severity": "unknown",
+      "confidence": 0.5,
+      "status": "candidate",
+      "architecture_evidence_id": "e_arch",
+      "implementation_evidence_id": "e_src",
+      "binding_id": "cfg_bind_API__interface_src_api_interface",
+      "binding_provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=API__interface implementation_entity_id=src_api",
+      "provenance_complete": true
+    }
+  ],
+  "unknown_safety": [
+    {
+      "case_id": "U1",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "U2",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [
+        "ACCEPTED_EXPLICIT_BINDING"
+      ],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    }
+  ],
+  "security_property_isolation": [
+    "IdentityBinding does not set encryption, authentication, authorization, privilege, trust, or exposure.",
+    "neutral pair accepted=True findings=0 mutations=0",
+    "encrypted remains unknown/unknown"
+  ],
+  "provenance_audit": [
+    {
+      "case_id": "A",
+      "entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "property_name": "encryption",
+      "expected": "enabled",
+      "observed": "disabled",
+      "reason": "Architecture evidence states encryption=enabled, while implementation/configuration evidence states encryption=disabled.",
+      "severity": "unknown",
+      "confidence": 0.5,
+      "status": "candidate",
+      "architecture_evidence_id": "e_arch",
+      "implementation_evidence_id": "e_src",
+      "binding_id": "cfg_bind_TLS__interface_src_tls_interface",
+      "binding_provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=TLS__interface implementation_entity_id=src_tls",
+      "provenance_complete": true
+    },
+    {
+      "case_id": "D",
+      "entity_id": "API__interface",
+      "implementation_entity_id": "src_api",
+      "property_name": "authentication",
+      "expected": "enabled",
+      "observed": "disabled",
+      "reason": "Architecture evidence states authentication=enabled, while implementation/configuration evidence states authentication=disabled.",
+      "severity": "unknown",
+      "confidence": 0.5,
+      "status": "candidate",
+      "architecture_evidence_id": "e_arch",
+      "implementation_evidence_id": "e_src",
+      "binding_id": "cfg_bind_API__interface_src_api_interface",
+      "binding_provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=API__interface implementation_entity_id=src_api",
+      "provenance_complete": true
+    }
+  ],
+  "severity_confidence_audit": {
+    "compare_drift_severity": "unknown",
+    "compare_drift_status": "candidate",
+    "compare_drift_confidence_cap": 0.5,
+    "identity_binding_alignment_confidence": 0.65,
+    "binding_confidence_copied_into_drift": false,
+    "drift_finding_has_implementation_entity_id_field": false,
+    "implementation_entity_id_recovered_from_alignment": true,
+    "alignment_source_field_on_drift_finding": false,
+    "gap": "DriftFinding.entity_id is the remapped architecture ID. Original implementation entity ID, binding ID, and alignment source are not DriftFinding fields; Task 1.95 does not add them."
+  },
+  "no_binding_controls": [
+    {
+      "case_id": "A_no_binding",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "encryption",
+      "binding_classifications": [],
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "passed": true,
+      "detail": "unmatched=True independent_l1_l2=False findings=0"
+    },
+    {
+      "case_id": "D_no_binding",
+      "expected_findings": 0,
+      "actual_findings": 0,
+      "property_name": "authentication",
+      "binding_classifications": [],
+      "architecture_entity_id": "API__interface",
+      "implementation_entity_id": "src_api",
+      "passed": true,
+      "detail": "unmatched=True independent_l1_l2=False findings=0"
+    }
+  ],
+  "gateway_baseline": {
+    "l1_l2": [
+      "Flash",
+      "JTAG",
+      "MQTT",
+      "UART"
+    ],
+    "l3_accepted": 0,
+    "drift": 0,
+    "freeze": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "freeze_passed": true
+  },
+  "regression": {
+    "align_canonical_models_unchanged": true,
+    "compare_drift_not_modified": true,
+    "contextual_rules_not_modified": true,
+    "evaluation_only": true
+  },
+  "metrics": {
+    "controlled_cases_total": 9,
+    "explicit_bindings_total": 10,
+    "accepted_bindings": 6,
+    "ambiguous_bindings": 2,
+    "unresolved_bindings": 1,
+    "conflicting_bindings": 1,
+    "positive_drift_cases": 2,
+    "correctly_suppressed_unknown": 3,
+    "correctly_suppressed_unresolved": 2,
+    "provenance_complete_findings": 2,
+    "drift_findings_without_bindings": 0,
+    "security_property_mutations": 0,
+    "alignment_heuristic_changes": 0,
+    "gateway_baseline_changes": 0
+  },
+  "repeatable": true,
+  "notes": [
+    "Positive cases A and D disappear when the IdentityBinding is removed.",
+    "UNKNOWN remains UNKNOWN. Ambiguous and unresolved bindings produce no drift."
+  ]
+}

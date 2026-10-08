@@ -1,0 +1,204 @@
+{
+  "schema_version": "identity_binding_provenance_v1",
+  "task": "1.96",
+  "timestamp": "2026-09-19T17:44:07Z",
+  "model_changes": [
+    "DriftFinding.architecture_entity_id optional",
+    "DriftFinding.implementation_entity_id optional",
+    "DriftFinding.identity_binding_id optional",
+    "DriftFinding.identity_binding_evidence_ids optional list",
+    "attach_alignment_provenance after compare_drift"
+  ],
+  "binding_positive_cases": [
+    {
+      "case_id": "A",
+      "finding_count": 1,
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "identity_binding_id": "cfg_bind_TLS__interface_src_tls_interface",
+      "architecture_evidence_id": "e_arch",
+      "implementation_evidence_id": "e_src",
+      "identity_binding_evidence_ids": [
+        "cfg_bind_ev_cfg_bind_TLS__interface_src_tls_interface"
+      ],
+      "complete": true,
+      "detail": "encryption"
+    },
+    {
+      "case_id": "D",
+      "finding_count": 1,
+      "architecture_entity_id": "API__interface",
+      "implementation_entity_id": "src_api",
+      "identity_binding_id": "cfg_bind_API__interface_src_api_interface",
+      "architecture_evidence_id": "e_arch",
+      "implementation_evidence_id": "e_src",
+      "identity_binding_evidence_ids": [
+        "cfg_bind_ev_cfg_bind_API__interface_src_api_interface"
+      ],
+      "complete": true,
+      "detail": "authentication"
+    }
+  ],
+  "non_binding_drift_cases": [
+    {
+      "case_id": "L2_protocol",
+      "finding_count": 1,
+      "architecture_entity_id": "arch_https",
+      "implementation_entity_id": "src_http",
+      "identity_binding_id": null,
+      "architecture_evidence_id": "e_arch",
+      "implementation_evidence_id": "e_src",
+      "identity_binding_evidence_ids": [],
+      "complete": true,
+      "detail": "protocol"
+    }
+  ],
+  "suppression_cases": [
+    {
+      "case_id": "B",
+      "finding_count": 0,
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "identity_binding_id": null,
+      "architecture_evidence_id": null,
+      "implementation_evidence_id": null,
+      "identity_binding_evidence_ids": [],
+      "complete": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "C",
+      "finding_count": 0,
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "identity_binding_id": null,
+      "architecture_evidence_id": null,
+      "implementation_evidence_id": null,
+      "identity_binding_evidence_ids": [],
+      "complete": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "E",
+      "finding_count": 0,
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "missing_impl",
+      "identity_binding_id": null,
+      "architecture_evidence_id": null,
+      "implementation_evidence_id": null,
+      "identity_binding_evidence_ids": [],
+      "complete": true,
+      "detail": "findings=0 classifications=['UNRESOLVED_ENTITY']"
+    },
+    {
+      "case_id": "F",
+      "finding_count": 0,
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls_a",
+      "identity_binding_id": null,
+      "architecture_evidence_id": null,
+      "implementation_evidence_id": null,
+      "identity_binding_evidence_ids": [],
+      "complete": true,
+      "detail": "findings=0 classifications=['AMBIGUOUS_BINDING', 'AMBIGUOUS_BINDING']"
+    },
+    {
+      "case_id": "G",
+      "finding_count": 0,
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_other",
+      "identity_binding_id": null,
+      "architecture_evidence_id": null,
+      "implementation_evidence_id": null,
+      "identity_binding_evidence_ids": [],
+      "complete": true,
+      "detail": "findings=0 classifications=['CONFLICTING_BINDING']"
+    },
+    {
+      "case_id": "U1",
+      "finding_count": 0,
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "identity_binding_id": null,
+      "architecture_evidence_id": null,
+      "implementation_evidence_id": null,
+      "identity_binding_evidence_ids": [],
+      "complete": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "U2",
+      "finding_count": 0,
+      "architecture_entity_id": "TLS__interface",
+      "implementation_entity_id": "src_tls",
+      "identity_binding_id": null,
+      "architecture_evidence_id": null,
+      "implementation_evidence_id": null,
+      "identity_binding_evidence_ids": [],
+      "complete": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    }
+  ],
+  "provenance_completeness": {
+    "binding_driven_drift_findings": 2,
+    "findings_with_architecture_provenance": 2,
+    "findings_with_implementation_provenance": 2,
+    "findings_with_binding_provenance": 2,
+    "findings_with_complete_provenance": 2,
+    "provenance_gaps": 0
+  },
+  "confidence_isolation": {
+    "binding_alignment_confidence": 0.65,
+    "drift_confidence_cap": 0.5,
+    "binding_confidence_copied": false,
+    "positive_confidences": [
+      "encryption",
+      "authentication"
+    ],
+    "l2_confidence_le_cap": true
+  },
+  "backward_compatibility": {
+    "old_payload_loads": true,
+    "compare_drift_without_alignment_omits_binding": true,
+    "direct_compare_omits_implementation_entity_id": true
+  },
+  "serialization_results": {
+    "optional_fields_in_dump": true,
+    "null_binding_serializes": true
+  },
+  "frontend_results": {
+    "summary": "Drift findings list shows Architecture Evidence, Implementation Evidence, and Configuration Binding Evidence when identity_binding_id is present.",
+    "new_panel": false
+  },
+  "gateway_baseline": {
+    "l1_l2": [
+      "Flash",
+      "JTAG",
+      "MQTT",
+      "UART"
+    ],
+    "l3_accepted": 0,
+    "drift": 0,
+    "freeze": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "freeze_passed": true
+  },
+  "regression": {
+    "align_canonical_models_has_no_bindings": true,
+    "unknown_handling_unchanged": true,
+    "no_new_gateway_matches": true
+  },
+  "repeatable": true,
+  "notes": [
+    "Detection conditions are unchanged. Provenance is attached after compare_drift.",
+    "Non-binding findings keep identity_binding_id null."
+  ]
+}

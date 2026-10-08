@@ -1,0 +1,49 @@
+{
+  "kind": "gemini_threat_reasoning_smoke",
+  "task": "1.17d",
+  "scenario_id": "connected_sensor_gateway",
+  "started_at": "2026-09-13T12:41:44.219093+00:00",
+  "completed_at": "2026-09-13T12:42:45.047939+00:00",
+  "timestamp": "2026-09-13T12:42:45.047939+00:00",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "duration_ms": 60828,
+  "http_status": 404,
+  "structured_output_parsed": false,
+  "proposal_count": 0,
+  "validator_accepted": 0,
+  "validator_rejected": 1,
+  "errors": [
+    {
+      "code": "http_error",
+      "message": "Gemini API returned HTTP 404."
+    }
+  ],
+  "evidence_validation": {
+    "invalid_evidence_errors": 0
+  },
+  "unknown_semantics_validation": {
+    "unknown_semantics_errors": 0
+  },
+  "baseline_mutated": false,
+  "gemini_call_ok": false,
+  "ai_analysis": {
+    "threat_proposals": [],
+    "attack_path_proposals": [],
+    "test_proposals": [],
+    "provenance": {
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_version": "THREAT_REASONING_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T12:41:44.242674Z",
+      "source_model_version": null
+    },
+    "errors": [
+      {
+        "code": "http_error",
+        "message": "Gemini API returned HTTP 404."
+      }
+    ]
+  }
+}

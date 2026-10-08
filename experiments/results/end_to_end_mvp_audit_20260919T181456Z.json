@@ -1,0 +1,399 @@
+{
+  "schema_version": "end_to_end_mvp_audit_v1",
+  "task": "1.97",
+  "timestamp": "2026-09-19T18:14:56Z",
+  "data_lineage_audit": {
+    "verdict": "Yes on the align_and_compare path: architecture evidence, IdentityBinding configuration evidence, implementation evidence, and DriftFinding IDs are independently resolvable.",
+    "discontinuities": [
+      "run_drift/analyze_project do not invoke this path",
+      "DriftFindingView does not embed a Configuration Binding Evidence object; the UI uses identity_binding_* ID fields"
+    ],
+    "steps": [
+      {
+        "step": "architecture_entity",
+        "id": "TLS__interface"
+      },
+      {
+        "step": "architecture_evidence",
+        "id": "e_arch"
+      },
+      {
+        "step": "identity_binding",
+        "id": "cfg_bind_TLS__interface_src_tls_interface",
+        "why": "explicit 1:1 configuration record"
+      },
+      {
+        "step": "configuration_evidence",
+        "ids": [
+          "cfg_bind_ev_cfg_bind_TLS__interface_src_tls_interface"
+        ],
+        "excerpt": "$.identity_bindings[0] architecture_entity_id=TLS__interface implementation_entity_id=src_tls"
+      },
+      {
+        "step": "implementation_entity",
+        "id": "src_tls"
+      },
+      {
+        "step": "implementation_evidence",
+        "id": "e_src"
+      },
+      {
+        "step": "property",
+        "name": "encryption",
+        "expected": "enabled",
+        "observed": "disabled"
+      },
+      {
+        "step": "drift_finding",
+        "id": "drift_TLS__interface_encryption",
+        "reason": "Architecture evidence states encryption=enabled, while implementation/configuration evidence states encryption=disabled.",
+        "serialized_keys": [
+          "architecture_entity_id",
+          "architecture_evidence_id",
+          "assumptions",
+          "confidence",
+          "entity_id",
+          "expected",
+          "id",
+          "identity_binding_evidence_ids",
+          "identity_binding_id",
+          "implementation_entity_id",
+          "implementation_evidence_id",
+          "observed",
+          "property_name",
+          "reason",
+          "severity",
+          "status"
+        ]
+      }
+    ]
+  },
+  "positive_cases": [
+    {
+      "case_id": "A",
+      "passed": true,
+      "detail": "findings=1 accepted=1"
+    },
+    {
+      "case_id": "D",
+      "passed": true,
+      "detail": "findings=1 accepted=1"
+    }
+  ],
+  "negative_cases": [
+    {
+      "case_id": "B",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "C",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "E",
+      "passed": true,
+      "detail": "findings=0 classifications=['UNRESOLVED_ENTITY']"
+    },
+    {
+      "case_id": "F",
+      "passed": true,
+      "detail": "findings=0 classifications=['AMBIGUOUS_BINDING', 'AMBIGUOUS_BINDING']"
+    },
+    {
+      "case_id": "G",
+      "passed": true,
+      "detail": "findings=0 classifications=['CONFLICTING_BINDING']"
+    },
+    {
+      "case_id": "U1",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "U2",
+      "passed": true,
+      "detail": "findings=0 classifications=['ACCEPTED_EXPLICIT_BINDING']"
+    },
+    {
+      "case_id": "n_to_1",
+      "passed": true,
+      "detail": "findings=0 classes=['AMBIGUOUS_BINDING', 'AMBIGUOUS_BINDING']"
+    },
+    {
+      "case_id": "missing_binding",
+      "passed": true,
+      "detail": "findings=0"
+    },
+    {
+      "case_id": "malformed_binding",
+      "passed": true,
+      "detail": "extra encrypted field rejected"
+    }
+  ],
+  "precedence_audit": [
+    {
+      "case_id": "corroborating",
+      "passed": true,
+      "detail": "protocol_type"
+    },
+    {
+      "case_id": "conflicting",
+      "passed": true,
+      "detail": "protocol_type"
+    },
+    {
+      "case_id": "competing_explicit",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "case_id": "binding_alongside_l3",
+      "passed": true,
+      "detail": "l3=1"
+    }
+  ],
+  "security_property_isolation": [
+    "IdentityBinding changes correspondence only.",
+    "encrypted/authenticated unchanged mutations=0"
+  ],
+  "unknown_semantics": [
+    {
+      "case_id": "encryption_known_unknown",
+      "passed": true,
+      "detail": "findings=0"
+    },
+    {
+      "case_id": "encryption_unknown_known",
+      "passed": true,
+      "detail": "findings=0"
+    },
+    {
+      "case_id": "authentication_unknown",
+      "passed": true,
+      "detail": "findings=0"
+    },
+    {
+      "case_id": "privilege_unknown",
+      "passed": true,
+      "detail": "unknown"
+    },
+    {
+      "case_id": "exposure_unknown",
+      "passed": true,
+      "detail": "unknown!=disabled"
+    }
+  ],
+  "provenance_audit": [
+    {
+      "case_id": "A_provenance",
+      "passed": true,
+      "detail": "$.identity_bindings[0] architecture_entity_id=TLS__interface implementation_entity_id=src_tls"
+    },
+    {
+      "case_id": "D_provenance",
+      "passed": true,
+      "detail": "$.identity_bindings[0] architecture_entity_id=API__interface implementation_entity_id=src_api"
+    }
+  ],
+  "persistence_audit": [
+    {
+      "case_id": "api_view",
+      "passed": true,
+      "detail": "cfg_bind_TLS__interface_src_tls_interface"
+    },
+    {
+      "case_id": "old_record",
+      "passed": true,
+      "detail": "optional fields default empty"
+    },
+    {
+      "case_id": "l2_null_binding",
+      "passed": true,
+      "detail": "src_http"
+    },
+    {
+      "case_id": "direct_compare_drift",
+      "passed": true,
+      "detail": "same model"
+    }
+  ],
+  "frontend_audit": [
+    {
+      "case_id": "binding_headings",
+      "passed": true,
+      "detail": "DriftFindings.tsx or backend contract fixture"
+    },
+    {
+      "case_id": "binding_conditional",
+      "passed": true,
+      "detail": "L1/L2 cards omit binding block when id is null"
+    }
+  ],
+  "gateway_audit": {
+    "l1_l2": [
+      "Flash",
+      "JTAG",
+      "MQTT",
+      "UART"
+    ],
+    "l3_accepted": 0,
+    "drift": 0,
+    "overlay_declared_correspondences": [
+      "Handler\u2194src_fn_firmware_c_handle_request"
+    ],
+    "overlay_not_inference": true,
+    "overlay_drift": 0,
+    "freeze": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "freeze_passed": true
+  },
+  "attack_model_isolation": {
+    "freeze": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "freeze_passed": true,
+    "identity_binding_changes_attack_model": false
+  },
+  "reproducibility": {
+    "semantic_repeatable": true,
+    "excluded": [
+      "timestamp"
+    ]
+  },
+  "safety_boundaries": [
+    {
+      "case_id": "no_handler_name",
+      "passed": true,
+      "detail": "handle_request name is not an ID"
+    },
+    {
+      "case_id": "no_embeddings_llm",
+      "passed": true,
+      "detail": "source_alignment.py"
+    },
+    {
+      "case_id": "no_spi_dma_heuristic",
+      "passed": true,
+      "detail": "gateway matches"
+    }
+  ],
+  "capability_matrix": [
+    {
+      "capability": "architecture extraction",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "Mermaid parse_mermaid \u2192 CanonicalModel; gateway 6 components / 4 interfaces / 8 flows"
+    },
+    {
+      "capability": "canonical security model",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "CanonicalModel extra-constrained entities; analysis enrich path"
+    },
+    {
+      "capability": "attack-surface detection",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "gateway attack_surface_count freeze_ok=True"
+    },
+    {
+      "capability": "STRIDE/EMB3D candidate generation",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "gateway 58 threats / 58 trees"
+    },
+    {
+      "capability": "attack trees",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "gateway attack_tree_count=58"
+    },
+    {
+      "capability": "security-test generation",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "gateway 117 tests / 117 validation results"
+    },
+    {
+      "capability": "safe local validation",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "deterministic validators; UNKNOWN not disabled"
+    },
+    {
+      "capability": "AI proposal layer",
+      "status": "PARTIALLY_VALIDATED",
+      "evidence": "optional post-analysis proposals; never merged into CanonicalModel"
+    },
+    {
+      "capability": "deterministic evaluation",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "repeatable Task 1.95/1.96/1.97 reports excluding timestamps"
+    },
+    {
+      "capability": "source-code extraction",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "SourceCodeIR embedded_probe functions/interfaces/operations"
+    },
+    {
+      "capability": "architecture/source alignment",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "L1/L2 MQTT/JTAG/UART/Flash; L3=0 on gateway"
+    },
+    {
+      "capability": "explicit configuration binding",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "IdentityBinding overlay ACCEPTED/AMBIGUOUS/UNRESOLVED/CONFLICTING"
+    },
+    {
+      "capability": "implementation drift detection",
+      "status": "PARTIALLY_VALIDATED",
+      "evidence": "align_and_compare binding-driven A/D; HTTP APIs still exact-ID compare_drift"
+    },
+    {
+      "capability": "provenance/auditability",
+      "status": "IMPLEMENTED_AND_VALIDATED",
+      "evidence": "DriftFinding optional entity/binding IDs; positives_ok=True"
+    },
+    {
+      "capability": "frontend workflow",
+      "status": "PARTIALLY_VALIDATED",
+      "evidence": "Drift cards distinguish evidence roles; Detect Drift does not submit identity_bindings"
+    }
+  ],
+  "critical_gap": {
+    "outcome": "CRITICAL_MVP_GAP_IDENTIFIED",
+    "gap": "Binding-driven drift is not reachable from project/drift HTTP APIs.",
+    "evidence": "run_drift and analyze_project call compare_drift on exact IDs. ConfigurationArtifact.identity_bindings are ignored. Detect Drift UI posts Mermaid text, not identity_bindings.",
+    "why_it_matters": "An auditor can complete the chain in tests/eval via align_and_compare, but not through the product Analyze/Detect Drift workflows.",
+    "smallest_next_task": "Wire optional IdentityBinding overlay into project/drift analysis without changing compare_drift semantics.",
+    "must_remain_unchanged": [
+      "L1/L2 matching heuristics",
+      "L3 contextual rules",
+      "compare_drift UNKNOWN/known conditions",
+      "threat/surface/tree/test generation",
+      "gateway freeze 6/4/8/15/58/58/117/117 without bindings"
+    ]
+  },
+  "regression": {
+    "align_canonical_models_unbound": true,
+    "api_consumes_identity_bindings": false,
+    "security_property_mutations": 0,
+    "freeze_passed": true
+  },
+  "repeatable": true,
+  "notes": [
+    "Task 1.97 does not add alignment, heuristics, or API wiring.",
+    "Explicit bindings remain configuration-declared correspondence, not discovery."
+  ]
+}

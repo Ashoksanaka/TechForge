@@ -1,0 +1,6 @@
+flowchart LR
+    Client[External Client]
+    App[HTTP Service]
+    Store[(Application Database)]
+    Client -->|HTTP| App
+    App --> Store

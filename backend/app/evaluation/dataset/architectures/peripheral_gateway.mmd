@@ -1,0 +1,6 @@
+flowchart LR
+    Sensor[External Sensor]
+    MCU[Gateway MCU]
+    App[MQTT Service]
+    Sensor -->|SPI/I2C| MCU
+    MCU --> App

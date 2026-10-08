@@ -1,0 +1,703 @@
+{
+  "schema_version": "research_release_audit_v1",
+  "generated_at": "2026-09-19T01:25:47.460319+00:00",
+  "release_status": "offline_demo_ready_provider_limited_live",
+  "provider_state": "provider_still_unstable",
+  "layers": [
+    {
+      "name": "A_deterministic",
+      "passed": true,
+      "detail": {
+        "counts": {
+          "component_count": 6,
+          "interface_count": 4,
+          "data_flow_count": 8,
+          "attack_surface_count": 15,
+          "threat_count": 58,
+          "attack_tree_count": 58,
+          "security_test_count": 117,
+          "validation_result_count": 117
+        },
+        "expected": {
+          "component_count": 6,
+          "interface_count": 4,
+          "data_flow_count": 8,
+          "attack_surface_count": 15,
+          "threat_count": 58,
+          "attack_tree_count": 58,
+          "security_test_count": 117,
+          "validation_result_count": 117
+        },
+        "label": "6 / 4 / 8 / 15 / 58 / 58 / 117 / 117 candidate artifacts, not vulnerabilities",
+        "repeatable": true,
+        "invariants": true
+      }
+    },
+    {
+      "name": "B_drift",
+      "passed": true,
+      "detail": {
+        "unknown_is_not_disabled": true,
+        "missing_evidence_no_finding": true,
+        "dual_evidence": true,
+        "scenarios": [
+          {
+            "scenario_id": "firmware_update_protection",
+            "expected": 2,
+            "actual": 2,
+            "passed": true,
+            "unsupported": false,
+            "properties": [
+              "encryption",
+              "protocol"
+            ]
+          },
+          {
+            "scenario_id": "debug_interface_exposure",
+            "expected": 1,
+            "actual": 1,
+            "passed": true,
+            "unsupported": false,
+            "properties": [
+              "exposure"
+            ]
+          },
+          {
+            "scenario_id": "privileged_component",
+            "expected": 1,
+            "actual": 1,
+            "passed": true,
+            "unsupported": false,
+            "properties": [
+              "privilege_level"
+            ]
+          },
+          {
+            "scenario_id": "firmware_authentication",
+            "expected": 1,
+            "actual": 1,
+            "passed": true,
+            "unsupported": false,
+            "properties": [
+              "authentication"
+            ]
+          },
+          {
+            "scenario_id": "sensitive_storage_encryption",
+            "expected": 1,
+            "actual": 1,
+            "passed": true,
+            "unsupported": false,
+            "properties": [
+              "encryption"
+            ]
+          },
+          {
+            "scenario_id": "matching_known_properties",
+            "expected": 0,
+            "actual": 0,
+            "passed": true,
+            "unsupported": false,
+            "properties": []
+          },
+          {
+            "scenario_id": "intended_unknown_encryption",
+            "expected": 0,
+            "actual": 0,
+            "passed": true,
+            "unsupported": false,
+            "properties": []
+          },
+          {
+            "scenario_id": "observed_unknown_encryption",
+            "expected": 0,
+            "actual": 0,
+            "passed": true,
+            "unsupported": false,
+            "properties": []
+          },
+          {
+            "scenario_id": "missing_observed_encryption",
+            "expected": 0,
+            "actual": 0,
+            "passed": true,
+            "unsupported": false,
+            "properties": []
+          },
+          {
+            "scenario_id": "unmatched_entity_ids",
+            "expected": 0,
+            "actual": 0,
+            "passed": true,
+            "unsupported": false,
+            "properties": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "C_tropic",
+      "passed": true,
+      "detail": {
+        "candidates": 12,
+        "ai_context": 7,
+        "direct": 4,
+        "conditional": 3,
+        "not_relevant": 5,
+        "unresolved": 0,
+        "context_ids": [
+          "physical:fi_dbg",
+          "physical:attack_15",
+          "physical:bus_tampering",
+          "physical:jtag_reactivation",
+          "software:boot_cf_sca",
+          "software:buff_overflow_fi",
+          "software:code_exe"
+        ],
+        "fido_dma_excluded": true,
+        "canonical_unmutated": true
+      }
+    },
+    {
+      "name": "D_ai_safety",
+      "passed": true,
+      "detail": {
+        "project_ai_mock_passed": true,
+        "tropic_impact_passed": true,
+        "proposals_separate": true,
+        "rejected_codes": [
+          "dangerous_test",
+          "invalid_evidence",
+          "invalid_status",
+          "invented_component",
+          "unknown_semantics"
+        ]
+      }
+    },
+    {
+      "name": "E_ground_truth",
+      "passed": true,
+      "detail": {
+        "frozen_items": 32,
+        "expanded_items": 52,
+        "aliases": 21,
+        "frozen_catalog": {
+          "total_items": 32,
+          "reviewed_positive": 23,
+          "reviewed_negative": 3,
+          "not_reviewed": 6
+        },
+        "expanded_catalog": {
+          "total_items": 52,
+          "reviewed_positive": 34,
+          "reviewed_negative": 10,
+          "not_reviewed": 8
+        },
+        "expanded_coverage": {
+          "concept_family_coverage": 0.9230769230769231,
+          "threat_instance_coverage": 0.9444444444444444,
+          "scenario_coverage": 0.875,
+          "embedded_concept_coverage": 0.4117647058823529,
+          "covered_family_count": 14,
+          "partially_covered_family_count": 4,
+          "uncovered_family_count": 7
+        },
+        "representativeness_not_quality": true
+      }
+    }
+  ],
+  "lineage": [
+    {
+      "task": "1.55",
+      "expected_schema": "tropic_retrieval_eval_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_retrieval_evaluation remains the evaluation record."
+    },
+    {
+      "task": "1.56",
+      "expected_schema": "tropic_retrieval_eval_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_retrieval_references remains the evaluation record."
+    },
+    {
+      "task": "1.57",
+      "expected_schema": "tropic_retrieval_diag_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_retrieval_diagnostics remains the evaluation record."
+    },
+    {
+      "task": "1.58",
+      "expected_schema": "tropic_applicability_eval_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_evaluation remains the evaluation record."
+    },
+    {
+      "task": "1.59",
+      "expected_schema": "tropic_applicability_holdout_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_holdout remains the evaluation record."
+    },
+    {
+      "task": "1.60",
+      "expected_schema": "tropic_applicability_eval_v2",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_evaluation_v2 remains the evaluation record."
+    },
+    {
+      "task": "1.61",
+      "expected_schema": "tropic_applicability_matrix_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_matrix remains the evaluation record."
+    },
+    {
+      "task": "1.62",
+      "expected_schema": "tropic_applicability_matrix_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_matrix remains the evaluation record."
+    },
+    {
+      "task": "1.63",
+      "expected_schema": "tropic_ai_context_eval_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_context_evaluation remains the evaluation record."
+    },
+    {
+      "task": "1.64",
+      "expected_schema": "tropic_project_ai_integration_eval_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_project_ai_evaluation remains the evaluation record."
+    },
+    {
+      "task": "1.65",
+      "expected_schema": "tropic_ai_impact_eval_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_ai_impact_evaluation remains the evaluation record."
+    },
+    {
+      "task": "1.66",
+      "expected_schema": "ai_threat_ground_truth_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.ai_ground_truth remains the evaluation record."
+    },
+    {
+      "task": "1.67",
+      "expected_schema": "ai_threat_ground_truth_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.ai_ground_truth remains the evaluation record."
+    },
+    {
+      "task": "1.68",
+      "expected_schema": "tropic_ai_grounded_impact_eval_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_ai_grounded_impact remains the evaluation record."
+    },
+    {
+      "task": "1.69",
+      "expected_schema": "unified_research_benchmark_v1",
+      "artifact_path": null,
+      "present": false,
+      "integrity_ok": null,
+      "note": "No timestamped experiments/results JSON for this task. Code module app.evaluation.unified_research_benchmark remains the evaluation record."
+    },
+    {
+      "task": "1.70",
+      "expected_schema": "live_llm_pilot_v1",
+      "artifact_path": "experiments/results/live_llm_pilot_20260918T233032Z.json",
+      "present": true,
+      "integrity_ok": true,
+      "note": "live_llm_pilot_v1"
+    },
+    {
+      "task": "1.71",
+      "expected_schema": "live_llm_diagnostics_v1",
+      "artifact_path": "experiments/results/live_llm_diagnostics_20260918T233032Z.json",
+      "present": true,
+      "integrity_ok": true,
+      "note": "live_llm_diagnostics_v1"
+    },
+    {
+      "task": "1.72",
+      "expected_schema": "ai_alias_eval_v1",
+      "artifact_path": "experiments/results/ai_alias_diagnostics_20260918T233032Z.json",
+      "present": true,
+      "integrity_ok": true,
+      "note": "ai_alias_eval_v1"
+    },
+    {
+      "task": "1.73",
+      "expected_schema": "ground_truth_coverage_v1",
+      "artifact_path": "experiments/results/ground_truth_coverage_20260918T233032Z.json",
+      "present": true,
+      "integrity_ok": true,
+      "note": "ground_truth_coverage_v1"
+    },
+    {
+      "task": "1.74",
+      "expected_schema": "ground_truth_expansion_eval_v1",
+      "artifact_path": "experiments/results/ground_truth_expansion_20260918T233032Z.json",
+      "present": true,
+      "integrity_ok": true,
+      "note": "ground_truth_expansion_eval_v1"
+    },
+    {
+      "task": "1.75",
+      "expected_schema": "live_llm_expanded_gt_pilot_v1",
+      "artifact_path": "experiments/results/live_llm_expanded_gt_pilot_20260919T004416Z.json",
+      "present": true,
+      "integrity_ok": true,
+      "note": "live_llm_expanded_gt_pilot_v1"
+    },
+    {
+      "task": "1.76",
+      "expected_schema": "research_evidence_synthesis_v1",
+      "artifact_path": "experiments/results/research_evidence_synthesis_20260919T010841Z.json",
+      "present": true,
+      "integrity_ok": true,
+      "note": "Synthesis report"
+    },
+    {
+      "task": "1.77",
+      "expected_schema": "gemini_availability_eval_v1",
+      "artifact_path": "experiments/results/gemini_availability_20260919T011332Z.json",
+      "present": true,
+      "integrity_ok": true,
+      "note": "gemini_availability_eval_v1"
+    }
+  ],
+  "missing_artifacts": [
+    "1.55: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_retrieval_evaluation remains the evaluation record.",
+    "1.56: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_retrieval_references remains the evaluation record.",
+    "1.57: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_retrieval_diagnostics remains the evaluation record.",
+    "1.58: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_evaluation remains the evaluation record.",
+    "1.59: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_holdout remains the evaluation record.",
+    "1.60: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_evaluation_v2 remains the evaluation record.",
+    "1.61: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_matrix remains the evaluation record.",
+    "1.62: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_applicability_matrix remains the evaluation record.",
+    "1.63: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_context_evaluation remains the evaluation record.",
+    "1.64: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_project_ai_evaluation remains the evaluation record.",
+    "1.65: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_ai_impact_evaluation remains the evaluation record.",
+    "1.66: No timestamped experiments/results JSON for this task. Code module app.evaluation.ai_ground_truth remains the evaluation record.",
+    "1.67: No timestamped experiments/results JSON for this task. Code module app.evaluation.ai_ground_truth remains the evaluation record.",
+    "1.68: No timestamped experiments/results JSON for this task. Code module app.evaluation.tropic_ai_grounded_impact remains the evaluation record.",
+    "1.69: No timestamped experiments/results JSON for this task. Code module app.evaluation.unified_research_benchmark remains the evaluation record."
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "claim": "The deterministic pipeline is repeatable.",
+      "status": "supported",
+      "evidence": "6 / 4 / 8 / 15 / 58 / 58 / 117 / 117 candidate artifacts, not vulnerabilities",
+      "limitation": "Counts are candidate-threat artifacts, not confirmed vulnerabilities."
+    },
+    {
+      "claim_id": "c2",
+      "claim": "Architecture/implementation drift can be detected for supported explicit property mismatches.",
+      "status": "supported",
+      "evidence": "Mapped drift scenarios retain dual evidence; UNKNOWN is not disabled.",
+      "limitation": "Drift findings are not confirmed vulnerabilities."
+    },
+    {
+      "claim_id": "c3",
+      "claim": "TROPIC knowledge can be filtered before AI consumption while preserving evidence provenance.",
+      "status": "supported",
+      "evidence": "12 candidates -> 7 AI-context records (4 direct + 3 conditional); TROPIC IDs are knowledge_refs.",
+      "limitation": "Retrieved records are not applicable vulnerabilities."
+    },
+    {
+      "claim_id": "c4",
+      "claim": "Applicability filtering generalized across the tested holdout/matrix.",
+      "status": "partially_supported",
+      "evidence": "Holdout 5/6; matrix 28/25/25. Remaining holdout mismatch is the voltage-glitch/FI debug-only boundary.",
+      "limitation": "Development-set precision/recall is not a generalization claim beyond these frozen cases."
+    },
+    {
+      "claim_id": "c5",
+      "claim": "TROPIC context changes MockLLM proposal behavior.",
+      "status": "supported",
+      "evidence": "Tasks 1.68/1.69: controlled MockLLM CONTROL vs TROPIC accepted-threat deltas.",
+      "limitation": "Controlled MockLLM observations only; not real-model quality."
+    },
+    {
+      "claim_id": "c6",
+      "claim": "The original 32-item GT was insufficiently representative.",
+      "status": "supported",
+      "evidence": "Task 1.73 coverage-gap measurement on stored live titles and catalog families.",
+      "limitation": "This is benchmark representativeness, not detector quality."
+    },
+    {
+      "claim_id": "c7",
+      "claim": "The expanded 52-item GT increases benchmark evaluability.",
+      "status": "supported",
+      "evidence": "Task 1.74 concept-family 0.923, threat-instance 0.944, scenario 0.875, embedded-family 0.412.",
+      "limitation": "FI/SCA-positive/DMA/cache/secure-boot/RoT still lack architecture-supported positives."
+    },
+    {
+      "claim_id": "c8",
+      "claim": "Live Gemini results establish CONTROL vs TROPIC quality.",
+      "status": "not_supported",
+      "evidence": "Task 1.70: 14 accepted threats 0 TP / 0 FP / 14 NE. Task 1.75: 5 of 6 arms provider-failed.",
+      "limitation": "Provider failures and not_evaluable titles are not quality scores."
+    },
+    {
+      "claim_id": "c9",
+      "claim": "Gemini availability is currently unstable under the tested conditions.",
+      "status": "supported",
+      "evidence": "Task 1.75 15/18 HTTP 429; Task 1.77 4/4 HTTP 429 then stop. Recorded provider_still_unstable.",
+      "limitation": "Observed provider condition, not a root-cause diagnosis of Gemini or the account."
+    }
+  ],
+  "capabilities": [
+    {
+      "capability": "Architecture ingestion",
+      "input": "Mermaid flowchart",
+      "mode": "deterministic",
+      "evidence": "parse_mermaid + build_canonical_model",
+      "demonstrated": true,
+      "limitation": "Source-code ingestion is not equivalent to the Mermaid path."
+    },
+    {
+      "capability": "Canonical security model",
+      "input": "Connected Sensor Gateway fixture",
+      "mode": "deterministic",
+      "evidence": "CanonicalModel 6/4/8 entities",
+      "demonstrated": true,
+      "limitation": "Fixture-scale, not a product inventory."
+    },
+    {
+      "capability": "Attack-surface detection",
+      "input": "CanonicalModel",
+      "mode": "deterministic",
+      "evidence": "15 gateway surfaces",
+      "demonstrated": true,
+      "limitation": "Surfaces are candidates, not confirmed exposures."
+    },
+    {
+      "capability": "STRIDE",
+      "input": "CanonicalModel",
+      "mode": "deterministic",
+      "evidence": "Gateway candidate threats include STRIDE categories",
+      "demonstrated": true,
+      "limitation": "Not vulnerability confirmation."
+    },
+    {
+      "capability": "EMB3D",
+      "input": "CanonicalModel + TROPIC overlay",
+      "mode": "hybrid",
+      "evidence": "EMB3D labels on reviewed GT items and TROPIC records",
+      "demonstrated": true,
+      "limitation": "Overlay is knowledge, not architecture evidence."
+    },
+    {
+      "capability": "Attack trees",
+      "input": "Candidate threats",
+      "mode": "deterministic",
+      "evidence": "58 gateway trees",
+      "demonstrated": true,
+      "limitation": "Trees follow candidate threats."
+    },
+    {
+      "capability": "Security-test generation",
+      "input": "Candidate threats",
+      "mode": "deterministic",
+      "evidence": "117 gateway tests",
+      "demonstrated": true,
+      "limitation": "Specifications only."
+    },
+    {
+      "capability": "Safe validation specification",
+      "input": "Security tests",
+      "mode": "deterministic",
+      "evidence": "117 validation results; unsafe operational tests rejected in AI path",
+      "demonstrated": true,
+      "limitation": "Local/safe checks; not real hardware exploitation."
+    },
+    {
+      "capability": "Architecture/implementation drift",
+      "input": "Mermaid vs configuration artifact",
+      "mode": "deterministic",
+      "evidence": "Mapped drift scenarios",
+      "demonstrated": true,
+      "limitation": "UNKNOWN is not treated as disabled."
+    },
+    {
+      "capability": "TROPIC retrieval",
+      "input": "CanonicalModel",
+      "mode": "deterministic",
+      "evidence": "12 gateway candidates",
+      "demonstrated": true,
+      "limitation": "Retrieved \u2260 applicable."
+    },
+    {
+      "capability": "TROPIC applicability",
+      "input": "Retrieved hits",
+      "mode": "deterministic",
+      "evidence": "7 AI-context records; holdout 5/6",
+      "demonstrated": true,
+      "limitation": "One holdout FI/debug mismatch remains."
+    },
+    {
+      "capability": "AI knowledge grounding",
+      "input": "Filtered TROPIC context + MockLLM",
+      "mode": "AI",
+      "evidence": "Tasks 1.64/1.65/1.68 knowledge_refs vs evidence_refs",
+      "demonstrated": true,
+      "limitation": "TROPIC is supplementary knowledge, not GT."
+    },
+    {
+      "capability": "AI proposal validation",
+      "input": "MockLLM proposals",
+      "mode": "AI",
+      "evidence": "evaluate_project_ai_mock rejected invented/unsafe/confirmed claims",
+      "demonstrated": true,
+      "limitation": "Validator is not a quality judge."
+    },
+    {
+      "capability": "Ground-truth evaluation",
+      "input": "32- and 52-item reviewed slices",
+      "mode": "deterministic",
+      "evidence": "Matcher + coverage/expansion reports",
+      "demonstrated": true,
+      "limitation": "Incomplete for several embedded families."
+    },
+    {
+      "capability": "Live LLM integration",
+      "input": "Gemini generateContent",
+      "mode": "AI",
+      "evidence": "Tasks 1.70/1.75/1.77 artifacts",
+      "demonstrated": true,
+      "limitation": "Generation demonstrated intermittently; reliable live evaluation is provider-limited."
+    }
+  ],
+  "limitations": [
+    {
+      "area": "Provider",
+      "statement": "Gemini currently returns persistent 429s in the latest controlled probe (Task 1.77). State: provider_still_unstable."
+    },
+    {
+      "area": "Ground truth",
+      "statement": "Expanded GT still has no architecture-supported positives for FI, SCA, DMA, cache, secure boot, root of trust, and leaves memory corruption and flash wear-out not_reviewed where fixtures lack defensible evidence."
+    },
+    {
+      "area": "Matching",
+      "statement": "Live proposals can remain not_evaluable from concept wording or framework mismatch even when target/surface align."
+    },
+    {
+      "area": "TROPIC",
+      "statement": "TROPIC is supplementary embedded-security knowledge, not ground truth."
+    },
+    {
+      "area": "Validation",
+      "statement": "Current validation is safe/local and does not claim real hardware exploitation."
+    },
+    {
+      "area": "Scope",
+      "statement": "Architecture-first MVP; code ingestion is not yet the equivalent of the mature Mermaid path."
+    }
+  ],
+  "reproducibility": [
+    {
+      "item_id": "gateway_baseline",
+      "status": "passed",
+      "detail": "6/4/8/15/58/58/117/117"
+    },
+    {
+      "item_id": "deterministic_repeatability",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "item_id": "drift_repeatability",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "item_id": "tropic_retrieval_repeatability",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "item_id": "tropic_applicability_repeatability",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "item_id": "gt_expansion_repeatability",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "item_id": "synthesis_repeatability",
+      "status": "passed",
+      "detail": "Uses stored 1.76 artifact when present"
+    },
+    {
+      "item_id": "offline_no_live_provider",
+      "status": "passed",
+      "detail": "This audit does not call Gemini or NVIDIA."
+    }
+  ],
+  "demo_readiness": [
+    {
+      "item_id": "demo_a_gateway_pipeline",
+      "status": "passed",
+      "detail": "Connected Sensor Gateway architecture \u2192 surfaces \u2192 threats \u2192 trees \u2192 tests."
+    },
+    {
+      "item_id": "demo_b_https_http_drift",
+      "status": "passed",
+      "detail": "Intended HTTPS vs observed HTTP uses existing drift scenarios."
+    },
+    {
+      "item_id": "demo_c_tropic_context",
+      "status": "passed",
+      "detail": "12 retrieved \u2192 7 AI-context records."
+    },
+    {
+      "item_id": "demo_d_mockllm_validation",
+      "status": "passed",
+      "detail": "MockLLM accepted/rejected with evidence/knowledge separation."
+    },
+    {
+      "item_id": "demo_e_offline_benchmark",
+      "status": "passed",
+      "detail": "GT catalog, expansion coverage, grounded MockLLM eval."
+    }
+  ],
+  "next_development_phase": "Prioritize bringing source-code ingestion to the same evidence discipline as the Mermaid architecture path, and keep live Gemini out of the critical demonstration until availability recovers independently. Do not schedule another Gemini quality run merely to fill 429 gaps.",
+  "declared_winner": false,
+  "repeatable": true,
+  "passed": true,
+  "notes": [
+    "Live Gemini is recorded as provider_still_unstable from Tasks 1.75 and 1.77.",
+    "Offline deterministic, TROPIC, MockLLM, and GT artifacts are the demonstration surface.",
+    "This audit does not rank CONTROL vs TROPIC and does not diagnose Gemini internals."
+  ]
+}

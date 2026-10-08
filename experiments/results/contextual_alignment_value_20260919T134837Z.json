@@ -1,0 +1,247 @@
+{
+  "schema_version": "contextual_alignment_value_v1",
+  "task": "1.86",
+  "timestamp": "2026-09-19T13:48:37Z",
+  "generated_at": "2026-09-19T13:48:37Z",
+  "frozen_baseline": {
+    "architecture_aligned": "4/11 = 0.364",
+    "source_aligned": "4/13 = 0.308",
+    "matched_entities": [
+      "MQTT",
+      "JTAG",
+      "UART",
+      "Flash"
+    ],
+    "comparable_property_pairs": 6,
+    "unknown_property_pairs": 10,
+    "drift_findings": 0,
+    "architecture_components": 6,
+    "architecture_interfaces": 4,
+    "architecture_datastores": 1,
+    "architecture_flows": 8,
+    "source_components": 1,
+    "source_interfaces": 11,
+    "source_datastores": 1,
+    "source_flows": 1,
+    "l1_l2_matches": 4,
+    "unmatched_architecture": [
+      "Handler",
+      "JTAG",
+      "MCU",
+      "MQTT",
+      "UART",
+      "Update",
+      "Update__interface"
+    ],
+    "unmatched_implementation": [
+      "src_cmp_embedded_probe",
+      "src_iface_dma",
+      "src_iface_gpio",
+      "src_iface_i2c",
+      "src_iface_mmio",
+      "src_iface_network",
+      "src_iface_proto_http",
+      "src_iface_proto_https",
+      "src_iface_spi"
+    ]
+  },
+  "task_185_result": {
+    "l3_candidates_considered": 2,
+    "l3_accepted_pairs": 0,
+    "l3_ambiguous_pairs": 0,
+    "l3_rejected_or_unmatched": 2,
+    "final_match_count": 4,
+    "baseline_match_count": 4,
+    "match_count_delta": 0,
+    "baseline_alignment_rate": 0.36363636363636365,
+    "final_alignment_rate": 0.36363636363636365,
+    "new_drift_findings": 0,
+    "drift_finding_delta": 0,
+    "duplicate_binding_violations": 0,
+    "false_pairing_violations": 0,
+    "real_gateway_gained_pairs": 0,
+    "notes": [
+      "Zero Level-3 matches on the real gateway comparison.",
+      "Task 1.82 matches remain MQTT, JTAG, UART, Flash."
+    ]
+  },
+  "controlled_case_results": [
+    {
+      "case_id": "spi_unique",
+      "expected": "aligned",
+      "actual_accepted": 1,
+      "actual_ambiguous": 0,
+      "outcome": "correctly_aligned",
+      "basis": "measured"
+    },
+    {
+      "case_id": "i2c_unique",
+      "expected": "aligned",
+      "actual_accepted": 1,
+      "actual_ambiguous": 0,
+      "outcome": "correctly_aligned",
+      "basis": "measured"
+    },
+    {
+      "case_id": "two_spi",
+      "expected": "ambiguous",
+      "actual_accepted": 0,
+      "actual_ambiguous": 1,
+      "outcome": "correctly_ambiguous",
+      "basis": "measured"
+    },
+    {
+      "case_id": "spi_vs_i2c",
+      "expected": "unmatched",
+      "actual_accepted": 0,
+      "actual_ambiguous": 0,
+      "outcome": "correctly_unmatched",
+      "basis": "measured"
+    },
+    {
+      "case_id": "bad_endpoint",
+      "expected": "unmatched",
+      "actual_accepted": 0,
+      "actual_ambiguous": 0,
+      "outcome": "correctly_unmatched",
+      "basis": "measured"
+    },
+    {
+      "case_id": "no_component_align",
+      "expected": "unmatched",
+      "actual_accepted": 0,
+      "actual_ambiguous": 0,
+      "outcome": "correctly_unmatched",
+      "basis": "measured"
+    },
+    {
+      "case_id": "hierarchy_unique",
+      "expected": "aligned",
+      "actual_accepted": 1,
+      "actual_ambiguous": 0,
+      "outcome": "correctly_aligned",
+      "basis": "measured"
+    },
+    {
+      "case_id": "hierarchy_two_arch",
+      "expected": "ambiguous",
+      "actual_accepted": 0,
+      "actual_ambiguous": 1,
+      "outcome": "correctly_ambiguous",
+      "basis": "measured"
+    },
+    {
+      "case_id": "parent_mismatch",
+      "expected": "unmatched",
+      "actual_accepted": 0,
+      "actual_ambiguous": 0,
+      "outcome": "correctly_unmatched",
+      "basis": "measured"
+    }
+  ],
+  "remaining_gap_analysis": [
+    {
+      "entity": "Handler / source software component",
+      "classification": "granularity_or_representation_mismatch",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": "Architecture has multiple software components; source has one tree-level software component. Names alone are not correspondence."
+    },
+    {
+      "entity": "Update / firmware-related source evidence",
+      "classification": "granularity_or_representation_mismatch",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": "Firmware Update Manager and firmware interface are unmatched; source flash API mapped to a datastore already aligned as Flash."
+    },
+    {
+      "entity": "MCU",
+      "classification": "unsafe_to_infer_automatically",
+      "basis": "inferred_from_artifact_structure",
+      "evidence": "Hardware MCU has no source MCU entity. Must not infer root of trust or equate MCU to the software tree."
+    },
+    {
+      "entity": "DMA",
+      "classification": "unsafe_to_infer_automatically",
+      "basis": "measured",
+      "evidence": "Source-only DMA. Architecture has no DMA. Must not bind to SPI/I2C."
+    },
+    {
+      "entity": "GPIO",
+      "classification": "requires_richer_source_evidence",
+      "basis": "measured",
+      "evidence": "Source GPIO interface; architecture has no GPIO entity or flow token."
+    },
+    {
+      "entity": "MMIO",
+      "classification": "requires_richer_source_evidence",
+      "basis": "measured",
+      "evidence": "Source MMIO interface; architecture has no MMIO entity."
+    },
+    {
+      "entity": "HTTP / HTTPS",
+      "classification": "unsafe_to_infer_automatically",
+      "basis": "measured",
+      "evidence": "Source HTTP/HTTPS; architecture exposes MQTT. Must not infer insecurity or MQTT correspondence."
+    },
+    {
+      "entity": "SPI / I2C",
+      "classification": "requires_richer_source_evidence",
+      "basis": "measured",
+      "evidence": "Level-3 rule A exists but did not fire: flow is SPI/I2C while source has SPI and I2C interfaces, yet no Level-1/2 component alignment to Handler. Inventing that alignment from names is not permitted."
+    },
+    {
+      "entity": "NETWORK",
+      "classification": "insufficient_explicit_semantics",
+      "basis": "measured",
+      "evidence": "Source socket interface has no protocol token."
+    },
+    {
+      "entity": "flows",
+      "classification": "granularity_or_representation_mismatch",
+      "basis": "measured",
+      "evidence": "Task 1.82 does not align flows. Generic protocol-word flow matching remains out of scope."
+    }
+  ],
+  "safety_audit": {
+    "no_protocol_word_only_alignment": true,
+    "no_spi_to_dma": true,
+    "no_jtag_uart_to_fi": true,
+    "no_mcu_to_rot": true,
+    "no_firmware_to_secure_boot": true,
+    "no_crypto_to_sca": true,
+    "no_https_to_auth_or_encryption": true,
+    "no_ambiguous_name_tiebreak": true,
+    "no_unknown_to_disabled": true,
+    "no_l3_override_of_l1_l2": true,
+    "no_one_source_to_two_arch_interfaces": true,
+    "violations": 0
+  },
+  "recommendation": {
+    "baseline_match_count": 4,
+    "l3_match_count": 0,
+    "final_match_count": 4,
+    "baseline_alignment_rate": 0.36363636363636365,
+    "final_alignment_rate": 0.36363636363636365,
+    "controlled_cases_total": 9,
+    "controlled_cases_correct": 9,
+    "ambiguity_cases_correct": 2,
+    "negative_controls_passed": true,
+    "safety_violations": 0,
+    "new_drift_findings": 0,
+    "remaining_gap_counts": {
+      "addressable_by_deterministic_contextual_evidence": 0,
+      "requires_richer_source_evidence": 3,
+      "granularity_or_representation_mismatch": 3,
+      "insufficient_explicit_semantics": 1,
+      "unsafe_to_infer_automatically": 3
+    },
+    "expansion_justified": false,
+    "expansion_reason": "Real gateway vs embedded_probe accepted 0 Level-3 pairs. SPI/I2C flow alignment did not fire because no Level-1/2 component alignment binds a flow endpoint. Controlled synthetic successes do not increase cross-artifact coverage and do not justify adding more Level-3 rules. Names alone are not sufficient to invent Handler\u2194embedded_probe correspondence.",
+    "recommended_next_direction": "collect_richer_source_evidence_first"
+  },
+  "repeatable": true,
+  "notes": [
+    "This evaluation does not invent benefits for Level-3 from synthetic tests alone.",
+    "No quality score is computed.",
+    "AI candidate generation is not recommended as an implemented next step; evidence gates would still apply."
+  ]
+}

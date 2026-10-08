@@ -1,0 +1,9 @@
+{
+  "identity_bindings": [
+    {
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "implementation_kind": "interface"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "gemini_threat_reasoning_smoke",
+  "task": "1.17g",
+  "scenario_id": "connected_sensor_gateway",
+  "started_at": "2026-09-13T12:53:57.376685+00:00",
+  "completed_at": "2026-09-13T12:54:30.488846+00:00",
+  "timestamp": "2026-09-13T12:54:30.488846+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "duration_ms": 33112,
+  "http_status": 503,
+  "timed_out": false,
+  "generateContent_post_count": 1,
+  "http_get_count": 0,
+  "request_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+  "request_method": "POST",
+  "google_error": {
+    "code": 503,
+    "status": "UNAVAILABLE",
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  "structured_output_parsed": false,
+  "gemini_call_ok": false,
+  "proposal_count": 0,
+  "validator_accepted": 0,
+  "validator_rejected": 1,
+  "errors": [
+    {
+      "code": "http_error",
+      "message": "Gemini API returned HTTP 503."
+    }
+  ],
+  "evidence_validation": {
+    "invalid_evidence_errors": 0
+  },
+  "unknown_semantics_validation": {
+    "unknown_semantics_errors": 0
+  },
+  "unsafe_content_validation": {
+    "dangerous_test_errors": 0
+  },
+  "baseline_mutated": false,
+  "gemini_model_previous_in_dotenv": true,
+  "gemini_model_file_was_empty_or_absent": true,
+  "gemini_model_process_previous": "",
+  "env_digest_unchanged": true,
+  "ai_analysis": {
+    "threat_proposals": [],
+    "attack_path_proposals": [],
+    "test_proposals": [],
+    "provenance": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "prompt_version": "THREAT_REASONING_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T12:53:57.399519Z",
+      "source_model_version": null
+    },
+    "errors": [
+      {
+        "code": "http_error",
+        "message": "Gemini API returned HTTP 503."
+      }
+    ]
+  },
+  "gemini_model_previous_dotenv_value": null,
+  "gemini_model_previous_process_value": null
+}

@@ -1,0 +1,551 @@
+{
+  "schema_version": "techgium_submission_readiness_v1",
+  "task": "2.2",
+  "timestamp": "2026-09-19T19:54:03Z",
+  "source_evaluation": "experiments/results/final_technical_evaluation_20260919T194213Z.json",
+  "freeze_match": true,
+  "problem_alignment": [
+    {
+      "topic": "automatic attack-surface identification from architecture/code",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": "gateway attack_surface_count=15 freeze=True; experiments/results/final_mvp_demo_*; backend/app/extraction/README.md",
+      "qualification": "Architecture-driven deterministic surface candidates are generated. C/C++ extraction records implementation evidence and does not run the same surface engine."
+    },
+    {
+      "topic": "threat-model generation",
+      "status": "SUPPORTED",
+      "evidence": "candidate threat_count=58 freeze=True",
+      "qualification": "The pipeline generates STRIDE + selected EMB3D candidate threats. Candidates are not confirmed vulnerabilities."
+    },
+    {
+      "topic": "STRIDE",
+      "status": "SUPPORTED",
+      "evidence": "final_mvp_demo threat_summary / evaluate_project_scenario",
+      "qualification": "STRIDE candidate generation is part of the deterministic baseline."
+    },
+    {
+      "topic": "attack trees",
+      "status": "SUPPORTED",
+      "evidence": "attack_tree_count=58 matching candidate threats",
+      "qualification": "Trees follow generated candidates; existence is not exploitability."
+    },
+    {
+      "topic": "security test generation",
+      "status": "SUPPORTED",
+      "evidence": "security_test_count=117 specifications",
+      "qualification": "Generated artifacts are specifications, not hardware executions."
+    },
+    {
+      "topic": "validation strategy",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": "validation_result_count=117; research_release_audit safe/local checks",
+      "qualification": "A safe local harness exists, including INCONCLUSIVE outcomes. It is not operational exploitation of hardware."
+    },
+    {
+      "topic": "embedded-system-specific security concerns",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": "EMB3D candidates; TROPIC overlay README; MQTT/JTAG/UART/Flash correspondence",
+      "qualification": "Embedded surfaces and TROPIC/EMB3D knowledge are used on the gateway fixture. Coverage is fixture-scale, not a product inventory."
+    },
+    {
+      "topic": "AI assistance",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": "final_mvp_demo MockLLM accepted_threats=1 rejected=5; gemini_availability provider_still_unstable",
+      "qualification": "Offline MockLLM proposals are validated and kept out of CanonicalModel. Live Gemini/NVIDIA availability is unstable and is not required for the demo."
+    }
+  ],
+  "differentiators": [
+    {
+      "topic": "deterministic security model + AI augmentation",
+      "status": "DEMONSTRATED",
+      "evidence": "freeze 6/4/8/15/58/58/117/117; MockLLM accepted_threats=1; AI not merged into CanonicalModel",
+      "qualification": "Demonstrated on the offline MockLLM path. This is not live-LLM quality evidence."
+    },
+    {
+      "topic": "STRIDE + selected EMB3D",
+      "status": "DEMONSTRATED",
+      "evidence": "gateway candidate threats include both frameworks in the deterministic pipeline",
+      "qualification": "Implemented candidate generation on the gateway fixture, not a claim of complete EMB3D coverage."
+    },
+    {
+      "topic": "evidence/provenance-first AI proposals",
+      "status": "DEMONSTRATED",
+      "evidence": "final_mvp_demo rejected=5; evaluate_project_ai_mock invalid-evidence rejections",
+      "qualification": "Validator gates are shown on MockLLM fixtures. The validator is not a quality judge."
+    },
+    {
+      "topic": "UNKNOWN-preserving semantics",
+      "status": "DEMONSTRATED",
+      "evidence": "identity_binding_mvp_boundary_audit unknown_safety=PASS; compare_drift UNKNOWN!=DISABLED",
+      "qualification": "Missing/UNKNOWN is not treated as disabled or insecure."
+    },
+    {
+      "topic": "architecture/source drift detection",
+      "status": "DEMONSTRATED",
+      "evidence": "final_mvp_demo valid_binding_findings=1; project_evaluation mapped drift controls",
+      "qualification": "Known-vs-known property mismatch. Zero source-fixture findings are not a security proof."
+    },
+    {
+      "topic": "explicit implementation identity binding",
+      "status": "DEMONSTRATED",
+      "evidence": "IdentityBinding overlay below L1/L2; no-binding=0 findings vs valid-binding=1 encryption finding",
+      "qualification": "Bindings are explicit configuration, not discovered mappings."
+    },
+    {
+      "topic": "conservative correspondence instead of speculative matching",
+      "status": "DEMONSTRATED",
+      "evidence": "L1/L2 MQTT/JTAG/UART/Flash; L3 accepted pairs=0 on real gateway/source fixture",
+      "qualification": "Unmatched entities remain unmatched. L3 did not expand real coverage."
+    },
+    {
+      "topic": "safe validation",
+      "status": "DEMONSTRATED",
+      "evidence": "117 local validation results; dangerous_test rejections in AI validator",
+      "qualification": "Intentionally not operational exploitation."
+    },
+    {
+      "topic": "TROPIC embedded-security knowledge integration",
+      "status": "PARTIALLY_DEMONSTRATED",
+      "evidence": "research_release_audit 12 retrieved \u2192 7 AI-context",
+      "qualification": "Retrieval and applicability filtering are demonstrated. TROPIC is not architecture evidence and is not shown to improve production accuracy."
+    }
+  ],
+  "supported_claims": [
+    {
+      "claim": "the system performs threat modeling",
+      "allowed": true,
+      "status": "SUPPORTED",
+      "evidence": "candidate threats/trees/tests freeze=True",
+      "note": "Responsible phrasing: candidate threat modeling from architecture, not vulnerability confirmation."
+    },
+    {
+      "claim": "the system detects architecture/implementation security drift",
+      "allowed": true,
+      "status": "SUPPORTED",
+      "evidence": "compare_drift + IdentityBinding demo finding with provenance",
+      "note": "Responsible phrasing: known-vs-known property mismatch with evidence on both sides."
+    },
+    {
+      "claim": "deterministic rules identify candidate attack surfaces from architecture",
+      "allowed": true,
+      "status": "SUPPORTED",
+      "evidence": "attack_surface_count=15 on connected_sensor_gateway",
+      "note": "Surfaces are interaction-point candidates, not confirmed exposures."
+    },
+    {
+      "claim": "AI proposals can be schema/evidence/safety validated and kept out of CanonicalModel",
+      "allowed": true,
+      "status": "SUPPORTED",
+      "evidence": "MockLLM rejected=5; ai_analysis isolated from threats collections",
+      "note": "Demonstrated offline. MockLLM is not a production LLM."
+    }
+  ],
+  "unsupported_claims": [
+    {
+      "claim": "AI automatically finds vulnerabilities",
+      "allowed": false,
+      "status": "NOT_SUPPORTED",
+      "evidence": "Task 2.1 claim matrix: automatic vulnerability detection NOT_SUPPORTED",
+      "note": "Do not make this claim."
+    },
+    {
+      "claim": "AI detects all attack surfaces",
+      "allowed": false,
+      "status": "NOT_SUPPORTED",
+      "evidence": "Surfaces come from deterministic architecture rules, not an exhaustive AI detector",
+      "note": "Do not make this claim."
+    },
+    {
+      "claim": "AI eliminates false positives",
+      "allowed": false,
+      "status": "NOT_SUPPORTED",
+      "evidence": "evaluation README: additive counts are proxies; uncovered proposals are not_evaluable",
+      "note": "Do not make this claim."
+    },
+    {
+      "claim": "zero drift means secure",
+      "allowed": false,
+      "status": "NOT_SUPPORTED",
+      "evidence": "source fixture drift=0 is explicitly not proof of no defects",
+      "note": "Do not make this claim."
+    },
+    {
+      "claim": "LLM improves threat detection",
+      "allowed": false,
+      "status": "NOT_SUPPORTED",
+      "evidence": "live Gemini provider_still_unstable; MockLLM is not production quality",
+      "note": "Do not make this claim."
+    },
+    {
+      "claim": "TROPIC improves production accuracy",
+      "allowed": false,
+      "status": "NOT_SUPPORTED",
+      "evidence": "research_release_audit: CONTROL vs TROPIC live quality not_supported",
+      "note": "Do not make this claim."
+    },
+    {
+      "claim": "the system performs vulnerability detection",
+      "allowed": false,
+      "status": "NOT_SUPPORTED",
+      "evidence": "candidate threats and drift findings are not confirmed vulnerabilities",
+      "note": "Do not make this claim."
+    }
+  ],
+  "demo_assessment": {
+    "paths": [
+      "A. Baseline analysis",
+      "B. AI augmentation",
+      "C. Architecture vs implementation drift"
+    ],
+    "workbench_control_present": true,
+    "intended_story": "Input architecture \u2192 extraction \u2192 CanonicalModel \u2192 attack surfaces \u2192 candidate threats \u2192 attack trees \u2192 test specifications \u2192 optional AI proposals \u2192 implementation correspondence \u2192 drift \u2192 evidence",
+    "cli": "python -m app.evaluation.final_mvp_demo",
+    "ui": "frontend Demo path select + Analyze / AI Analysis / Analyze Project",
+    "coherent_for_short_demo": true,
+    "story_coverage": "PARTIALLY_COVERED",
+    "audience_can_follow_if_presenter_uses_script": true,
+    "unclear_without_script": [
+      "Attack trees and security-test/validation tabs exist in the UI but are not named in the eight-step header.",
+      "A reviewer landing on the repo has no root README that maps Path A/B/C to exact clicks and CLI commands."
+    ],
+    "minimum_changes": "Document a 3\u20135 minute script: Path A Analyze Project with no observed artifact (counts 6/4/8/15/58/58/117/117); open Threat/Trees/Tests tabs; Path B AI Analysis with MockLLM; Path C configuration IdentityBinding and one encryption drift finding. Do not require live APIs.",
+    "gap_class": "minor documentation work",
+    "live_api_required": false,
+    "demo_artifact_available": true
+  },
+  "evaluation_credibility": {
+    "distinguishes_deterministic_baseline": true,
+    "distinguishes_ai_proposal_quality_from_availability": true,
+    "distinguishes_knowledge_retrieval": true,
+    "distinguishes_correspondence_from_drift": true,
+    "distinguishes_safety": true,
+    "distinguishes_reproducibility": true,
+    "metric_cautions": [
+      {
+        "metric": "additive candidate count",
+        "measures": "accepted AI proposals that are not evaluator-level duplicates of the deterministic baseline",
+        "must_not_be_presented_as": "novelty, precision, or confirmed new threats",
+        "evidence": "backend/app/evaluation/README.md"
+      },
+      {
+        "metric": "AI-unique additive count",
+        "measures": "additive candidates minus semantic duplicates of earlier accepted AI proposals",
+        "must_not_be_presented_as": "unique real-world findings",
+        "evidence": "backend/app/evaluation/README.md"
+      },
+      {
+        "metric": "concept coverage",
+        "measures": "whether accepted AI text contains curated keyword groups",
+        "must_not_be_presented_as": "formal recall",
+        "evidence": "backend/app/evaluation/README.md"
+      },
+      {
+        "metric": "MockLLM results",
+        "measures": "deterministic validator/regression behavior",
+        "must_not_be_presented_as": "production LLM quality",
+        "evidence": "final_mvp_demo ai_mode=MockLLMProvider"
+      },
+      {
+        "metric": "live Gemini results",
+        "measures": "provider availability / intermittent generation",
+        "must_not_be_presented_as": "model quality or TROPIC superiority",
+        "evidence": "stopped_persistent_429"
+      },
+      {
+        "metric": "TROPIC CONTROL vs TROPIC comparisons",
+        "measures": "offline MockLLM context attribution and stored live availability",
+        "must_not_be_presented_as": "production accuracy improvement",
+        "evidence": "research_release_audit claim c8 not_supported"
+      },
+      {
+        "metric": "zero source drift",
+        "measures": "no known-vs-known mismatches on comparable properties for the fixture",
+        "must_not_be_presented_as": "proof of no defects or a secure system",
+        "evidence": "Task 2.1 limitation: source drift 0 is not proof of no defects"
+      },
+      {
+        "metric": "L3 = 0",
+        "measures": "bounded contextual rules accepted no new real gateway/source pairs",
+        "must_not_be_presented_as": "failed product or proof that correspondence is complete",
+        "evidence": "contextual_alignment_value l3_accepted_pairs=0"
+      },
+      {
+        "metric": "gateway counts 6/4/8/15/58/58/117/117",
+        "measures": "repeatable deterministic generation on one fixture",
+        "must_not_be_presented_as": "vulnerability detections or completeness of embedded security",
+        "evidence": "evaluate_project_scenario current_match"
+      }
+    ],
+    "task_21_available": true
+  },
+  "limitations": [
+    {
+      "group": "dataset limitations",
+      "statement": "Primary evidence is the Connected Sensor Gateway fixture plus a small set of scenarios, not a product inventory.",
+      "evidence": "evaluate_project_scenario; Task 2.1 dimension A",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "dataset limitations",
+      "statement": "Reviewed ground-truth slices are non-exhaustive; several embedded families remain not_reviewed.",
+      "evidence": "backend/app/evaluation/README.md GT 32/52",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "architecture limitations",
+      "statement": "CanonicalModel is architecture-first; source ingestion is not equivalent to the Mermaid path.",
+      "evidence": "backend/app/extraction/README.md; research_release_audit scope",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "source-code limitations",
+      "statement": "C/C++ extraction is lexical/structural and does not perform taint, exploitability, or general vulnerability analysis.",
+      "evidence": "backend/app/extraction/README.md",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "source-code limitations",
+      "statement": "Many gateway/source entities remain unmatched; L3 accepted pairs = 0 on the real fixture.",
+      "evidence": "source_alignment / contextual_alignment_value",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "AI/provider limitations",
+      "statement": "MockLLM is not representative of production LLM behavior.",
+      "evidence": "final_mvp_demo",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "AI/provider limitations",
+      "statement": "Live Gemini availability was unstable (persistent 429) and is not part of the required demo.",
+      "evidence": "stopped_persistent_429",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "correspondence limitations",
+      "statement": "Explicit IdentityBinding is required for some cross-artifact drift cases; bindings are not discovered mappings.",
+      "evidence": "final_mvp_demo no-binding vs valid-binding",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "validation limitations",
+      "statement": "Validation is intentionally safe/local and is not hardware exploitation.",
+      "evidence": "security test specifications; research_release_audit",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "evaluation limitations",
+      "statement": "Additive/coverage metrics are proxies. They are not precision, recall, or vulnerability-detection accuracy.",
+      "evidence": "backend/app/evaluation/README.md",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "evaluation limitations",
+      "statement": "Zero source-fixture drift is not proof of zero real-world defects.",
+      "evidence": "Task 2.1 limitations",
+      "severity": "acceptable limitation"
+    },
+    {
+      "group": "documentation limitations",
+      "statement": "Evaluator questions are answered across package READMEs and experiment summaries, not in a single root README.",
+      "evidence": "repository listing: no README.md at repo root",
+      "severity": "minor documentation work"
+    }
+  ],
+  "reproducibility": {
+    "requires_live_api": false,
+    "requires_nvidia": false,
+    "requires_gemini": false,
+    "requires_hidden_credentials": false,
+    "demo_command": "python -m app.evaluation.final_mvp_demo",
+    "evaluation_command": "python -m app.evaluation.final_technical_evaluation",
+    "audit_command": "python -m app.evaluation.techgium_submission_readiness",
+    "backend_command": "docker compose up --build -d && docker compose exec backend pytest -q",
+    "frontend_command": "cd frontend && npm test -- --run",
+    "workbench": "docker compose up --build -d then open the frontend port; Demo path A/B/C; no API keys required",
+    "environment": "Docker Compose with backend image copying backend/, knowledge/, tropic-adf catalogs. NVIDIA_API_KEY/GEMINI_API_KEY may be empty.",
+    "freeze_match": true,
+    "demo_repeatable": true,
+    "offline_default_ai": "MockLLMProvider"
+  },
+  "documentation_gaps": [
+    {
+      "question": "What problem does the system solve?",
+      "answerable_quickly": false,
+      "where": "no root README; implied by workbench eyebrow and evaluation summaries",
+      "gap": "No repository-root problem statement.",
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "Why embedded systems?",
+      "answerable_quickly": true,
+      "where": "backend/app/knowledge/tropic/README.md",
+      "gap": null,
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "Why STRIDE + EMB3D?",
+      "answerable_quickly": false,
+      "where": "tropic README + evaluation README",
+      "gap": "Rationale is split; not summarized for an evaluator in one place.",
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "What is deterministic?",
+      "answerable_quickly": true,
+      "where": "backend/app/evaluation/README.md",
+      "gap": "Answers exist in package READMEs/workbench copy, not a single evaluator landing page.",
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "Where is AI used?",
+      "answerable_quickly": true,
+      "where": "evaluation README; frontend Demo path B",
+      "gap": null,
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "What is the source of truth?",
+      "answerable_quickly": true,
+      "where": "backend/app/model/README.md CanonicalModel",
+      "gap": null,
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "What does UNKNOWN mean?",
+      "answerable_quickly": true,
+      "where": "backend/app/security/drift/README.md",
+      "gap": null,
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "What is a candidate threat?",
+      "answerable_quickly": true,
+      "where": "evaluation README; Task 2.1 summary",
+      "gap": "Not defined on a root landing page.",
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "How does drift detection work?",
+      "answerable_quickly": true,
+      "where": "backend/app/security/drift/README.md",
+      "gap": null,
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "What is an IdentityBinding?",
+      "answerable_quickly": true,
+      "where": "drift README; workbench configuration help text",
+      "gap": null,
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "What does the system NOT claim to do?",
+      "answerable_quickly": false,
+      "where": "Task 2.1 claim matrix in experiments/results",
+      "gap": "Unsupported claims are in evaluation artifacts, not a root README.",
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "How do I run the demo?",
+      "answerable_quickly": true,
+      "where": "backend/app/evaluation/README.md; frontend Demo path",
+      "gap": "No root quickstart.",
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "How do I reproduce the evaluation?",
+      "answerable_quickly": true,
+      "where": "backend/app/evaluation/README.md",
+      "gap": "No root quickstart.",
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "Is there a repository-root README?",
+      "answerable_quickly": true,
+      "where": "README.md at repository root",
+      "gap": null,
+      "severity": "minor documentation work"
+    },
+    {
+      "question": "C/C++ extraction bounds?",
+      "answerable_quickly": true,
+      "where": "backend/app/extraction/README.md",
+      "gap": null,
+      "severity": "acceptable limitation"
+    }
+  ],
+  "checklist": [
+    {
+      "item": "technical implementation",
+      "status": "READY",
+      "evidence": "gateway freeze=True; IdentityBinding wired into analyze_project (Task 1.98); demo CLI exists"
+    },
+    {
+      "item": "deterministic demo",
+      "status": "READY",
+      "evidence": "python -m app.evaluation.final_mvp_demo; workbench Path A"
+    },
+    {
+      "item": "AI demonstration",
+      "status": "READY",
+      "evidence": "MockLLM Path B / final_mvp_demo; live APIs not required"
+    },
+    {
+      "item": "embedded-security differentiation",
+      "status": "READY",
+      "evidence": "STRIDE+EMB3D, TROPIC overlay, UART/JTAG/MQTT/Flash correspondence"
+    },
+    {
+      "item": "drift demonstration",
+      "status": "READY",
+      "evidence": "Path C IdentityBinding encryption mismatch; mapped drift controls"
+    },
+    {
+      "item": "evaluation evidence",
+      "status": "READY",
+      "evidence": "experiments/results/final_technical_evaluation_20260919T194213Z.json"
+    },
+    {
+      "item": "reproducibility",
+      "status": "READY",
+      "evidence": "offline demo and pytest; empty GEMINI/NVIDIA keys allowed"
+    },
+    {
+      "item": "documentation",
+      "status": "NEEDS_MINOR_EDIT",
+      "evidence": "Package READMEs exist; repository-root evaluator README is absent"
+    },
+    {
+      "item": "safety/claim discipline",
+      "status": "READY",
+      "evidence": "automatic vulnerability detection NOT_SUPPORTED; UNKNOWN preserved; AI isolated from CanonicalModel"
+    },
+    {
+      "item": "test/regression status",
+      "status": "READY",
+      "evidence": "recorded Task 2.1 baseline 840 backend passed / 9 skipped, 45 frontend passed"
+    },
+    {
+      "item": "workbench Path A/B/C present",
+      "status": "READY",
+      "evidence": "frontend/src/App.tsx Demo path select"
+    }
+  ],
+  "overall_readiness": "SUBMISSION_READY_WITH_MINOR_DOCUMENTATION_WORK",
+  "recommended_next_actions": [
+    "Write a repository-root evaluator README that answers the documented question list in one place.",
+    "Add a 3\u20135 minute Path A/B/C presenter script that names the exact buttons and expected counts.",
+    "Keep live Gemini/NVIDIA out of the required demonstration until availability is independently stable.",
+    "NO_CRITICAL_IMPLEMENTATION_GAP"
+  ],
+  "critical_implementation_gap": "NO_CRITICAL_IMPLEMENTATION_GAP",
+  "production_semantics_changed": false,
+  "secrets_absent": true,
+  "repeatable": true,
+  "notes": [
+    "This audit does not rank CONTROL against TROPIC and does not score vulnerability-detection accuracy.",
+    "Task 1.97 HTTP IdentityBinding gap is closed by Task 1.98 wiring; this audit does not reopen it as a critical implementation gap.",
+    "Missing experiments/results families are marked unavailable rather than reconstructed."
+  ]
+}

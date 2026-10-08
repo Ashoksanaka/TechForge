@@ -1,0 +1,90 @@
+{
+  "schema_version": "configuration_identity_binding_v1",
+  "task": "1.92",
+  "timestamp": "2026-09-19T14:35:58Z",
+  "identity_binding_schema": {
+    "model_name": "IdentityBinding",
+    "required_identity_fields": [
+      "architecture_entity_id",
+      "implementation_entity_id"
+    ],
+    "optional_fields": [
+      "implementation_kind",
+      "endpoint",
+      "protocol",
+      "port",
+      "bus"
+    ],
+    "collection_name": "identity_bindings"
+  },
+  "fixture_inventory": {
+    "files": [
+      "identity_binding_endpoint.json",
+      "identity_binding_handler.json"
+    ],
+    "binding_counts": {
+      "identity_binding_endpoint.json": 1,
+      "identity_binding_handler.json": 1
+    }
+  },
+  "valid_binding_cases": [
+    {
+      "case_id": "handler_function",
+      "passed": true,
+      "detail": "Handler \u2194 src_fn_firmware_c_sensor_dispatch"
+    },
+    {
+      "case_id": "mqtt_endpoint",
+      "passed": true,
+      "detail": "MQTT__interface \u2194 src_iface_proto_mqtt port 1883"
+    }
+  ],
+  "invalid_binding_cases": [
+    {
+      "case_id": "empty_impl",
+      "passed": true,
+      "detail": "rejected"
+    },
+    {
+      "case_id": "bad_port",
+      "passed": true,
+      "detail": "rejected"
+    }
+  ],
+  "negative_controls": [
+    {
+      "case_id": "no_name_inference",
+      "passed": true,
+      "detail": "Handler component does not create a handle_request binding"
+    },
+    {
+      "case_id": "no_protocol_word_inference",
+      "passed": true,
+      "detail": "mqtt protocol on an interface does not create identity_bindings"
+    },
+    {
+      "case_id": "bindings_ignored_by_canonical_map",
+      "passed": true,
+      "detail": "build_configuration_model ignores identity_bindings"
+    }
+  ],
+  "backward_compatibility": true,
+  "determinism": true,
+  "alignment_unchanged": true,
+  "gateway_freeze": [
+    6,
+    4,
+    8,
+    15,
+    58,
+    58,
+    117,
+    117
+  ],
+  "gateway_freeze_passed": true,
+  "repeatable": true,
+  "notes": [
+    "Task 1.92 does not consume identity bindings in alignment or project analysis.",
+    "JSON path excerpts are used; line numbers are not fabricated."
+  ]
+}

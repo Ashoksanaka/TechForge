@@ -1,0 +1,212 @@
+{
+  "schema_version": "identity_binding_alignment_v1",
+  "task": "1.94",
+  "timestamp": "2026-09-19T17:11:06Z",
+  "baseline_alignment": {
+    "matches": [
+      {
+        "architecture_entity_id": "Flash",
+        "implementation_entity_id": "src_ds_flash",
+        "method": "storage_semantics"
+      },
+      {
+        "architecture_entity_id": "JTAG__interface",
+        "implementation_entity_id": "src_iface_jtag",
+        "method": "protocol_type"
+      },
+      {
+        "architecture_entity_id": "MQTT__interface",
+        "implementation_entity_id": "src_iface_proto_mqtt",
+        "method": "protocol_type"
+      },
+      {
+        "architecture_entity_id": "UART__interface",
+        "implementation_entity_id": "src_iface_uart",
+        "method": "protocol_type"
+      }
+    ],
+    "l3_accepted": 0,
+    "drift": 0
+  },
+  "binding_inventory": [
+    "A_handler_function.json",
+    "B_sensor_class.json",
+    "C_mqtt_interface.json",
+    "G_one_to_many.json",
+    "gateway_handler.json"
+  ],
+  "accepted_bindings": [
+    {
+      "case_id": "handler_function",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "classification": "ACCEPTED_EXPLICIT_BINDING",
+      "binding_id": "cfg_bind_Handler_src_fn_firmware_c_handle_request_function",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "sensor_class",
+      "architecture_entity_id": "Sensor",
+      "implementation_entity_id": "src_su_b_class_cpp_class_sensordriver_1",
+      "classification": "ACCEPTED_EXPLICIT_BINDING",
+      "binding_id": "cfg_bind_Sensor_src_su_b_class_cpp_class_sensordriver_1_module",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=Sensor implementation_entity_id=src_su_b_class_cpp_class_sensordriver_1"
+    },
+    {
+      "case_id": "update_function",
+      "architecture_entity_id": "Update",
+      "implementation_entity_id": "src_fn_firmware_c_firmware_update",
+      "classification": "ACCEPTED_EXPLICIT_BINDING",
+      "binding_id": "cfg_bind_Update_src_fn_firmware_c_firmware_update_function",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=Update implementation_entity_id=src_fn_firmware_c_firmware_update"
+    }
+  ],
+  "ambiguous_bindings": [
+    {
+      "case_id": "one_to_many",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_firmware_update",
+      "classification": "AMBIGUOUS_BINDING",
+      "binding_id": "cfg_bind_Handler_src_fn_firmware_c_firmware_update_function",
+      "provenance": "configuration/parser $.identity_bindings[1] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_firmware_update"
+    },
+    {
+      "case_id": "one_to_many",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "classification": "AMBIGUOUS_BINDING",
+      "binding_id": "cfg_bind_Handler_src_fn_firmware_c_handle_request_function",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "many_to_one",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "classification": "AMBIGUOUS_BINDING",
+      "binding_id": "cfg_bind_Handler_src_fn_firmware_c_handle_request_function",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "many_to_one",
+      "architecture_entity_id": "Update",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "classification": "AMBIGUOUS_BINDING",
+      "binding_id": "cfg_bind_Update_src_fn_firmware_c_handle_request_function",
+      "provenance": "configuration/parser $.identity_bindings[1] architecture_entity_id=Update implementation_entity_id=src_fn_firmware_c_handle_request"
+    }
+  ],
+  "unresolved_bindings": [
+    {
+      "case_id": "unresolved_architecture",
+      "architecture_entity_id": "NoSuchComponent",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "classification": "UNRESOLVED_ENTITY",
+      "binding_id": "cfg_bind_NoSuchComponent_src_fn_firmware_c_handle_request_function",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=NoSuchComponent implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "unresolved_implementation",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "NoSuchImpl",
+      "classification": "UNRESOLVED_ENTITY",
+      "binding_id": "cfg_bind_Handler_NoSuchImpl_function",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=NoSuchImpl"
+    }
+  ],
+  "conflicting_bindings": [
+    {
+      "case_id": "mqtt_conflict",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_uart",
+      "classification": "CONFLICTING_BINDING",
+      "binding_id": "cfg_bind_MQTT__interface_src_iface_uart_interface",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=MQTT__interface implementation_entity_id=src_iface_uart"
+    }
+  ],
+  "corroborating_bindings": [
+    {
+      "case_id": "mqtt_corroborating",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "classification": "CORROBORATING_BINDING",
+      "binding_id": "cfg_bind_MQTT__interface_src_iface_proto_mqtt_interface",
+      "provenance": "configuration/parser $.identity_bindings[0] architecture_entity_id=MQTT__interface implementation_entity_id=src_iface_proto_mqtt"
+    }
+  ],
+  "alignment_precedence": [
+    "L1 exact ID",
+    "L2 protocol_type / storage_semantics / normalized_name",
+    "explicit IdentityBinding",
+    "L3 contextual",
+    "unmatched"
+  ],
+  "provenance_audit": [
+    "configuration/parser $.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request",
+    "configuration/parser $.identity_bindings[0] architecture_entity_id=Sensor implementation_entity_id=src_su_b_class_cpp_class_sensordriver_1",
+    "configuration/parser $.identity_bindings[0] architecture_entity_id=Update implementation_entity_id=src_fn_firmware_c_firmware_update",
+    "configuration/parser $.identity_bindings[0] architecture_entity_id=MQTT__interface implementation_entity_id=src_iface_proto_mqtt"
+  ],
+  "security_property_isolation": [
+    "IdentityBinding does not set encrypted, authenticated, exposure, privilege, or trust.",
+    "HTTPS endpoint metadata does not enable encryption.",
+    "build_configuration_model still does not map bindings into CanonicalModel entities."
+  ],
+  "drift_results": [
+    "IdentityBinding itself is not a DriftFinding.",
+    "Gateway overlay drift after Handler binding=0 (UNKNOWN properties remain UNKNOWN).",
+    "Enabled vs disabled encryption can still produce drift only after an accepted comparable pair."
+  ],
+  "gateway_comparison": {
+    "baseline_l1_l2_matches": [
+      "Flash",
+      "JTAG__interface",
+      "MQTT__interface",
+      "UART__interface"
+    ],
+    "baseline_l3_accepted": 0,
+    "baseline_drift": 0,
+    "augmented_accepted": [
+      "handler_function",
+      "sensor_class",
+      "update_function"
+    ],
+    "augmented_new_correspondences": [
+      "Handler\u2194src_fn_firmware_c_handle_request"
+    ],
+    "inferred_alignment": [],
+    "freeze": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "freeze_passed": true
+  },
+  "metrics": {
+    "total_binding_records": 11,
+    "accepted_explicit_bindings": 3,
+    "ambiguous_bindings": 4,
+    "unresolved_bindings": 2,
+    "conflicting_bindings": 1,
+    "corroborating_bindings": 1,
+    "new_explicit_correspondences": 1,
+    "provenance_complete": 11,
+    "duplicate_violations": 1,
+    "security_property_mutations": 0,
+    "drift_findings_after_accepted_alignment": 0
+  },
+  "regression": {
+    "without_bindings_equals_l1_l2": true,
+    "align_canonical_models_has_no_binding_parameter": true,
+    "frontend": "backend-only; Drift Detection does not distinguish L1/L2 vs explicit binding vs L3"
+  },
+  "repeatable": true,
+  "notes": [
+    "Existing projects without identity_bindings keep L1/L2/L3 behavior.",
+    "The Handler overlay is configuration-declared, not a discovery metric."
+  ]
+}

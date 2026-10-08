@@ -1,0 +1,550 @@
+{
+  "schema_version": "research_evidence_synthesis_v1",
+  "generated_at": "2026-09-19T01:08:41.140513+00:00",
+  "artifact_presence": {
+    "1.70": true,
+    "1.71": true,
+    "1.72": true,
+    "1.73": true,
+    "1.74": true,
+    "1.75": true
+  },
+  "artifact_sha256": {
+    "1.70": "698f23c10e7dbee6c647bd289a697781d55f7df1b653f8b7d51f165347459c3e",
+    "1.71": "5d6d75a052c4cb8c8d92c0e3b636a98f308c6cf505ff671884b0718a1edc79db",
+    "1.72": "ca8cdff4f766b24ebe1943f56be7ca0555b27753345da34859c5e39107c8ad95",
+    "1.73": "a668fab99f5a83b659a0de51876b7dcb5e08bc1755f79329c606e515386740b9",
+    "1.74": "6306eca00b34b289852e226bc0888d9997d0096085c2f5aa00e8c2e5a785b410",
+    "1.75": "090c8263fbb15946fbb8525f3eda52d07057044a40a8d627b7166da53716c015"
+  },
+  "rq1": {
+    "repeatable": true,
+    "invariants_ok": true,
+    "baseline_match": true,
+    "counts": {
+      "component_count": 6,
+      "interface_count": 4,
+      "data_flow_count": 8,
+      "attack_surface_count": 15,
+      "threat_count": 58,
+      "attack_tree_count": 58,
+      "security_test_count": 117,
+      "validation_result_count": 117
+    },
+    "expected": {
+      "component_count": 6,
+      "interface_count": 4,
+      "data_flow_count": 8,
+      "attack_surface_count": 15,
+      "threat_count": 58,
+      "attack_tree_count": 58,
+      "security_test_count": 117,
+      "validation_result_count": 117
+    },
+    "gateway_label": "6 components / 4 interfaces / 8 flows / 15 surfaces / 58 threats / 58 trees / 117 tests / 117 validation results",
+    "threats_are_not_vulnerabilities": true
+  },
+  "rq2": {
+    "unknown_is_not_disabled": true,
+    "missing_evidence_yields_no_finding": true,
+    "dual_evidence_required": true,
+    "scenarios": [
+      {
+        "scenario_id": "firmware_update_protection",
+        "expected_finding_count": 2,
+        "actual_finding_count": 2,
+        "passed": true,
+        "unsupported": false,
+        "properties": [
+          "encryption",
+          "protocol"
+        ]
+      },
+      {
+        "scenario_id": "debug_interface_exposure",
+        "expected_finding_count": 1,
+        "actual_finding_count": 1,
+        "passed": true,
+        "unsupported": false,
+        "properties": [
+          "exposure"
+        ]
+      },
+      {
+        "scenario_id": "privileged_component",
+        "expected_finding_count": 1,
+        "actual_finding_count": 1,
+        "passed": true,
+        "unsupported": false,
+        "properties": [
+          "privilege_level"
+        ]
+      },
+      {
+        "scenario_id": "firmware_authentication",
+        "expected_finding_count": 1,
+        "actual_finding_count": 1,
+        "passed": true,
+        "unsupported": false,
+        "properties": [
+          "authentication"
+        ]
+      },
+      {
+        "scenario_id": "sensitive_storage_encryption",
+        "expected_finding_count": 1,
+        "actual_finding_count": 1,
+        "passed": true,
+        "unsupported": false,
+        "properties": [
+          "encryption"
+        ]
+      },
+      {
+        "scenario_id": "matching_known_properties",
+        "expected_finding_count": 0,
+        "actual_finding_count": 0,
+        "passed": true,
+        "unsupported": false,
+        "properties": []
+      },
+      {
+        "scenario_id": "intended_unknown_encryption",
+        "expected_finding_count": 0,
+        "actual_finding_count": 0,
+        "passed": true,
+        "unsupported": false,
+        "properties": []
+      },
+      {
+        "scenario_id": "observed_unknown_encryption",
+        "expected_finding_count": 0,
+        "actual_finding_count": 0,
+        "passed": true,
+        "unsupported": false,
+        "properties": []
+      },
+      {
+        "scenario_id": "missing_observed_encryption",
+        "expected_finding_count": 0,
+        "actual_finding_count": 0,
+        "passed": true,
+        "unsupported": false,
+        "properties": []
+      },
+      {
+        "scenario_id": "unmatched_entity_ids",
+        "expected_finding_count": 0,
+        "actual_finding_count": 0,
+        "passed": true,
+        "unsupported": false,
+        "properties": []
+      }
+    ],
+    "all_passed": true,
+    "note": "Drift findings are architecture-vs-implementation mismatches, not confirmed vulnerabilities."
+  },
+  "rq3": {
+    "retrieved_candidates": 12,
+    "retrieved_record_ids": [
+      "fido:sca_deb",
+      "fido:sca_i2c",
+      "physical:fi_dbg",
+      "fido:sca_sk_fi",
+      "fido:sca_sk_microecc",
+      "physical:attack_15",
+      "physical:bus_tampering",
+      "physical:jtag_reactivation",
+      "software:boot_cf_sca",
+      "software:buff_overflow_fi",
+      "software:bus_contention",
+      "software:code_exe"
+    ],
+    "gateway_current_record_ids": [
+      "fido:sca_deb",
+      "fido:sca_i2c",
+      "physical:fi_dbg",
+      "fido:sca_sk_fi",
+      "fido:sca_sk_microecc",
+      "physical:attack_15",
+      "physical:bus_tampering",
+      "physical:jtag_reactivation",
+      "software:boot_cf_sca",
+      "software:buff_overflow_fi",
+      "software:bus_contention",
+      "software:code_exe"
+    ],
+    "ai_context_count": 7,
+    "direct": 4,
+    "conditional": 3,
+    "not_relevant": 5,
+    "unresolved": 0,
+    "progression": "12 retrieved candidates -> 7 AI-context records",
+    "context_record_ids": [
+      "physical:fi_dbg",
+      "physical:attack_15",
+      "physical:bus_tampering",
+      "physical:jtag_reactivation",
+      "software:boot_cf_sca",
+      "software:buff_overflow_fi",
+      "software:code_exe"
+    ],
+    "leakage_count": 0,
+    "fido_dma_excluded": true,
+    "integration_passed": true,
+    "canonical_unmutated": true,
+    "candidate_ids_unchanged": true,
+    "diagnostics_retrieved": 12
+  },
+  "rq4": {
+    "retrieved_unique": 15,
+    "development_direct_precision": 0.28125,
+    "development_direct_recall": 1.0,
+    "conditional_coverage": 1.0,
+    "development_set_is_not_generalization": true,
+    "holdout_correct": "5/6",
+    "holdout_mismatch_records": [
+      "physical:fi_voltage_instructionskip"
+    ],
+    "holdout_mismatch_note": "Remaining holdout mismatch is the voltage-glitch/FI boundary on debug-only architecture.",
+    "matrix": "28 matrix cases / 25 evaluated / 25 passed",
+    "matrix_total": 28,
+    "matrix_evaluated": 25,
+    "matrix_passed": 25,
+    "retrieval_passed": true,
+    "holdout_repeatable": true
+  },
+  "rq5": {
+    "label": "controlled MockLLM observations",
+    "task_1_65_passed": true,
+    "task_1_68_passed": true,
+    "task_1_69_passed": true,
+    "control_accepted_threats": 21,
+    "tropic_accepted_threats": 25,
+    "control_prf": {
+      "P": 0.8333333333333334,
+      "R": 0.5217391304347826,
+      "F1": 0.6417112299465241
+    },
+    "tropic_prf": {
+      "P": 0.875,
+      "R": 0.6956521739130435,
+      "F1": 0.7750865051903115
+    },
+    "context_leakage": 0,
+    "invariants_ok": true,
+    "declared_winner": false,
+    "not_real_world_security_quality": true
+  },
+  "rq6": {
+    "frozen_items": 32,
+    "expanded_items": 52,
+    "task_1_66_count": 19,
+    "coverage_source": "artifact",
+    "frozen_coverage": {
+      "concept_family": 0.7692307692307693,
+      "threat_instance": 0.8333333333333334,
+      "scenario": 0.875,
+      "embedded_family": 0.375
+    },
+    "expanded_coverage": {
+      "concept_family": 0.9230769230769231,
+      "threat_instance": 0.9444444444444444,
+      "scenario": 0.875,
+      "embedded_family": 0.4117647058823529
+    },
+    "covered_families": [
+      "elevation_of_privilege",
+      "firmware_authenticity",
+      "firmware_integrity",
+      "firmware_update",
+      "http_exposure",
+      "https_exposure",
+      "jtag_debug",
+      "mqtt_exposure",
+      "mqtt_spoofing",
+      "spi_i2c_peripheral",
+      "uart_console"
+    ],
+    "partial_families": [
+      "fault_injection",
+      "firmware_verification",
+      "unknown_security_inference"
+    ],
+    "uncovered_families": [
+      "bus_tampering",
+      "cache",
+      "cryptographic_weakness",
+      "denial_of_service",
+      "dma",
+      "information_disclosure",
+      "memory_corruption",
+      "physical_tampering",
+      "root_of_trust",
+      "side_channel"
+    ],
+    "not_evaluated_families": [
+      "secure_boot"
+    ],
+    "unsupported_fixture_concepts": [
+      "fault_injection_positive",
+      "side_channel_positive",
+      "dma",
+      "cache",
+      "secure_boot",
+      "root_of_trust"
+    ],
+    "not_a_quality_claim": true,
+    "expansion_remap": {
+      "newly_resolved_positive": 6,
+      "newly_evaluable_negative": 5,
+      "still_not_evaluable": 3
+    }
+  },
+  "rq7": {
+    "task_1_70": {
+      "status": "completed",
+      "arms": 6,
+      "requests": 18,
+      "http": {
+        "200": 17,
+        "503": 1
+      },
+      "accepted_threats": 14,
+      "strict_tp_fp_ne": "0/0/14",
+      "invariants_ok": true,
+      "alias_strict_match": 0,
+      "alias_reviewed_concept_match": 1,
+      "alias_newly_resolved": 1,
+      "alias_still_uncovered": 12,
+      "alias_framework_mismatch": 1,
+      "source": "experiments/results/live_llm_pilot_20260918T233032Z.json"
+    },
+    "task_1_75": {
+      "status": "partially_completed",
+      "arms_attempted": 6,
+      "successful_arms": 1,
+      "provider_failed_arms": 5,
+      "requests": 18,
+      "http": {
+        "200": 3,
+        "429": 15
+      },
+      "retries": false,
+      "control_tropic_comparable": false,
+      "successful_arm_frozen_tp_fp_ne": "0/0/4",
+      "successful_arm_expanded_tp_fp_ne": "0/1/3",
+      "newly_evaluable": [
+        "Side-Channel Analysis on Gateway MCU"
+      ],
+      "still_not_evaluable": [
+        "Denial of Service on Firmware Update Manager",
+        "Tampering of Sensor Handler via Malicious MQTT Messages",
+        "Flash Memory Wear-Out leading to permanent Denial of Service"
+      ],
+      "source": "experiments/results/live_llm_expanded_gt_pilot_20260919T004416Z.json"
+    },
+    "no_model_quality_from_single_arm": true
+  },
+  "live_evaluation_limitations": {
+    "provider_availability": {
+      "task": "1.75",
+      "rate_limited_requests": 15,
+      "total_requests": 18,
+      "rate": 0.8333333333333334,
+      "note": "15/18 = 83.3% HTTP 429 on Task 1.75. Availability is not AI quality."
+    },
+    "benchmark_coverage": {
+      "unsupported_positive_fixtures": [
+        "fault_injection_positive",
+        "side_channel_positive",
+        "dma",
+        "cache",
+        "secure_boot",
+        "root_of_trust"
+      ],
+      "note": "Expanded GT still has no architecture-supported positives for FI, SCA, DMA, cache, secure boot, or root of trust."
+    },
+    "semantic_matching": {
+      "task_1_72_still_uncovered": 12,
+      "framework_mismatch": 1,
+      "note": "Live titles often miss reviewed concept tokens even when target/surface align. Not collapsed into a single AI problem."
+    }
+  },
+  "demonstrated": [
+    "Deterministic pipeline is repeatable on the gateway baseline.",
+    "Drift comparator handles supported property mismatches; UNKNOWN is not disabled.",
+    "TROPIC context can be filtered before AI use.",
+    "TROPIC context does not mutate CanonicalModel.",
+    "Frozen GT coverage was insufficient for live embedded proposals.",
+    "Task 1.74 expanded offline evaluability of stored 1.70 titles.",
+    "Live Gemini availability was unstable under Task 1.75 conditions."
+  ],
+  "not_demonstrated": [
+    "Improved real-world vulnerability detection.",
+    "Superior model quality of Gemini or TROPIC.",
+    "Superiority of TROPIC over CONTROL.",
+    "Generalization to unseen embedded architectures.",
+    "Real hardware validation efficacy.",
+    "Improved security posture."
+  ],
+  "next_experimental_step": "Another live run is not recommended until provider availability is independently characterized (quota/backoff under the existing pacer, without silent retries) and until remaining unevaluable families have either architecture-supported labels or an explicit not_evaluated decision. Do not run live merely to fill 429 gaps.",
+  "claims": [
+    {
+      "claim_id": "c_rq1_stable_pipeline",
+      "research_question": "RQ1",
+      "claim": "The deterministic pipeline produces a repeatable connected-sensor-gateway model with the frozen count baseline.",
+      "supporting_tasks": [
+        "1.55",
+        "baseline",
+        "project_evaluation"
+      ],
+      "supporting_artifacts": [],
+      "metric_value": "6 components / 4 interfaces / 8 flows / 15 surfaces / 58 threats / 58 trees / 117 tests / 117 validation results",
+      "evidence_type": "deterministic",
+      "limitation": "Counts are candidate-threat artifacts, not confirmed vulnerabilities.",
+      "status": "supported"
+    },
+    {
+      "claim_id": "c_rq2_drift",
+      "research_question": "RQ2",
+      "claim": "Mapped drift scenarios detect supported property mismatches; UNKNOWN is not treated as disabled; missing evidence yields no finding.",
+      "supporting_tasks": [
+        "1.31-1.47"
+      ],
+      "supporting_artifacts": [],
+      "metric_value": "all_passed=True",
+      "evidence_type": "deterministic",
+      "limitation": "Drift is not a vulnerability confirmation.",
+      "status": "supported"
+    },
+    {
+      "claim_id": "c_rq3_retrieval_boundary",
+      "research_question": "RQ3",
+      "claim": "TROPIC retrieval plus applicability yields 12 candidates then 7 AI-context records on the gateway without mutating CanonicalModel.",
+      "supporting_tasks": [
+        "1.55",
+        "1.58",
+        "1.63",
+        "1.64"
+      ],
+      "supporting_artifacts": [],
+      "metric_value": "12 -> 7 (4 direct + 3 conditional); 5 not_relevant",
+      "evidence_type": "retrieval_evaluation",
+      "limitation": "Retrieved records are not applicable vulnerabilities.",
+      "status": "supported"
+    },
+    {
+      "claim_id": "c_rq4_holdout",
+      "research_question": "RQ4",
+      "claim": "Applicability filtering is semantically reviewed on a frozen holdout; development-set precision/recall is not a generalization claim.",
+      "supporting_tasks": [
+        "1.56",
+        "1.58",
+        "1.59",
+        "1.62"
+      ],
+      "supporting_artifacts": [],
+      "metric_value": "holdout 5/6; matrix 28 matrix cases / 25 evaluated / 25 passed",
+      "evidence_type": "retrieval_evaluation",
+      "limitation": "One holdout mismatch remains on the voltage-glitch/FI vs debug-only boundary.",
+      "status": "limited"
+    },
+    {
+      "claim_id": "c_rq5_mock",
+      "research_question": "RQ5",
+      "claim": "Filtered TROPIC context changes MockLLM accepted-threat counts and micro-GT scores on the controlled fixture.",
+      "supporting_tasks": [
+        "1.65",
+        "1.68",
+        "1.69"
+      ],
+      "supporting_artifacts": [],
+      "metric_value": "CONTROL 21 vs TROPIC 25 accepted threats",
+      "evidence_type": "offline_mock",
+      "limitation": "Controlled MockLLM observations only; not real-world detection quality.",
+      "status": "observed"
+    },
+    {
+      "claim_id": "c_rq6_coverage",
+      "research_question": "RQ6",
+      "claim": "The frozen 32-item GT was not representative of the embedded threat space; Task 1.74 expanded representativeness without claiming model quality.",
+      "supporting_tasks": [
+        "1.66",
+        "1.67",
+        "1.73",
+        "1.74"
+      ],
+      "supporting_artifacts": [
+        "experiments/results/ground_truth_coverage_20260918T233032Z.json",
+        "experiments/results/ground_truth_expansion_20260918T233032Z.json"
+      ],
+      "metric_value": "concept-family 0.769 -> 0.923; threat-instance 0.833 -> 0.944",
+      "evidence_type": "reviewed_ground_truth",
+      "limitation": "FI/SCA/DMA/cache/secure-boot/RoT still lack architecture-supported positives.",
+      "status": "measured"
+    },
+    {
+      "claim_id": "c_rq7_live70",
+      "research_question": "RQ7",
+      "claim": "Task 1.70 completed six live arms; all 14 accepted threats were not_evaluable on the frozen matcher.",
+      "supporting_tasks": [
+        "1.70",
+        "1.71",
+        "1.72"
+      ],
+      "supporting_artifacts": [
+        "experiments/results/live_llm_pilot_20260918T233032Z.json",
+        "experiments/results/live_llm_diagnostics_20260918T233032Z.json",
+        "experiments/results/ai_alias_diagnostics_20260918T233032Z.json"
+      ],
+      "metric_value": "18 requests; 14 accepted; TP=0 FP=0 NE=14; alias newly_resolved=1",
+      "evidence_type": "live_llm",
+      "limitation": "Concept wording and missing GT families dominate, not target invention.",
+      "status": "observed"
+    },
+    {
+      "claim_id": "c_rq7_live75",
+      "research_question": "RQ7",
+      "claim": "Task 1.75 could not compare CONTROL vs TROPIC because five of six arms failed with HTTP 429.",
+      "supporting_tasks": [
+        "1.75"
+      ],
+      "supporting_artifacts": [
+        "experiments/results/live_llm_expanded_gt_pilot_20260919T004416Z.json"
+      ],
+      "metric_value": "18 requests; 3x200; 15x429; 1 successful arm; expanded 0/1/3 on 4 threats",
+      "evidence_type": "provider_telemetry",
+      "limitation": "Single successful arm is not model-quality evidence.",
+      "status": "limited"
+    },
+    {
+      "claim_id": "c_no_tropic_winner",
+      "research_question": "RQ5",
+      "claim": "No experiment in this series demonstrates TROPIC superiority over CONTROL for real-world security.",
+      "supporting_tasks": [
+        "1.65",
+        "1.68",
+        "1.69",
+        "1.70",
+        "1.75"
+      ],
+      "supporting_artifacts": [
+        "experiments/results/live_llm_pilot_20260918T233032Z.json",
+        "experiments/results/live_llm_expanded_gt_pilot_20260919T004416Z.json"
+      ],
+      "metric_value": "declared_winner=false on live and unified benchmarks",
+      "evidence_type": "offline_mock",
+      "limitation": "Absence of a winner is itself an evidence constraint, not a finding of equivalence.",
+      "status": "supported"
+    }
+  ],
+  "declared_winner": false,
+  "repeatable": true,
+  "passed": true,
+  "notes": [
+    "Historical live numbers are read from stored artifacts when present.",
+    "Deterministic/TROPIC/MockLLM figures come from frozen evaluation modules, not new live calls.",
+    "This report does not rank models or recommend TROPIC adoption."
+  ]
+}

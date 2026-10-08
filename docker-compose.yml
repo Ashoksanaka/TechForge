@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      NVIDIA_MODEL: ${NVIDIA_MODEL:-moonshotai/kimi-k3}
+      NVIDIA_BASE_URL: ${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+      NVIDIA_REASONING_EFFORT: ${NVIDIA_REASONING_EFFORT:-high}
+      NVIDIA_TIMEOUT: ${NVIDIA_TIMEOUT:-60}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_REQUEST_INTERVAL_SECONDS: ${LLM_REQUEST_INTERVAL_SECONDS:-}
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    environment:
+      VITE_API_PROXY: http://backend:8000
+    depends_on:
+      - backend

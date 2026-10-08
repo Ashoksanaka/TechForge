@@ -1,0 +1,577 @@
+{
+  "schema_version": "implementation_artifact_gap_v1",
+  "task": "1.91",
+  "timestamp": "2026-09-19T14:22:26Z",
+  "current_artifact_inventory": [
+    {
+      "artifact_type": "C/C++ source",
+      "support": "supported",
+      "parser_or_extractor": "extract_source_tree",
+      "notes": "SourceCodeIR plus canonical one-component projection."
+    },
+    {
+      "artifact_type": "Mermaid architecture",
+      "support": "supported",
+      "parser_or_extractor": "parse_mermaid / build_canonical_model",
+      "notes": "Intended architecture path."
+    },
+    {
+      "artifact_type": "observed Mermaid",
+      "support": "supported",
+      "parser_or_extractor": "parse_mermaid",
+      "notes": "Observed overlay when supplied instead of configuration."
+    },
+    {
+      "artifact_type": "explicit JSON configuration",
+      "support": "partial",
+      "parser_or_extractor": "build_configuration_model",
+      "notes": "Exact IDs and optional security fields only."
+    },
+    {
+      "artifact_type": "source headers / structure / operations / calls",
+      "support": "supported",
+      "parser_or_extractor": "SourceCodeIR structural units and 1.87 facts",
+      "notes": "Source spelling, not architecture identity."
+    },
+    {
+      "artifact_type": "build/deployment metadata",
+      "support": "unsupported",
+      "parser_or_extractor": null,
+      "notes": "No extractor."
+    },
+    {
+      "artifact_type": "device-tree / driver tables",
+      "support": "unsupported",
+      "parser_or_extractor": null,
+      "notes": "No extractor."
+    },
+    {
+      "artifact_type": "container/service definitions",
+      "support": "unsupported",
+      "parser_or_extractor": null,
+      "notes": "docker-compose.yml is packaging, not an analysis input."
+    }
+  ],
+  "candidate_artifacts": [
+    {
+      "name": "explicit JSON configuration (existing path)",
+      "already_supported": "partial",
+      "parser_or_extractor": "app.extraction.configuration.build_configuration_model",
+      "unique_evidence_it_could_provide": "Exact architecture IDs plus, if schema grows, implementation_entity_id and endpoints.",
+      "gaps_it_could_address": [
+        "Handler",
+        "Sensor",
+        "Update",
+        "SPI/I2C flows",
+        "software component"
+      ],
+      "false_inference_risks": [
+        "Treating omitted encryption as disabled",
+        "Using names without IDs"
+      ],
+      "deterministic": true
+    },
+    {
+      "name": "build/deployment metadata",
+      "already_supported": "unsupported",
+      "parser_or_extractor": null,
+      "unique_evidence_it_could_provide": "Executable/module names if they equal architecture IDs; usually they do not.",
+      "gaps_it_could_address": [
+        "software component"
+      ],
+      "false_inference_risks": [
+        "File/executable name as Handler/Sensor identity"
+      ],
+      "deterministic": true
+    },
+    {
+      "name": "device/peripheral registration tables",
+      "already_supported": "unsupported",
+      "parser_or_extractor": null,
+      "unique_evidence_it_could_provide": "device ID \u2192 driver/function if the table names architecture entities.",
+      "gaps_it_could_address": [
+        "Sensor",
+        "SPI/I2C flows",
+        "MCU"
+      ],
+      "false_inference_risks": [
+        "Numeric I2C address 0x50 as Sensor identity"
+      ],
+      "deterministic": true
+    },
+    {
+      "name": "application/service registration",
+      "already_supported": "unsupported",
+      "parser_or_extractor": null,
+      "unique_evidence_it_could_provide": "service ID \u2192 function/topic if IDs match architecture Handler/MQTT.",
+      "gaps_it_could_address": [
+        "Handler",
+        "MQTT already matched"
+      ],
+      "false_inference_risks": [
+        "Topic string mqtt as MQTT component identity (already L2)"
+      ],
+      "deterministic": true
+    },
+    {
+      "name": "firmware/update configuration",
+      "already_supported": "unsupported",
+      "parser_or_extractor": null,
+      "unique_evidence_it_could_provide": "slot/image ID \u2192 Update component if explicit.",
+      "gaps_it_could_address": [
+        "Update",
+        "Update interface",
+        "firmware/update operations"
+      ],
+      "false_inference_risks": [
+        "firmware_update function name as Update Manager"
+      ],
+      "deterministic": true
+    }
+  ],
+  "gateway_gap_matrix": [
+    {
+      "artifact": "C/C++ source",
+      "explicit_fact": "functions/operations/structure",
+      "architecture_gap": "Handler",
+      "source_gap": "software component",
+      "required_identity_evidence": "unique Handler\u2194function/module ID",
+      "ambiguity_risk": "handle_request is mixed",
+      "safety": "unsafe"
+    },
+    {
+      "artifact": "C/C++ source",
+      "explicit_fact": "spi_transfer/i2c_master_write",
+      "architecture_gap": "SPI/I2C flows",
+      "source_gap": "SPI/I2C",
+      "required_identity_evidence": "aligned flow endpoints",
+      "ambiguity_risk": "protocol word only",
+      "safety": "unsafe"
+    },
+    {
+      "artifact": "C/C++ source",
+      "explicit_fact": "firmware_update/flash_*",
+      "architecture_gap": "Update",
+      "source_gap": "firmware/update operations",
+      "required_identity_evidence": "Update interface ID distinct from Flash",
+      "ambiguity_risk": "flash already L2",
+      "safety": "unsafe"
+    },
+    {
+      "artifact": "C/C++ source",
+      "explicit_fact": "http_get/https_connect",
+      "architecture_gap": "(no HTTP/HTTPS architecture entity)",
+      "source_gap": "HTTP/HTTPS",
+      "required_identity_evidence": "architecture HTTP/HTTPS IDs",
+      "ambiguity_risk": "absent \u2260 disabled",
+      "safety": "unsafe"
+    },
+    {
+      "artifact": "JSON configuration (current schema)",
+      "explicit_fact": "component/interface/datastore ids",
+      "architecture_gap": "Handler if id=Handler",
+      "source_gap": "not bound to source functions",
+      "required_identity_evidence": "implementation_entity_id",
+      "ambiguity_risk": "ID-only overlay ignores C/C++",
+      "safety": "safe_if_explicit"
+    },
+    {
+      "artifact": "JSON configuration (extended bindings)",
+      "explicit_fact": "architecture_entity_id + implementation_entity_id",
+      "architecture_gap": "Handler/Sensor/Update/SPI-I2C endpoints",
+      "source_gap": "software component / SPI/I2C",
+      "required_identity_evidence": "explicit unique pair plus provenance",
+      "ambiguity_risk": "one-to-many if duplicates allowed",
+      "safety": "safe_if_explicit"
+    },
+    {
+      "artifact": "device registration table",
+      "explicit_fact": "device ID \u2192 driver",
+      "architecture_gap": "Sensor / MCU",
+      "source_gap": "SPI/I2C / GPIO / MMIO / DMA",
+      "required_identity_evidence": "architecture entity ID in the table",
+      "ambiguity_risk": "bus address without component ID",
+      "safety": "safe_if_explicit"
+    },
+    {
+      "artifact": "build/deployment metadata",
+      "explicit_fact": "module/executable name",
+      "architecture_gap": "software component",
+      "source_gap": "software component",
+      "required_identity_evidence": "name equals architecture ID",
+      "ambiguity_risk": "filename identity",
+      "safety": "unsafe"
+    },
+    {
+      "artifact": "firmware/update configuration",
+      "explicit_fact": "slot \u2192 image/component",
+      "architecture_gap": "Update / Update interface",
+      "source_gap": "firmware/update operations",
+      "required_identity_evidence": "Update ID in the config",
+      "ambiguity_risk": "secure-boot inference",
+      "safety": "safe_if_explicit"
+    }
+  ],
+  "architecture_bindability": [
+    {
+      "entity_id": "MQTT",
+      "kind": "component",
+      "stable_id": true,
+      "name": "MQTT Service",
+      "protocol": null,
+      "type": null,
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Mermaid node ID is stable. No implementation_ref on the architecture artifact."
+    },
+    {
+      "entity_id": "Handler",
+      "kind": "component",
+      "stable_id": true,
+      "name": "Sensor Handler",
+      "protocol": null,
+      "type": null,
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Mermaid node ID is stable. No implementation_ref on the architecture artifact."
+    },
+    {
+      "entity_id": "Update",
+      "kind": "component",
+      "stable_id": true,
+      "name": "Firmware Update Manager",
+      "protocol": null,
+      "type": null,
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Mermaid node ID is stable. No implementation_ref on the architecture artifact."
+    },
+    {
+      "entity_id": "MCU",
+      "kind": "component",
+      "stable_id": true,
+      "name": "Gateway MCU",
+      "protocol": null,
+      "type": null,
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Mermaid node ID is stable. No implementation_ref on the architecture artifact."
+    },
+    {
+      "entity_id": "JTAG",
+      "kind": "component",
+      "stable_id": true,
+      "name": "JTAG Debug",
+      "protocol": null,
+      "type": null,
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Mermaid node ID is stable. No implementation_ref on the architecture artifact."
+    },
+    {
+      "entity_id": "UART",
+      "kind": "component",
+      "stable_id": true,
+      "name": "UART Console",
+      "protocol": null,
+      "type": null,
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Mermaid node ID is stable. No implementation_ref on the architecture artifact."
+    },
+    {
+      "entity_id": "MQTT__interface",
+      "kind": "interface",
+      "stable_id": true,
+      "name": "MQTT Service",
+      "protocol": "MQTT",
+      "type": "network",
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Protocol/type present for MQTT/JTAG/UART. SPI/I2C is not an interface on this diagram."
+    },
+    {
+      "entity_id": "Update__interface",
+      "kind": "interface",
+      "stable_id": true,
+      "name": "Firmware Update Manager",
+      "protocol": null,
+      "type": "firmware",
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Protocol/type present for MQTT/JTAG/UART. SPI/I2C is not an interface on this diagram."
+    },
+    {
+      "entity_id": "JTAG__interface",
+      "kind": "interface",
+      "stable_id": true,
+      "name": "JTAG Debug",
+      "protocol": "JTAG",
+      "type": "physical",
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Protocol/type present for MQTT/JTAG/UART. SPI/I2C is not an interface on this diagram."
+    },
+    {
+      "entity_id": "UART__interface",
+      "kind": "interface",
+      "stable_id": true,
+      "name": "UART Console",
+      "protocol": "UART",
+      "type": "physical",
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Protocol/type present for MQTT/JTAG/UART. SPI/I2C is not an interface on this diagram."
+    },
+    {
+      "entity_id": "Flash",
+      "kind": "datastore",
+      "stable_id": true,
+      "name": "Firmware Flash",
+      "protocol": null,
+      "type": null,
+      "endpoints": [],
+      "implementation_bindable_identifier": true,
+      "notes": "Flash datastore ID is bindable; already L2-matched to source flash."
+    },
+    {
+      "entity_id": "flow_1",
+      "kind": "flow",
+      "stable_id": true,
+      "name": "flow_1",
+      "protocol": "MQTT",
+      "type": null,
+      "endpoints": [
+        "Cloud",
+        "MQTT"
+      ],
+      "implementation_bindable_identifier": true,
+      "notes": "Endpoints exist. SPI/I2C protocol is on the flow, not a dedicated interface ID."
+    },
+    {
+      "entity_id": "flow_2",
+      "kind": "flow",
+      "stable_id": true,
+      "name": "flow_2",
+      "protocol": null,
+      "type": null,
+      "endpoints": [
+        "MQTT",
+        "Handler"
+      ],
+      "implementation_bindable_identifier": true,
+      "notes": "Endpoints exist. SPI/I2C protocol is on the flow, not a dedicated interface ID."
+    },
+    {
+      "entity_id": "flow_3",
+      "kind": "flow",
+      "stable_id": true,
+      "name": "flow_3",
+      "protocol": "SPI/I2C",
+      "type": null,
+      "endpoints": [
+        "Handler",
+        "Sensor"
+      ],
+      "implementation_bindable_identifier": true,
+      "notes": "Endpoints exist. SPI/I2C protocol is on the flow, not a dedicated interface ID."
+    },
+    {
+      "entity_id": "flow_4",
+      "kind": "flow",
+      "stable_id": true,
+      "name": "flow_4",
+      "protocol": null,
+      "type": null,
+      "endpoints": [
+        "Cloud",
+        "Update"
+      ],
+      "implementation_bindable_identifier": true,
+      "notes": "Endpoints exist. SPI/I2C protocol is on the flow, not a dedicated interface ID."
+    },
+    {
+      "entity_id": "flow_5",
+      "kind": "flow",
+      "stable_id": true,
+      "name": "flow_5",
+      "protocol": null,
+      "type": null,
+      "endpoints": [
+        "Update",
+        "Flash"
+      ],
+      "implementation_bindable_identifier": true,
+      "notes": "Endpoints exist. SPI/I2C protocol is on the flow, not a dedicated interface ID."
+    },
+    {
+      "entity_id": "flow_6",
+      "kind": "flow",
+      "stable_id": true,
+      "name": "flow_6",
+      "protocol": null,
+      "type": null,
+      "endpoints": [
+        "JTAG",
+        "MCU"
+      ],
+      "implementation_bindable_identifier": true,
+      "notes": "Endpoints exist. SPI/I2C protocol is on the flow, not a dedicated interface ID."
+    },
+    {
+      "entity_id": "flow_7",
+      "kind": "flow",
+      "stable_id": true,
+      "name": "flow_7",
+      "protocol": null,
+      "type": null,
+      "endpoints": [
+        "UART",
+        "MCU"
+      ],
+      "implementation_bindable_identifier": true,
+      "notes": "Endpoints exist. SPI/I2C protocol is on the flow, not a dedicated interface ID."
+    },
+    {
+      "entity_id": "flow_8",
+      "kind": "flow",
+      "stable_id": true,
+      "name": "flow_8",
+      "protocol": null,
+      "type": null,
+      "endpoints": [
+        "MCU",
+        "Flash"
+      ],
+      "implementation_bindable_identifier": true,
+      "notes": "Endpoints exist. SPI/I2C protocol is on the flow, not a dedicated interface ID."
+    }
+  ],
+  "configuration_path_assessment": {
+    "parser_exists": true,
+    "can_provide_component_ids": true,
+    "can_provide_interface_ids": true,
+    "can_provide_endpoint_ids": false,
+    "can_provide_service_registration": false,
+    "can_provide_device_registration": false,
+    "can_provide_protocol_port_binding": false,
+    "can_provide_implementation_references": false,
+    "missing": [
+      "implementation_entity_id / implementation_ref",
+      "endpoint IDs (host/port/path/topic)",
+      "service registration records",
+      "device registration records",
+      "protocol+port bindings distinct from interface.protocol",
+      "data_flows",
+      "source file/function references"
+    ],
+    "current_fields": [
+      "authenticated",
+      "components",
+      "datastores",
+      "datastores.encrypted",
+      "datastores.id",
+      "encrypted",
+      "exposure",
+      "id",
+      "interfaces",
+      "privilege_level",
+      "protocol",
+      "type"
+    ]
+  },
+  "minimum_artifact_contract": {
+    "artifact_type": "explicit_configuration_identity_binding",
+    "minimal_input_example": "{\"bindings\":[{\"architecture_entity_id\":\"Handler\",\"implementation_entity_id\":\"src_fn_firmware_c_sensor_dispatch\",\"implementation_kind\":\"function\",\"evidence_id\":\"cfg_bind_Handler\"}]}",
+    "required_fields": [
+      "architecture_entity_id",
+      "implementation_entity_id",
+      "evidence_id"
+    ],
+    "optional_fields": [
+      "implementation_kind",
+      "endpoint_id",
+      "protocol",
+      "port",
+      "bus",
+      "device_id",
+      "flow_id"
+    ],
+    "identity_fields": [
+      "architecture_entity_id",
+      "implementation_entity_id"
+    ],
+    "endpoint_fields": [
+      "endpoint_id",
+      "protocol",
+      "port",
+      "bus",
+      "device_id",
+      "flow_id"
+    ],
+    "provenance_requirements": [
+      "source_type=configuration",
+      "extraction_method=parser",
+      "artifact name",
+      "deterministic evidence id"
+    ],
+    "ambiguity_behavior": "If two bindings share one architecture_entity_id or one implementation_entity_id, leave unmatched.",
+    "unsupported_cases": [
+      "Name-only rows",
+      "Protocol-only rows without entity IDs",
+      "Overloaded implementation IDs",
+      "Inferred Handler from handle_request"
+    ],
+    "must_not_infer": [
+      "UNKNOWN \u2260 disabled",
+      "absence \u2260 negative security property",
+      "HTTPS \u2260 encryption enabled",
+      "socket \u2260 internet exposure",
+      "function name \u2260 component identity",
+      "file name \u2260 component identity",
+      "SPI/I2C \u2260 DMA",
+      "JTAG/UART \u2260 fault injection",
+      "MCU \u2260 root of trust",
+      "firmware \u2260 secure boot"
+    ]
+  },
+  "safety_requirements": [
+    "UNKNOWN remains UNKNOWN; missing config fields are not disabled",
+    "absence is not a negative security property",
+    "a binding record is candidate correspondence until uniqueness checks pass",
+    "ambiguous bindings stay unmatched",
+    "alignment confidence is not drift confidence",
+    "one source entity cannot bind multiple architecture entities unless the artifact says so explicitly",
+    "protocol agreement alone is insufficient for endpoint identity",
+    "function names and file names are not component identity"
+  ],
+  "decision": {
+    "outcome": "ARTIFACT_CONTRACT_GAP",
+    "reason": "C/C++ source and structure cannot uniquely bind Handler/Sensor/Update/MCU. JSON configuration already exists and already matches architecture by exact ID, but its schema has no implementation_ref, endpoint, service, device, or port fields. Expand that contract before inventing a new artifact family. L3=0 drift=0 source_components=1.",
+    "recommended_next_task": "explicit_configuration_identity_binding"
+  },
+  "recommended_next_task": "Extend ConfigurationArtifact with optional explicit identity-binding records: architecture_entity_id, implementation_entity_id, optional endpoint/protocol/port fields, and configuration provenance. Do not infer bindings from names. Do not implement alignment heuristics.",
+  "frozen_matches": [
+    "MQTT",
+    "JTAG",
+    "UART",
+    "Flash"
+  ],
+  "gateway_freeze": [
+    6,
+    4,
+    8,
+    15,
+    58,
+    58,
+    117,
+    117
+  ],
+  "gateway_freeze_passed": true,
+  "repeatable": true,
+  "notes": [
+    "Task 1.91 does not modify configuration.py or alignment.",
+    "MQTT/JTAG/UART/Flash remain the only L1/L2 source matches.",
+    "Build metadata, device trees, and Docker compose are not project extractors."
+  ]
+}

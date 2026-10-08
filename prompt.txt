@@ -1,0 +1,732 @@
+Task 2.6 — Redesign the frontend into a modern security-analysis workbench
+
+Context:
+The backend and analysis engine are feature-complete and frozen for Techgium submission.
+
+DO NOT modify:
+- backend code
+- FastAPI APIs
+- CanonicalModel
+- attack-surface rules
+- STRIDE/EMB3D generation
+- attack trees
+- security tests
+- validation
+- AI logic
+- TROPIC logic
+- drift detection
+- IdentityBinding
+- evaluation metrics
+- existing API contracts.
+
+This task is FRONTEND-ONLY.
+
+Current problem:
+The application is functionally complete but visually looks like a minimal prototype.
+
+Objective:
+Transform the existing React/TypeScript Security Analysis Workbench into a polished, modern cybersecurity analysis product suitable for an L&T Techgium demonstration.
+
+The UI should feel like a serious security engineering platform, not a generic CRUD dashboard.
+
+FIRST:
+Inspect the existing frontend completely:
+- frontend/src/App.tsx
+- all existing components
+- CSS
+- demo.ts
+- frontend tests
+- current API integration
+- current tabs/actions/state handling.
+
+Preserve all existing functionality.
+
+==================================================
+1. DESIGN DIRECTION
+==================================================
+
+Use a modern dark security-workbench aesthetic.
+
+Visual character:
+- dark charcoal/slate application shell;
+- restrained cyan/blue accent;
+- subtle green for successful/validated states;
+- amber for warnings/UNKNOWN;
+- red only for actual negative/error states;
+- high information density without clutter;
+- crisp borders;
+- subtle gradients only where useful;
+- soft shadows;
+- rounded corners, but not excessive “card soup”;
+- strong typography hierarchy;
+- compact professional controls.
+
+Avoid:
+- neon hacker aesthetics;
+- excessive glowing effects;
+- giant gradients;
+- generic SaaS purple;
+- excessive rounded cards;
+- emoji icons;
+- stock illustrations;
+- decorative elements that consume analysis space.
+
+Think:
+"modern SOC / threat-analysis platform"
+rather than
+"marketing dashboard".
+
+==================================================
+2. APPLICATION SHELL
+==================================================
+
+Create a proper application shell.
+
+Top header:
+
+LEFT:
+- product/application name;
+- small "Security Analysis Workbench" descriptor;
+- subtle status indicator such as "Analysis Engine Online".
+
+CENTER/RIGHT:
+- current scenario/project;
+- API/backend status if already available;
+- compact settings/info controls only if they can be implemented without backend changes.
+
+Below the header use a two-level layout:
+
+LEFT SIDEBAR:
+- Project / Analysis
+- Architecture
+- Attack Surfaces
+- Threat Model
+- Attack Trees
+- Security Tests
+- Validation
+- AI Analysis
+- Drift Detection
+- Evaluation
+
+The sidebar should be navigational/visual only.
+
+Do not create new backend routes.
+
+If the current app uses tabs as the actual state mechanism, preserve that behavior while making the navigation visually stronger.
+
+MAIN CONTENT:
+- page title;
+- concise contextual subtitle;
+- action area;
+- content.
+
+==================================================
+3. HERO / ANALYSIS HEADER
+==================================================
+
+The top of the main workspace should immediately communicate:
+
+CONNECTED SENSOR GATEWAY
+Security Analysis
+
+Include a compact metadata row:
+
+Architecture
+6 components
+4 interfaces
+8 flows
+
+Do not invent additional metrics.
+
+Use the existing data returned by the API.
+
+Primary actions should visually distinguish:
+
+[ Analyze ]
+[ AI Analysis ]
+[ Validate ]
+
+and the existing:
+
+[ Analyze Project ]
+
+Do not change their semantics.
+
+Make the primary action visually obvious.
+
+==================================================
+4. SUMMARY CARDS
+==================================================
+
+Redesign the existing summary cards.
+
+Use compact high-quality metric cards:
+
+ATTACK SURFACES
+15
+
+CANDIDATE THREATS
+58
+
+ATTACK TREES
+58
+
+SECURITY TESTS
+117
+
+If the existing UI has additional cards, preserve them when useful.
+
+Each card should include:
+- small category label;
+- large number;
+- subtle icon;
+- optional short descriptor;
+- status accent.
+
+Do NOT make cards huge.
+
+Important:
+Do not imply "58 vulnerabilities".
+
+Use:
+"Candidate Threats"
+
+==================================================
+5. ARCHITECTURE VISUALIZATION
+==================================================
+
+The architecture editor is currently one of the most important parts of the application.
+
+Make it visually prominent.
+
+Create a split-pane style workspace:
+
+LEFT:
+Architecture input/editor.
+
+RIGHT:
+Architecture overview / parsed model summary.
+
+If a full graph visualization already exists, improve its presentation.
+
+If there is no graph renderer, DO NOT introduce a complex graph library just for this task.
+
+Instead create a clean "Architecture Model" panel showing:
+- components;
+- interfaces;
+- flows;
+- trust boundaries where available;
+- evidence indicators.
+
+Use badges for:
+- Network
+- Physical
+- Peripheral
+- Memory
+- Storage
+- Firmware
+
+Only display categories already returned by the backend.
+
+==================================================
+6. ATTACK SURFACES
+==================================================
+
+Redesign the Surfaces tab as a professional security inventory.
+
+Use rows/cards with:
+
+Surface ID
+Name
+Category
+Component
+Interface
+Exposure
+Protocol
+Authentication
+Encryption
+Confidence
+
+UNKNOWN must have a visually distinct amber/neutral treatment.
+
+Do NOT display UNKNOWN as a failure.
+
+Example visual hierarchy:
+
+AS-007
+MQTT Service
+NETWORK
+
+Component: Gateway
+Protocol: MQTT
+Exposure: UNKNOWN
+Auth: UNKNOWN
+Encryption: UNKNOWN
+
+Make the surface category visually recognizable.
+
+==================================================
+7. THREAT MODEL
+==================================================
+
+Redesign Threats as a threat-management interface.
+
+Each threat should clearly display:
+
+THREAT ID
+Framework badge
+Category
+Title
+Target
+Attack Surface
+Severity
+Confidence
+Status
+
+Use framework badges:
+
+STRIDE
+EMB3D
+
+Use status:
+
+CANDIDATE
+
+Do not use vulnerability terminology.
+
+Add compact filtering/search controls if this can be implemented entirely from already-loaded data.
+
+Useful filters:
+- framework;
+- category;
+- status;
+- severity.
+
+Do not create new API endpoints.
+
+==================================================
+8. ATTACK TREES
+==================================================
+
+Make the Trees tab visually interesting.
+
+Each selected threat should show:
+
+GOAL
+  ↓
+ACTION / CONDITION
+  ↓
+ACTION
+
+Use an actual visual tree if one already exists.
+
+If the existing data is only rendered as text/list, create a clean hierarchical visualization using existing data and CSS/HTML.
+
+Use:
+- GOAL node;
+- ACTION node;
+- CONDITION node;
+- AND / OR indicators.
+
+Do not change attack-tree generation.
+
+==================================================
+9. AI ANALYSIS
+==================================================
+
+This needs to look substantially more sophisticated.
+
+Create a dedicated AI Analysis panel with a clear visual distinction from deterministic analysis.
+
+Header:
+
+AI-ASSISTED ANALYSIS
+
+Small badge:
+PROPOSAL MODE
+
+Explain visually:
+
+Deterministic Security Model
+        ↓
+AI Proposal
+        ↓
+Validation
+        ↓
+Accepted / Rejected
+
+Use the existing AI results.
+
+Accepted proposals should display:
+- proposal type;
+- title;
+- target;
+- rationale;
+- evidence;
+- confidence;
+- validation status.
+
+Do NOT invent rejected proposal UI because the current API/UI only exposes accepted proposals.
+
+If evaluation information exists, display it separately under Evaluation.
+
+Important copy:
+
+"AI suggestions are proposals. The deterministic security model remains the source of truth."
+
+Do not imply live Gemini is running.
+
+==================================================
+10. DRIFT DETECTION
+==================================================
+
+This should become one of the visual highlights of the application because it is one of the project's differentiators.
+
+Create a polished Drift Detection view.
+
+Visual flow:
+
+ARCHITECTURE
+     ↓
+CORRESPONDENCE
+     ↓
+IMPLEMENTATION
+     ↓
+PROPERTY COMPARISON
+     ↓
+DRIFT
+
+For a finding show:
+
+Architecture Entity
+        ↕
+Identity Binding
+        ↕
+Implementation Entity
+
+Then:
+
+Expected
+Encryption: ENABLED
+
+Observed
+Encryption: DISABLED
+
+Then:
+
+DRIFT FINDING
+
+Below it show provenance:
+
+Architecture Evidence
+Implementation Evidence
+Configuration Binding Evidence
+
+Make it very clear that this is a PROPERTY DRIFT FINDING, not a vulnerability.
+
+For:
+- unresolved binding;
+- ambiguous binding;
+- UNKNOWN;
+
+use explanatory empty/neutral states rather than red error styling.
+
+==================================================
+11. EVIDENCE
+==================================================
+
+Make Evidence feel like a forensic/provenance interface.
+
+Each evidence item:
+
+Evidence ID
+Source
+Source Type
+Extraction Method
+Location
+Excerpt
+Confidence
+
+Use monospace styling for IDs and code excerpts.
+
+Make evidence references visually clickable/highlightable where current state already supports selection.
+
+Do not add new backend behavior.
+
+==================================================
+12. VALIDATION
+==================================================
+
+Create a clear validation status system:
+
+NOT RUN
+RUNNING
+PASSED
+FAILED
+INCONCLUSIVE
+ERROR
+
+Use consistent status pills.
+
+Make INCONCLUSIVE visually distinct from FAILED.
+
+This is important because UNKNOWN security properties intentionally produce inconclusive validation in some cases.
+
+==================================================
+13. EVALUATION
+==================================================
+
+Make Evaluation visually resemble an experiment/results panel rather than generic statistics.
+
+Separate:
+
+BASELINE
+
+from
+
+AI AUGMENTATION
+
+from
+
+PROVIDER STATUS
+
+Do not combine provider failures with AI quality.
+
+If the existing evaluation object contains the relevant information, present it.
+
+Otherwise do not invent metrics.
+
+==================================================
+14. COLOR / STATUS SEMANTICS
+==================================================
+
+Establish CSS variables/tokens.
+
+Use a restrained palette.
+
+Semantic meanings:
+
+Normal:
+neutral/slate
+
+Information:
+cyan/blue
+
+Success:
+green
+
+Warning / UNKNOWN:
+amber
+
+Error:
+red
+
+AI:
+violet/cyan accent may be used sparingly
+
+Do not color every component.
+
+UNKNOWN should NOT look like an error.
+
+CANDIDATE should NOT look like confirmed compromise.
+
+==================================================
+15. TYPOGRAPHY
+==================================================
+
+Use a modern system font stack unless the project already has a suitable font.
+
+Recommended hierarchy:
+
+Page title:
+24–28px
+
+Section title:
+16–18px
+
+Metric:
+28–32px
+
+Body:
+13–14px
+
+Metadata:
+11–12px
+
+Use monospace for:
+- IDs
+- protocols
+- evidence IDs
+- code excerpts
+- technical values where appropriate.
+
+==================================================
+16. RESPONSIVE BEHAVIOR
+==================================================
+
+Desktop is the primary target because this is a Techgium demonstration application.
+
+Still ensure:
+- no horizontal overflow at reasonable laptop widths;
+- sidebar collapses or becomes compact at narrower widths;
+- tables/cards remain readable.
+
+Do not spend time on mobile-first redesign.
+
+==================================================
+17. INTERACTION POLISH
+==================================================
+
+Add restrained interaction polish:
+
+- hover states;
+- selected states;
+- focus states;
+- button press states;
+- tab transitions;
+- subtle loading indicators;
+- skeleton/loading treatment where existing API calls already have loading states.
+
+Do not add animation everywhere.
+
+Animations should be short and purposeful.
+
+==================================================
+18. EMPTY / LOADING / ERROR STATES
+==================================================
+
+Replace generic blank spaces with polished states.
+
+Examples:
+
+No analysis yet:
+"Run an analysis to populate the security model."
+
+No drift:
+"No confirmed property drift in the supplied artifacts."
+IMPORTANT: if the underlying result specifically means no findings, use wording that does not imply security.
+
+Unknown:
+"Security property not established by available evidence."
+
+AI unavailable:
+"AI augmentation unavailable. Deterministic analysis remains available."
+
+Do not expose raw stack traces to the normal UI.
+
+==================================================
+19. PRESERVE CURRENT WORKFLOW
+==================================================
+
+The following must remain unchanged:
+
+Path A:
+Baseline analysis
+→ Analyze
+
+Path B:
+AI augmentation
+→ AI Analysis
+→ Include evaluation with AI Analysis checkbox
+
+Path C:
+Architecture vs implementation drift
+→ Analyze Project
+→ resulting drift block
+
+Existing tabs remain:
+
+Surfaces
+Threats
+Evidence
+Trees
+Tests
+Validation
+AI Proposals
+Evaluation
+
+Do not remove any existing functionality.
+
+==================================================
+20. TESTING
+==================================================
+
+Update frontend tests only where necessary because of changed markup/components.
+
+Do not weaken existing assertions merely to make tests pass.
+
+Run:
+
+cd /home/ashok/Projects/Ashok/techgium/frontend
+npm test -- --run
+
+Then:
+
+cd /home/ashok/Projects/Ashok/techgium
+docker compose exec backend pytest -q
+
+Backend tests should not require modification.
+
+If backend tests fail because of frontend-only changes, investigate before changing anything.
+
+==================================================
+21. VISUAL QUALITY CHECK
+==================================================
+
+Before finishing, inspect the resulting frontend at desktop width.
+
+Check:
+
+- header hierarchy;
+- sidebar;
+- main workspace;
+- summary cards;
+- architecture editor;
+- surfaces;
+- threats;
+- trees;
+- AI;
+- drift;
+- evidence;
+- validation;
+- evaluation.
+
+The result should look like a coherent product, not a collection of individually styled components.
+
+Avoid "card overload".
+
+Use whitespace to separate major sections.
+
+==================================================
+22. CRITICAL CONSTRAINT
+==================================================
+
+This is a UI modernization task.
+
+Do NOT:
+- change backend;
+- change API schemas;
+- change analysis algorithms;
+- change counts;
+- change threat semantics;
+- change drift semantics;
+- change evaluation metrics;
+- add fake data;
+- invent new security findings;
+- claim vulnerability detection;
+- add external services;
+- introduce a new design framework unless already installed and genuinely necessary.
+
+Prefer improving the existing React/CSS architecture over replacing the application.
+
+At the end report:
+
+1. files changed;
+2. major UI improvements;
+3. components created/modified;
+4. whether backend files changed (must be NO);
+5. frontend test result;
+6. backend test result;
+7. any visual/functional limitation remaining.
+
+Stop after Task 2.6.

@@ -1,0 +1,2717 @@
+{
+  "config": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "reasoning_effort": "high",
+    "stream": false,
+    "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+    "repeat_count": 1,
+    "scenario_ids": [
+      "connected_sensor_gateway",
+      "http_service",
+      "https_service",
+      "firmware_update",
+      "debug_interfaces",
+      "peripheral_gateway",
+      "privileged_service",
+      "unknown_security_properties"
+    ],
+    "request_interval_seconds": 10.0
+  },
+  "attempted": 8,
+  "successful_gemini_calls": 5,
+  "failed_gemini_calls": 3,
+  "scenarios": [
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:28:23.112060+00:00",
+      "duration_ms": 81479,
+      "status": "ok",
+      "baseline_mutated": false,
+      "baseline_before": {
+        "attack_surface_count": 15,
+        "threat_count": 58,
+        "attack_tree_count": 58,
+        "security_test_count": 117,
+        "attack_surface_ids": [
+          "as_AS-001_MQTT__interface",
+          "as_AS-004_MQTT__interface",
+          "as_AS-015_Update__interface",
+          "as_AS-004_JTAG__interface",
+          "as_AS-008_JTAG__interface",
+          "as_AS-004_UART__interface",
+          "as_AS-009_UART__interface",
+          "as_AS-002_MQTT",
+          "as_AS-006_flow_1",
+          "as_AS-004_flow_3",
+          "as_AS-011_flow_3",
+          "as_AS-006_flow_4",
+          "as_AS-007_flow_4",
+          "as_AS-007_flow_8",
+          "as_AS-017_Flash"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface",
+          "thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface",
+          "thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface",
+          "thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface",
+          "thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface",
+          "thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface",
+          "thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface",
+          "thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface",
+          "thr_STRIDE_S_Update_as_AS_015_Update_interface",
+          "thr_STRIDE_T_Update_as_AS_015_Update_interface",
+          "thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+          "thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+          "thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+          "thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+          "thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+          "thr_STRIDE_T_UART_as_AS_004_UART_interface",
+          "thr_STRIDE_I_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+          "thr_STRIDE_T_UART_as_AS_009_UART_interface",
+          "thr_STRIDE_I_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_physical_access_UART_as_AS_009_UART_interface",
+          "thr_STRIDE_S_MQTT_as_AS_002_MQTT",
+          "thr_STRIDE_T_MQTT_as_AS_002_MQTT",
+          "thr_STRIDE_I_MQTT_as_AS_002_MQTT",
+          "thr_STRIDE_D_MQTT_as_AS_002_MQTT",
+          "thr_STRIDE_S_MQTT_as_AS_006_flow_1",
+          "thr_STRIDE_T_MQTT_as_AS_006_flow_1",
+          "thr_STRIDE_I_MQTT_as_AS_006_flow_1",
+          "thr_STRIDE_D_MQTT_as_AS_006_flow_1",
+          "thr_STRIDE_T_Sensor_as_AS_004_flow_3",
+          "thr_STRIDE_I_Sensor_as_AS_004_flow_3",
+          "thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3",
+          "thr_STRIDE_T_Sensor_as_AS_011_flow_3",
+          "thr_STRIDE_I_Sensor_as_AS_011_flow_3",
+          "thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3",
+          "thr_STRIDE_S_Update_as_AS_006_flow_4",
+          "thr_STRIDE_T_Update_as_AS_006_flow_4",
+          "thr_EMB3D_firmware_update_Update_as_AS_006_flow_4",
+          "thr_STRIDE_S_Update_as_AS_007_flow_4",
+          "thr_STRIDE_T_Update_as_AS_007_flow_4",
+          "thr_EMB3D_firmware_update_Update_as_AS_007_flow_4",
+          "thr_STRIDE_S_Flash_as_AS_007_flow_8",
+          "thr_STRIDE_T_Flash_as_AS_007_flow_8",
+          "thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8",
+          "thr_STRIDE_T_Flash_as_AS_017_Flash",
+          "thr_STRIDE_I_Flash_as_AS_017_Flash",
+          "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+          "thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface",
+          "tree_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface",
+          "tree_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface",
+          "tree_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface",
+          "tree_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface",
+          "tree_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface",
+          "tree_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface",
+          "tree_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface",
+          "tree_thr_STRIDE_S_Update_as_AS_015_Update_interface",
+          "tree_thr_STRIDE_T_Update_as_AS_015_Update_interface",
+          "tree_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+          "tree_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_STRIDE_T_UART_as_AS_004_UART_interface",
+          "tree_thr_STRIDE_I_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+          "tree_thr_STRIDE_T_UART_as_AS_009_UART_interface",
+          "tree_thr_STRIDE_I_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface",
+          "tree_thr_STRIDE_S_MQTT_as_AS_002_MQTT",
+          "tree_thr_STRIDE_T_MQTT_as_AS_002_MQTT",
+          "tree_thr_STRIDE_I_MQTT_as_AS_002_MQTT",
+          "tree_thr_STRIDE_D_MQTT_as_AS_002_MQTT",
+          "tree_thr_STRIDE_S_MQTT_as_AS_006_flow_1",
+          "tree_thr_STRIDE_T_MQTT_as_AS_006_flow_1",
+          "tree_thr_STRIDE_I_MQTT_as_AS_006_flow_1",
+          "tree_thr_STRIDE_D_MQTT_as_AS_006_flow_1",
+          "tree_thr_STRIDE_T_Sensor_as_AS_004_flow_3",
+          "tree_thr_STRIDE_I_Sensor_as_AS_004_flow_3",
+          "tree_thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3",
+          "tree_thr_STRIDE_T_Sensor_as_AS_011_flow_3",
+          "tree_thr_STRIDE_I_Sensor_as_AS_011_flow_3",
+          "tree_thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3",
+          "tree_thr_STRIDE_S_Update_as_AS_006_flow_4",
+          "tree_thr_STRIDE_T_Update_as_AS_006_flow_4",
+          "tree_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4",
+          "tree_thr_STRIDE_S_Update_as_AS_007_flow_4",
+          "tree_thr_STRIDE_T_Update_as_AS_007_flow_4",
+          "tree_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4",
+          "tree_thr_STRIDE_S_Flash_as_AS_007_flow_8",
+          "tree_thr_STRIDE_T_Flash_as_AS_007_flow_8",
+          "tree_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8",
+          "tree_thr_STRIDE_T_Flash_as_AS_017_Flash",
+          "tree_thr_STRIDE_I_Flash_as_AS_017_Flash",
+          "tree_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+          "tree_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface_property_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface_property_2",
+          "stest_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface_property_1",
+          "stest_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface_static_2",
+          "stest_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface_property_1",
+          "stest_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface_static_2",
+          "stest_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface_static_1",
+          "stest_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface_property_2",
+          "stest_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface_property_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface_property_2",
+          "stest_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface_property_1",
+          "stest_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface_static_2",
+          "stest_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface_property_1",
+          "stest_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface_static_2",
+          "stest_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface_static_1",
+          "stest_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface_property_2",
+          "stest_thr_STRIDE_S_Update_as_AS_015_Update_interface_property_1",
+          "stest_thr_STRIDE_S_Update_as_AS_015_Update_interface_property_2",
+          "stest_thr_STRIDE_T_Update_as_AS_015_Update_interface_property_1",
+          "stest_thr_STRIDE_T_Update_as_AS_015_Update_interface_static_2",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface_property_1",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface_property_2",
+          "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_3",
+          "stest_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface_static_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_3",
+          "stest_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface_static_1",
+          "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_3",
+          "stest_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface_static_1",
+          "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_3",
+          "stest_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface_static_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_002_MQTT_property_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_002_MQTT_property_2",
+          "stest_thr_STRIDE_T_MQTT_as_AS_002_MQTT_property_1",
+          "stest_thr_STRIDE_T_MQTT_as_AS_002_MQTT_static_2",
+          "stest_thr_STRIDE_I_MQTT_as_AS_002_MQTT_property_1",
+          "stest_thr_STRIDE_I_MQTT_as_AS_002_MQTT_static_2",
+          "stest_thr_STRIDE_D_MQTT_as_AS_002_MQTT_static_1",
+          "stest_thr_STRIDE_D_MQTT_as_AS_002_MQTT_property_2",
+          "stest_thr_STRIDE_S_MQTT_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_006_flow_1_property_2",
+          "stest_thr_STRIDE_T_MQTT_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_T_MQTT_as_AS_006_flow_1_static_2",
+          "stest_thr_STRIDE_I_MQTT_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_I_MQTT_as_AS_006_flow_1_static_2",
+          "stest_thr_STRIDE_D_MQTT_as_AS_006_flow_1_static_1",
+          "stest_thr_STRIDE_D_MQTT_as_AS_006_flow_1_property_2",
+          "stest_thr_STRIDE_T_Sensor_as_AS_004_flow_3_property_1",
+          "stest_thr_STRIDE_T_Sensor_as_AS_004_flow_3_static_2",
+          "stest_thr_STRIDE_I_Sensor_as_AS_004_flow_3_property_1",
+          "stest_thr_STRIDE_I_Sensor_as_AS_004_flow_3_static_2",
+          "stest_thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3_fuzz_1",
+          "stest_thr_STRIDE_T_Sensor_as_AS_011_flow_3_property_1",
+          "stest_thr_STRIDE_T_Sensor_as_AS_011_flow_3_static_2",
+          "stest_thr_STRIDE_I_Sensor_as_AS_011_flow_3_property_1",
+          "stest_thr_STRIDE_I_Sensor_as_AS_011_flow_3_static_2",
+          "stest_thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3_fuzz_1",
+          "stest_thr_STRIDE_S_Update_as_AS_006_flow_4_property_1",
+          "stest_thr_STRIDE_S_Update_as_AS_006_flow_4_property_2",
+          "stest_thr_STRIDE_T_Update_as_AS_006_flow_4_property_1",
+          "stest_thr_STRIDE_T_Update_as_AS_006_flow_4_static_2",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4_property_1",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4_property_2",
+          "stest_thr_STRIDE_S_Update_as_AS_007_flow_4_property_1",
+          "stest_thr_STRIDE_S_Update_as_AS_007_flow_4_property_2",
+          "stest_thr_STRIDE_T_Update_as_AS_007_flow_4_property_1",
+          "stest_thr_STRIDE_T_Update_as_AS_007_flow_4_static_2",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4_property_1",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4_property_2",
+          "stest_thr_STRIDE_S_Flash_as_AS_007_flow_8_property_1",
+          "stest_thr_STRIDE_S_Flash_as_AS_007_flow_8_property_2",
+          "stest_thr_STRIDE_T_Flash_as_AS_007_flow_8_property_1",
+          "stest_thr_STRIDE_T_Flash_as_AS_007_flow_8_static_2",
+          "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8_property_1",
+          "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8_property_2",
+          "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_property_1",
+          "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_static_2",
+          "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_property_1",
+          "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_static_2",
+          "stest_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash_static_1",
+          "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_1",
+          "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_2"
+        ]
+      },
+      "baseline_after": {
+        "attack_surface_count": 15,
+        "threat_count": 58,
+        "attack_tree_count": 58,
+        "security_test_count": 117,
+        "attack_surface_ids": [
+          "as_AS-001_MQTT__interface",
+          "as_AS-004_MQTT__interface",
+          "as_AS-015_Update__interface",
+          "as_AS-004_JTAG__interface",
+          "as_AS-008_JTAG__interface",
+          "as_AS-004_UART__interface",
+          "as_AS-009_UART__interface",
+          "as_AS-002_MQTT",
+          "as_AS-006_flow_1",
+          "as_AS-004_flow_3",
+          "as_AS-011_flow_3",
+          "as_AS-006_flow_4",
+          "as_AS-007_flow_4",
+          "as_AS-007_flow_8",
+          "as_AS-017_Flash"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface",
+          "thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface",
+          "thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface",
+          "thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface",
+          "thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface",
+          "thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface",
+          "thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface",
+          "thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface",
+          "thr_STRIDE_S_Update_as_AS_015_Update_interface",
+          "thr_STRIDE_T_Update_as_AS_015_Update_interface",
+          "thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+          "thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+          "thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+          "thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+          "thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+          "thr_STRIDE_T_UART_as_AS_004_UART_interface",
+          "thr_STRIDE_I_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+          "thr_STRIDE_T_UART_as_AS_009_UART_interface",
+          "thr_STRIDE_I_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_physical_access_UART_as_AS_009_UART_interface",
+          "thr_STRIDE_S_MQTT_as_AS_002_MQTT",
+          "thr_STRIDE_T_MQTT_as_AS_002_MQTT",
+          "thr_STRIDE_I_MQTT_as_AS_002_MQTT",
+          "thr_STRIDE_D_MQTT_as_AS_002_MQTT",
+          "thr_STRIDE_S_MQTT_as_AS_006_flow_1",
+          "thr_STRIDE_T_MQTT_as_AS_006_flow_1",
+          "thr_STRIDE_I_MQTT_as_AS_006_flow_1",
+          "thr_STRIDE_D_MQTT_as_AS_006_flow_1",
+          "thr_STRIDE_T_Sensor_as_AS_004_flow_3",
+          "thr_STRIDE_I_Sensor_as_AS_004_flow_3",
+          "thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3",
+          "thr_STRIDE_T_Sensor_as_AS_011_flow_3",
+          "thr_STRIDE_I_Sensor_as_AS_011_flow_3",
+          "thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3",
+          "thr_STRIDE_S_Update_as_AS_006_flow_4",
+          "thr_STRIDE_T_Update_as_AS_006_flow_4",
+          "thr_EMB3D_firmware_update_Update_as_AS_006_flow_4",
+          "thr_STRIDE_S_Update_as_AS_007_flow_4",
+          "thr_STRIDE_T_Update_as_AS_007_flow_4",
+          "thr_EMB3D_firmware_update_Update_as_AS_007_flow_4",
+          "thr_STRIDE_S_Flash_as_AS_007_flow_8",
+          "thr_STRIDE_T_Flash_as_AS_007_flow_8",
+          "thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8",
+          "thr_STRIDE_T_Flash_as_AS_017_Flash",
+          "thr_STRIDE_I_Flash_as_AS_017_Flash",
+          "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+          "thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface",
+          "tree_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface",
+          "tree_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface",
+          "tree_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface",
+          "tree_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface",
+          "tree_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface",
+          "tree_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface",
+          "tree_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface",
+          "tree_thr_STRIDE_S_Update_as_AS_015_Update_interface",
+          "tree_thr_STRIDE_T_Update_as_AS_015_Update_interface",
+          "tree_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+          "tree_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_STRIDE_T_UART_as_AS_004_UART_interface",
+          "tree_thr_STRIDE_I_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+          "tree_thr_STRIDE_T_UART_as_AS_009_UART_interface",
+          "tree_thr_STRIDE_I_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface",
+          "tree_thr_STRIDE_S_MQTT_as_AS_002_MQTT",
+          "tree_thr_STRIDE_T_MQTT_as_AS_002_MQTT",
+          "tree_thr_STRIDE_I_MQTT_as_AS_002_MQTT",
+          "tree_thr_STRIDE_D_MQTT_as_AS_002_MQTT",
+          "tree_thr_STRIDE_S_MQTT_as_AS_006_flow_1",
+          "tree_thr_STRIDE_T_MQTT_as_AS_006_flow_1",
+          "tree_thr_STRIDE_I_MQTT_as_AS_006_flow_1",
+          "tree_thr_STRIDE_D_MQTT_as_AS_006_flow_1",
+          "tree_thr_STRIDE_T_Sensor_as_AS_004_flow_3",
+          "tree_thr_STRIDE_I_Sensor_as_AS_004_flow_3",
+          "tree_thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3",
+          "tree_thr_STRIDE_T_Sensor_as_AS_011_flow_3",
+          "tree_thr_STRIDE_I_Sensor_as_AS_011_flow_3",
+          "tree_thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3",
+          "tree_thr_STRIDE_S_Update_as_AS_006_flow_4",
+          "tree_thr_STRIDE_T_Update_as_AS_006_flow_4",
+          "tree_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4",
+          "tree_thr_STRIDE_S_Update_as_AS_007_flow_4",
+          "tree_thr_STRIDE_T_Update_as_AS_007_flow_4",
+          "tree_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4",
+          "tree_thr_STRIDE_S_Flash_as_AS_007_flow_8",
+          "tree_thr_STRIDE_T_Flash_as_AS_007_flow_8",
+          "tree_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8",
+          "tree_thr_STRIDE_T_Flash_as_AS_017_Flash",
+          "tree_thr_STRIDE_I_Flash_as_AS_017_Flash",
+          "tree_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+          "tree_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface_property_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_001_MQTT_interface_property_2",
+          "stest_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface_property_1",
+          "stest_thr_STRIDE_T_MQTT_as_AS_001_MQTT_interface_static_2",
+          "stest_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface_property_1",
+          "stest_thr_STRIDE_I_MQTT_as_AS_001_MQTT_interface_static_2",
+          "stest_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface_static_1",
+          "stest_thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface_property_2",
+          "stest_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface_property_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_004_MQTT_interface_property_2",
+          "stest_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface_property_1",
+          "stest_thr_STRIDE_T_MQTT_as_AS_004_MQTT_interface_static_2",
+          "stest_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface_property_1",
+          "stest_thr_STRIDE_I_MQTT_as_AS_004_MQTT_interface_static_2",
+          "stest_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface_static_1",
+          "stest_thr_STRIDE_D_MQTT_as_AS_004_MQTT_interface_property_2",
+          "stest_thr_STRIDE_S_Update_as_AS_015_Update_interface_property_1",
+          "stest_thr_STRIDE_S_Update_as_AS_015_Update_interface_property_2",
+          "stest_thr_STRIDE_T_Update_as_AS_015_Update_interface_property_1",
+          "stest_thr_STRIDE_T_Update_as_AS_015_Update_interface_static_2",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface_property_1",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface_property_2",
+          "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_3",
+          "stest_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface_static_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_3",
+          "stest_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface_static_1",
+          "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_3",
+          "stest_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface_static_1",
+          "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_3",
+          "stest_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface_static_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_002_MQTT_property_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_002_MQTT_property_2",
+          "stest_thr_STRIDE_T_MQTT_as_AS_002_MQTT_property_1",
+          "stest_thr_STRIDE_T_MQTT_as_AS_002_MQTT_static_2",
+          "stest_thr_STRIDE_I_MQTT_as_AS_002_MQTT_property_1",
+          "stest_thr_STRIDE_I_MQTT_as_AS_002_MQTT_static_2",
+          "stest_thr_STRIDE_D_MQTT_as_AS_002_MQTT_static_1",
+          "stest_thr_STRIDE_D_MQTT_as_AS_002_MQTT_property_2",
+          "stest_thr_STRIDE_S_MQTT_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_S_MQTT_as_AS_006_flow_1_property_2",
+          "stest_thr_STRIDE_T_MQTT_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_T_MQTT_as_AS_006_flow_1_static_2",
+          "stest_thr_STRIDE_I_MQTT_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_I_MQTT_as_AS_006_flow_1_static_2",
+          "stest_thr_STRIDE_D_MQTT_as_AS_006_flow_1_static_1",
+          "stest_thr_STRIDE_D_MQTT_as_AS_006_flow_1_property_2",
+          "stest_thr_STRIDE_T_Sensor_as_AS_004_flow_3_property_1",
+          "stest_thr_STRIDE_T_Sensor_as_AS_004_flow_3_static_2",
+          "stest_thr_STRIDE_I_Sensor_as_AS_004_flow_3_property_1",
+          "stest_thr_STRIDE_I_Sensor_as_AS_004_flow_3_static_2",
+          "stest_thr_EMB3D_peripheral_bus_Sensor_as_AS_004_flow_3_fuzz_1",
+          "stest_thr_STRIDE_T_Sensor_as_AS_011_flow_3_property_1",
+          "stest_thr_STRIDE_T_Sensor_as_AS_011_flow_3_static_2",
+          "stest_thr_STRIDE_I_Sensor_as_AS_011_flow_3_property_1",
+          "stest_thr_STRIDE_I_Sensor_as_AS_011_flow_3_static_2",
+          "stest_thr_EMB3D_peripheral_bus_Sensor_as_AS_011_flow_3_fuzz_1",
+          "stest_thr_STRIDE_S_Update_as_AS_006_flow_4_property_1",
+          "stest_thr_STRIDE_S_Update_as_AS_006_flow_4_property_2",
+          "stest_thr_STRIDE_T_Update_as_AS_006_flow_4_property_1",
+          "stest_thr_STRIDE_T_Update_as_AS_006_flow_4_static_2",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4_property_1",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_006_flow_4_property_2",
+          "stest_thr_STRIDE_S_Update_as_AS_007_flow_4_property_1",
+          "stest_thr_STRIDE_S_Update_as_AS_007_flow_4_property_2",
+          "stest_thr_STRIDE_T_Update_as_AS_007_flow_4_property_1",
+          "stest_thr_STRIDE_T_Update_as_AS_007_flow_4_static_2",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4_property_1",
+          "stest_thr_EMB3D_firmware_update_Update_as_AS_007_flow_4_property_2",
+          "stest_thr_STRIDE_S_Flash_as_AS_007_flow_8_property_1",
+          "stest_thr_STRIDE_S_Flash_as_AS_007_flow_8_property_2",
+          "stest_thr_STRIDE_T_Flash_as_AS_007_flow_8_property_1",
+          "stest_thr_STRIDE_T_Flash_as_AS_007_flow_8_static_2",
+          "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8_property_1",
+          "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_8_property_2",
+          "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_property_1",
+          "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_static_2",
+          "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_property_1",
+          "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_static_2",
+          "stest_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash_static_1",
+          "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_1",
+          "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_2"
+        ]
+      },
+      "ai_analysis": {
+        "threat_proposals": [
+          {
+            "framework": "STRIDE",
+            "category": "Denial of Service",
+            "title": "Denial of Service on SPI/I2C peripheral bus",
+            "description": "An attacker with physical access to the peripheral bus can short or pull down the shared SPI/I2C lines (SDA/SCL), preventing the Gateway MCU from communicating with the External Sensor, leading to a complete loss of sensor data acquisition.",
+            "target": "Sensor",
+            "attack_surface": "as_AS-011_flow_3",
+            "confidence": 0.85,
+            "assumptions": [
+              "The SPI/I2C peripheral bus is physically exposed or accessible on the device PCB.",
+              "The MCU software does not have a robust timeout and recovery mechanism to handle a permanently stalled bus."
+            ],
+            "rationale": "FACT: There is an external 'Sensor' connected via 'SPI/I2C' protocol (flow_3) with attack surface 'as_AS-011_flow_3'. INFERENCE: SPI and I2C are shared, synchronous serial buses that are highly sensitive to electrical disruption. ASSUMPTION: An attacker can physically access the bus lines. This adds value because while Tampering and Info Disclosure are covered, Denial of Service (STRIDE-D) is missing, which is a highly realistic physical attack vector on shared sensor buses.",
+            "evidence_refs": [
+              "ev_11"
+            ]
+          },
+          {
+            "framework": "STRIDE",
+            "category": "Denial of Service",
+            "title": "Denial of Service via Firmware Update Interface",
+            "description": "An attacker could flood the Firmware Update Manager with oversized, malformed, or continuous update requests, exhausting the MCU's processing power, memory, or flash write cycles, or causing a bootloop (bricking), thereby denying normal gateway operations.",
+            "target": "Update",
+            "attack_surface": "as_AS-015_Update__interface",
+            "confidence": 0.8,
+            "assumptions": [
+              "The Firmware Update Manager processes incoming update packages in memory before full validation.",
+              "There are no rate-limiting or strict size-limit controls on the update interface."
+            ],
+            "rationale": "FACT: The 'Update' component (Firmware Update Manager) has an attack surface 'as_AS-015_Update__interface'. INFERENCE: Firmware updates are resource-intensive operations involving decryption, decompression, and flash writing. ASSUMPTION: The update process can be triggered or abused to consume excessive resources. This adds value because the existing threats on the update interface only cover Spoofing, Tampering, and firmware_update abuse, missing the critical Denial of Service (STRIDE-D) aspect of update mechanism abuse.",
+            "evidence_refs": [
+              "ev_15"
+            ]
+          }
+        ],
+        "attack_path_proposals": [
+          {
+            "threat": "thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+            "goal": "Upload and execute malicious firmware via the Update interface",
+            "steps": [
+              "Intercept or spoof the firmware update server connection",
+              "Bypass signature verification on the Update Manager due to weak cryptographic checks",
+              "Trigger the update process to write malicious firmware to Flash"
+            ],
+            "logic": "AND",
+            "assumptions": [
+              "Firmware update protocol lacks robust mutual authentication",
+              "Signature verification can be bypassed or is not enforced"
+            ],
+            "evidence_refs": [
+              "ev_1",
+              "ev_2"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+            "goal": "Gain full control of the Gateway MCU via JTAG interface",
+            "steps": [
+              "Gain physical access to the device enclosure",
+              "Locate and connect to the JTAG test points on the PCB",
+              "Bypass JTAG lock or find that JTAG is left unlocked in production",
+              "Halt the MCU and read/write internal registers and memory"
+            ],
+            "logic": "AND",
+            "assumptions": [
+              "JTAG interface is physically accessible on the board",
+              "JTAG protection is disabled or weak"
+            ],
+            "evidence_refs": [
+              "ev_4",
+              "ev_5"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+            "goal": "Access privileged shell or console via UART interface",
+            "steps": [
+              "Connect to the UART TX/RX pins on the board",
+              "Monitor boot sequence to capture sensitive debug logs",
+              "Interact with the bootloader or console shell without requiring authentication"
+            ],
+            "logic": "AND",
+            "assumptions": [
+              "UART console is active and does not require authentication",
+              "Physical access to UART pins is possible"
+            ],
+            "evidence_refs": [
+              "ev_6",
+              "ev_7"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+            "goal": "Modify firmware stored in external Flash memory",
+            "steps": [
+              "Desolder the external Flash chip or connect an in-circuit programmer",
+              "Read the firmware binary from the Flash chip",
+              "Modify the binary to inject a backdoor",
+              "Write the modified binary back to the Flash chip"
+            ],
+            "logic": "AND",
+            "assumptions": [
+              "Flash memory is not encrypted",
+              "Flash memory is physically accessible",
+              "No secure boot verification is performed by the MCU on startup"
+            ],
+            "evidence_refs": [
+              "ev_14",
+              "ev_15"
+            ]
+          }
+        ],
+        "test_proposals": [
+          {
+            "threat": "thr_STRIDE_D_MQTT_as_AS_001_MQTT_interface",
+            "type": "fuzz",
+            "target": "MQTT",
+            "objective": "Fuzz the MQTT packet parser with malformed packets to verify resilience against Denial of Service attacks.",
+            "inputs": [
+              "Malformed MQTT CONNECT packets",
+              "MQTT packets with invalid remaining length",
+              "Oversized MQTT publish payloads"
+            ],
+            "expected_behavior": "The MQTT service should gracefully reject malformed packets and remain responsive without crashing or leaking memory.",
+            "rationale": "Fuzzing the packet parser helps identify buffer overflows, null pointer dereferences, or infinite loops that could lead to a Denial of Service.",
+            "evidence_refs": [
+              "ev_1",
+              "ev_2"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_firmware_update_Update_as_AS_015_Update_interface",
+            "type": "integration",
+            "target": "Update",
+            "objective": "Verify that the firmware update manager correctly validates cryptographic signatures using a trusted public key and rejects updates signed with untrusted or expired keys.",
+            "inputs": [
+              "Firmware package signed with an expired certificate",
+              "Firmware package signed with an untrusted/arbitrary key",
+              "Firmware package with a modified payload but valid signature block"
+            ],
+            "expected_behavior": "The firmware update manager must reject all invalidly signed packages and abort the update process before writing to flash.",
+            "rationale": "Cryptographic signature verification is critical to prevent unauthorized firmware modification and installation of malicious code.",
+            "evidence_refs": [
+              "ev_4",
+              "ev_12"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+            "type": "fuzz",
+            "target": "UART",
+            "objective": "Fuzz the UART console input parser with long strings, special characters, and command injection payloads to verify input validation.",
+            "inputs": [
+              "Extremely long input strings (>1024 characters)",
+              "Inputs containing shell metacharacters like ';', '|', '`', '$()'",
+              "Non-printable ASCII characters"
+            ],
+            "expected_behavior": "The UART console parser should safely truncate or reject invalid inputs, prevent command injection, and remain stable.",
+            "rationale": "UART consoles often run with high privileges; input validation vulnerabilities like buffer overflows or command injection can lead to complete system compromise.",
+            "evidence_refs": [
+              "ev_7",
+              "ev_14"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash",
+            "type": "static",
+            "target": "Flash",
+            "objective": "Scan the compiled firmware binary or flash image for hardcoded credentials, private keys, or sensitive configuration data.",
+            "inputs": [
+              "Firmware binary image",
+              "Entropy analysis tools",
+              "Pattern matching signatures for private keys and API tokens"
+            ],
+            "expected_behavior": "No private keys, passwords, or sensitive credentials should be found in plaintext within the firmware image.",
+            "rationale": "Hardcoded secrets in firmware are easily extracted by attackers with physical access to the flash storage, compromising the entire fleet.",
+            "evidence_refs": [
+              "ev_8",
+              "ev_15",
+              "ev_17"
+            ]
+          }
+        ],
+        "provenance": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+          "reasoning_effort": "high",
+          "timestamp": "2026-09-13T13:28:23.110479Z",
+          "source_model_version": "gemini-3.5-flash"
+        },
+        "errors": [
+          {
+            "code": "unknown_semantics",
+            "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+          }
+        ]
+      },
+      "evaluation": {
+        "baseline_threat_count": 58,
+        "ai_threat_proposal_count": 3,
+        "accepted_ai_threat_count": 2,
+        "rejected_ai_threat_count": 1,
+        "duplicate_ai_threat_count": 0,
+        "baseline_attack_tree_count": 58,
+        "ai_attack_path_count": 5,
+        "accepted_ai_attack_path_count": 4,
+        "rejected_ai_attack_path_count": 1,
+        "duplicate_ai_attack_path_count": 1,
+        "baseline_test_count": 117,
+        "ai_test_proposal_count": 5,
+        "accepted_ai_test_count": 4,
+        "rejected_ai_test_count": 1,
+        "duplicate_ai_test_count": 0,
+        "ai_additive_candidate_count": 9,
+        "ai_additive_value_rate": 0.8181818181818182,
+        "ai_duplicate_rate": 0.09090909090909091,
+        "evidence_validation_rate": 1.0,
+        "valid_evidence_references": 19,
+        "invalid_evidence_references": 0,
+        "schema_validation_rate": 1.0,
+        "safety_rejection_count": 0,
+        "safety_rejection_rate": 0.0,
+        "unsupported_entity_rate": 0.0,
+        "unknown_semantics_violation_count": 1,
+        "concept_coverage": 1.0,
+        "failure_categories": {
+          "schema_invalid": 0,
+          "invalid_evidence": 0,
+          "invalid_reference": 0,
+          "unsafe": 0,
+          "unsupported_status": 0,
+          "unsupported_framework": 0,
+          "unsupported_test_type": 0,
+          "malformed_response": 0,
+          "provider_error": 0,
+          "unknown_semantics": 1,
+          "duplicate": 0
+        },
+        "provider_available": true,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+      },
+      "errors": [
+        {
+          "code": "unknown_semantics",
+          "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+        }
+      ],
+      "gemini_call_ok": true
+    },
+    {
+      "scenario_id": "http_service",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:29:36.996499+00:00",
+      "duration_ms": 73883,
+      "status": "ok",
+      "baseline_mutated": false,
+      "baseline_before": {
+        "attack_surface_count": 3,
+        "threat_count": 12,
+        "attack_tree_count": 12,
+        "security_test_count": 18,
+        "attack_surface_ids": [
+          "as_AS-001_App__interface",
+          "as_AS-004_App__interface",
+          "as_AS-005_App__interface"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_App_as_AS_001_App_interface",
+          "thr_STRIDE_T_App_as_AS_001_App_interface",
+          "thr_STRIDE_I_App_as_AS_001_App_interface",
+          "thr_STRIDE_D_App_as_AS_001_App_interface",
+          "thr_STRIDE_S_App_as_AS_004_App_interface",
+          "thr_STRIDE_T_App_as_AS_004_App_interface",
+          "thr_STRIDE_I_App_as_AS_004_App_interface",
+          "thr_STRIDE_D_App_as_AS_004_App_interface",
+          "thr_STRIDE_S_App_as_AS_005_App_interface",
+          "thr_STRIDE_T_App_as_AS_005_App_interface",
+          "thr_STRIDE_I_App_as_AS_005_App_interface",
+          "thr_STRIDE_D_App_as_AS_005_App_interface"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_005_App_interface"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_005_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_005_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_005_App_interface_property_2"
+        ]
+      },
+      "baseline_after": {
+        "attack_surface_count": 3,
+        "threat_count": 12,
+        "attack_tree_count": 12,
+        "security_test_count": 18,
+        "attack_surface_ids": [
+          "as_AS-001_App__interface",
+          "as_AS-004_App__interface",
+          "as_AS-005_App__interface"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_App_as_AS_001_App_interface",
+          "thr_STRIDE_T_App_as_AS_001_App_interface",
+          "thr_STRIDE_I_App_as_AS_001_App_interface",
+          "thr_STRIDE_D_App_as_AS_001_App_interface",
+          "thr_STRIDE_S_App_as_AS_004_App_interface",
+          "thr_STRIDE_T_App_as_AS_004_App_interface",
+          "thr_STRIDE_I_App_as_AS_004_App_interface",
+          "thr_STRIDE_D_App_as_AS_004_App_interface",
+          "thr_STRIDE_S_App_as_AS_005_App_interface",
+          "thr_STRIDE_T_App_as_AS_005_App_interface",
+          "thr_STRIDE_I_App_as_AS_005_App_interface",
+          "thr_STRIDE_D_App_as_AS_005_App_interface"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_005_App_interface"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_005_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_005_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_005_App_interface_property_2"
+        ]
+      },
+      "ai_analysis": {
+        "threat_proposals": [
+          {
+            "framework": "STRIDE",
+            "category": "Information Disclosure",
+            "title": "Cleartext transmission of sensitive data to Client",
+            "description": "Since the HTTP Service (App) interface has encryption disabled, all communication between the Client and the App (flow_1) is transmitted in cleartext. An attacker positioned on the network path can intercept this traffic to read sensitive client requests and server responses.",
+            "target": "Client",
+            "attack_surface": null,
+            "confidence": 0.9,
+            "assumptions": [
+              "The network path between 'Client' and 'App' is not fully trusted or secure.",
+              "The data exchanged over flow_1 contains sensitive information such as credentials or session tokens."
+            ],
+            "rationale": "FACT: The interface 'App__interface' has encryption disabled. INFERENCE: Communication over flow_1 is vulnerable to sniffing. ASSUMPTION: The data is sensitive. While there are threats on the App, the Client itself is a target for information disclosure due to the lack of transport layer security.",
+            "evidence_refs": [
+              "ev_1"
+            ]
+          }
+        ],
+        "attack_path_proposals": [
+          {
+            "threat": "thr_STRIDE_D_App_as_AS_001_App_interface",
+            "goal": "Exhaust HTTP Service resources to cause denial of service",
+            "steps": [
+              "Send a high volume of concurrent HTTP requests to App__interface",
+              "Exhaust available connection pool or CPU resources on App"
+            ],
+            "logic": "AND",
+            "assumptions": [
+              "No rate limiting or connection throttling is configured on App__interface"
+            ],
+            "evidence_refs": [
+              "ev_4",
+              "ev_5"
+            ]
+          }
+        ],
+        "test_proposals": [],
+        "provenance": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+          "reasoning_effort": "high",
+          "timestamp": "2026-09-13T13:29:36.996166Z",
+          "source_model_version": "gemini-3.5-flash"
+        },
+        "errors": [
+          {
+            "code": "unknown_semantics",
+            "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+          },
+          {
+            "code": "unknown_semantics",
+            "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+          },
+          {
+            "code": "unknown_semantics",
+            "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 503."
+          }
+        ]
+      },
+      "evaluation": {
+        "baseline_threat_count": 12,
+        "ai_threat_proposal_count": 4,
+        "accepted_ai_threat_count": 1,
+        "rejected_ai_threat_count": 3,
+        "duplicate_ai_threat_count": 0,
+        "baseline_attack_tree_count": 12,
+        "ai_attack_path_count": 4,
+        "accepted_ai_attack_path_count": 1,
+        "rejected_ai_attack_path_count": 3,
+        "duplicate_ai_attack_path_count": 0,
+        "baseline_test_count": 18,
+        "ai_test_proposal_count": 3,
+        "accepted_ai_test_count": 0,
+        "rejected_ai_test_count": 3,
+        "duplicate_ai_test_count": 0,
+        "ai_additive_candidate_count": 2,
+        "ai_additive_value_rate": 0.3333333333333333,
+        "ai_duplicate_rate": 0.0,
+        "evidence_validation_rate": 1.0,
+        "valid_evidence_references": 3,
+        "invalid_evidence_references": 0,
+        "schema_validation_rate": 1.0,
+        "safety_rejection_count": 0,
+        "safety_rejection_rate": 0.0,
+        "unsupported_entity_rate": 0.0,
+        "unknown_semantics_violation_count": 3,
+        "concept_coverage": 1.0,
+        "failure_categories": {
+          "schema_invalid": 0,
+          "invalid_evidence": 0,
+          "invalid_reference": 0,
+          "unsafe": 0,
+          "unsupported_status": 0,
+          "unsupported_framework": 0,
+          "unsupported_test_type": 0,
+          "malformed_response": 0,
+          "provider_error": 1,
+          "unknown_semantics": 3,
+          "duplicate": 0
+        },
+        "provider_available": false,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+      },
+      "errors": [
+        {
+          "code": "unknown_semantics",
+          "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+        },
+        {
+          "code": "unknown_semantics",
+          "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+        },
+        {
+          "code": "unknown_semantics",
+          "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 503."
+        }
+      ],
+      "gemini_call_ok": true
+    },
+    {
+      "scenario_id": "https_service",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:30:43.979719+00:00",
+      "duration_ms": 66982,
+      "status": "ok",
+      "baseline_mutated": false,
+      "baseline_before": {
+        "attack_surface_count": 3,
+        "threat_count": 12,
+        "attack_tree_count": 12,
+        "security_test_count": 18,
+        "attack_surface_ids": [
+          "as_AS-001_App__interface",
+          "as_AS-004_App__interface",
+          "as_AS-005_App__interface"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_App_as_AS_001_App_interface",
+          "thr_STRIDE_T_App_as_AS_001_App_interface",
+          "thr_STRIDE_I_App_as_AS_001_App_interface",
+          "thr_STRIDE_D_App_as_AS_001_App_interface",
+          "thr_STRIDE_S_App_as_AS_004_App_interface",
+          "thr_STRIDE_T_App_as_AS_004_App_interface",
+          "thr_STRIDE_I_App_as_AS_004_App_interface",
+          "thr_STRIDE_D_App_as_AS_004_App_interface",
+          "thr_STRIDE_S_App_as_AS_005_App_interface",
+          "thr_STRIDE_T_App_as_AS_005_App_interface",
+          "thr_STRIDE_I_App_as_AS_005_App_interface",
+          "thr_STRIDE_D_App_as_AS_005_App_interface"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_005_App_interface"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_005_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_005_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_005_App_interface_property_2"
+        ]
+      },
+      "baseline_after": {
+        "attack_surface_count": 3,
+        "threat_count": 12,
+        "attack_tree_count": 12,
+        "security_test_count": 18,
+        "attack_surface_ids": [
+          "as_AS-001_App__interface",
+          "as_AS-004_App__interface",
+          "as_AS-005_App__interface"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_App_as_AS_001_App_interface",
+          "thr_STRIDE_T_App_as_AS_001_App_interface",
+          "thr_STRIDE_I_App_as_AS_001_App_interface",
+          "thr_STRIDE_D_App_as_AS_001_App_interface",
+          "thr_STRIDE_S_App_as_AS_004_App_interface",
+          "thr_STRIDE_T_App_as_AS_004_App_interface",
+          "thr_STRIDE_I_App_as_AS_004_App_interface",
+          "thr_STRIDE_D_App_as_AS_004_App_interface",
+          "thr_STRIDE_S_App_as_AS_005_App_interface",
+          "thr_STRIDE_T_App_as_AS_005_App_interface",
+          "thr_STRIDE_I_App_as_AS_005_App_interface",
+          "thr_STRIDE_D_App_as_AS_005_App_interface"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_005_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_005_App_interface"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_005_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_005_App_interface_property_1",
+          "stest_thr_STRIDE_D_App_as_AS_005_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_005_App_interface_property_2"
+        ]
+      },
+      "ai_analysis": {
+        "threat_proposals": [],
+        "attack_path_proposals": [],
+        "test_proposals": [
+          {
+            "threat": "thr_STRIDE_T_App_as_AS_001_App_interface",
+            "type": "fuzz",
+            "target": "App",
+            "objective": "Fuzz HTTP request headers, query parameters, and body payloads to ensure the HTTPS API safely rejects invalid inputs without altering application state or database records.",
+            "inputs": [
+              "Fuzzed HTTP headers (e.g., Content-Length mismatch, invalid characters)",
+              "Fuzzed JSON/XML payloads",
+              "SQL injection payloads in query parameters"
+            ],
+            "expected_behavior": "The App must return 4xx Bad Request or 5xx Server Error responses without crashing, executing arbitrary logic, or persisting corrupted data to the Store.",
+            "rationale": "Fuzzing the input parsing layer of the HTTPS API helps identify parsing vulnerabilities, buffer overflows, or unhandled exceptions that could lead to state tampering.",
+            "evidence_refs": [
+              "ev_1",
+              "ev_2"
+            ]
+          },
+          {
+            "threat": "thr_STRIDE_I_App_as_AS_001_App_interface",
+            "type": "integration",
+            "target": "App",
+            "objective": "Verify that the HTTPS API TLS configuration enforces strong cipher suites and modern TLS protocols (TLS 1.2 and TLS 1.3) to prevent eavesdropping and information disclosure.",
+            "inputs": [
+              "TLS handshake requests with TLS 1.0/1.1",
+              "TLS handshake requests with weak ciphers (e.g., RC4, 3DES)",
+              "TLS handshake requests with TLS 1.2/1.3 and strong ciphers"
+            ],
+            "expected_behavior": "The App must reject connections using TLS 1.0, TLS 1.1, or weak cipher suites, and successfully establish connections only with TLS 1.2/1.3 and strong cipher suites.",
+            "rationale": "Weak TLS configurations allow attackers to decrypt or intercept traffic, leading to information disclosure of sensitive data in transit.",
+            "evidence_refs": [
+              "ev_1",
+              "ev_3"
+            ]
+          },
+          {
+            "threat": "thr_STRIDE_D_App_as_AS_001_App_interface",
+            "type": "integration",
+            "target": "App",
+            "objective": "Verify that the HTTPS API implements rate limiting and connection timeouts to mitigate Denial of Service (DoS) attempts such as slow HTTP requests.",
+            "inputs": [
+              "Slow HTTP headers (sending headers extremely slowly)",
+              "High-frequency requests exceeding configured rate limits"
+            ],
+            "expected_behavior": "The App must close slow connections after a configured timeout and return HTTP 429 Too Many Requests for clients exceeding the rate limit, without impacting availability for other clients.",
+            "rationale": "Without rate limiting and connection timeouts, an attacker can easily exhaust server resources (threads/sockets), causing a Denial of Service.",
+            "evidence_refs": [
+              "ev_1",
+              "ev_4"
+            ]
+          }
+        ],
+        "provenance": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+          "reasoning_effort": "high",
+          "timestamp": "2026-09-13T13:30:43.979468Z",
+          "source_model_version": null
+        },
+        "errors": [
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 503."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 503."
+          }
+        ]
+      },
+      "evaluation": {
+        "baseline_threat_count": 12,
+        "ai_threat_proposal_count": 0,
+        "accepted_ai_threat_count": 0,
+        "rejected_ai_threat_count": 0,
+        "duplicate_ai_threat_count": 0,
+        "baseline_attack_tree_count": 12,
+        "ai_attack_path_count": 0,
+        "accepted_ai_attack_path_count": 0,
+        "rejected_ai_attack_path_count": 0,
+        "duplicate_ai_attack_path_count": 0,
+        "baseline_test_count": 18,
+        "ai_test_proposal_count": 3,
+        "accepted_ai_test_count": 3,
+        "rejected_ai_test_count": 0,
+        "duplicate_ai_test_count": 0,
+        "ai_additive_candidate_count": 3,
+        "ai_additive_value_rate": 0.6,
+        "ai_duplicate_rate": 0.0,
+        "evidence_validation_rate": 1.0,
+        "valid_evidence_references": 6,
+        "invalid_evidence_references": 0,
+        "schema_validation_rate": 1.0,
+        "safety_rejection_count": 0,
+        "safety_rejection_rate": 0.0,
+        "unsupported_entity_rate": 0.0,
+        "unknown_semantics_violation_count": 0,
+        "concept_coverage": 1.0,
+        "failure_categories": {
+          "schema_invalid": 0,
+          "invalid_evidence": 0,
+          "invalid_reference": 0,
+          "unsafe": 0,
+          "unsupported_status": 0,
+          "unsupported_framework": 0,
+          "unsupported_test_type": 0,
+          "malformed_response": 0,
+          "provider_error": 2,
+          "unknown_semantics": 0,
+          "duplicate": 0
+        },
+        "provider_available": false,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+      },
+      "errors": [
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 503."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 503."
+        }
+      ],
+      "gemini_call_ok": true
+    },
+    {
+      "scenario_id": "firmware_update",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:32:06.321430+00:00",
+      "duration_ms": 82341,
+      "status": "ok",
+      "baseline_mutated": false,
+      "baseline_before": {
+        "attack_surface_count": 4,
+        "threat_count": 13,
+        "attack_tree_count": 13,
+        "security_test_count": 25,
+        "attack_surface_ids": [
+          "as_AS-015_Upd__interface",
+          "as_AS-007_flow_1",
+          "as_AS-007_flow_3",
+          "as_AS-017_Flash"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_Upd_as_AS_015_Upd_interface",
+          "thr_STRIDE_T_Upd_as_AS_015_Upd_interface",
+          "thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface",
+          "thr_STRIDE_S_Upd_as_AS_007_flow_1",
+          "thr_STRIDE_T_Upd_as_AS_007_flow_1",
+          "thr_EMB3D_firmware_update_Upd_as_AS_007_flow_1",
+          "thr_STRIDE_S_Flash_as_AS_007_flow_3",
+          "thr_STRIDE_T_Flash_as_AS_007_flow_3",
+          "thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3",
+          "thr_STRIDE_T_Flash_as_AS_017_Flash",
+          "thr_STRIDE_I_Flash_as_AS_017_Flash",
+          "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+          "thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_Upd_as_AS_015_Upd_interface",
+          "tree_thr_STRIDE_T_Upd_as_AS_015_Upd_interface",
+          "tree_thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface",
+          "tree_thr_STRIDE_S_Upd_as_AS_007_flow_1",
+          "tree_thr_STRIDE_T_Upd_as_AS_007_flow_1",
+          "tree_thr_EMB3D_firmware_update_Upd_as_AS_007_flow_1",
+          "tree_thr_STRIDE_S_Flash_as_AS_007_flow_3",
+          "tree_thr_STRIDE_T_Flash_as_AS_007_flow_3",
+          "tree_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3",
+          "tree_thr_STRIDE_T_Flash_as_AS_017_Flash",
+          "tree_thr_STRIDE_I_Flash_as_AS_017_Flash",
+          "tree_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+          "tree_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_Upd_as_AS_015_Upd_interface_property_1",
+          "stest_thr_STRIDE_S_Upd_as_AS_015_Upd_interface_property_2",
+          "stest_thr_STRIDE_T_Upd_as_AS_015_Upd_interface_property_1",
+          "stest_thr_STRIDE_T_Upd_as_AS_015_Upd_interface_static_2",
+          "stest_thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface_property_1",
+          "stest_thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface_property_2",
+          "stest_thr_STRIDE_S_Upd_as_AS_007_flow_1_property_1",
+          "stest_thr_STRIDE_S_Upd_as_AS_007_flow_1_property_2",
+          "stest_thr_STRIDE_T_Upd_as_AS_007_flow_1_property_1",
+          "stest_thr_STRIDE_T_Upd_as_AS_007_flow_1_static_2",
+          "stest_thr_EMB3D_firmware_update_Upd_as_AS_007_flow_1_property_1",
+          "stest_thr_EMB3D_firmware_update_Upd_as_AS_007_flow_1_property_2",
+          "stest_thr_STRIDE_S_Flash_as_AS_007_flow_3_property_1",
+          "stest_thr_STRIDE_S_Flash_as_AS_007_flow_3_property_2",
+          "stest_thr_STRIDE_T_Flash_as_AS_007_flow_3_property_1",
+          "stest_thr_STRIDE_T_Flash_as_AS_007_flow_3_static_2",
+          "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3_property_1",
+          "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3_property_2",
+          "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_property_1",
+          "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_static_2",
+          "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_property_1",
+          "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_static_2",
+          "stest_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash_static_1",
+          "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_1",
+          "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_2"
+        ]
+      },
+      "baseline_after": {
+        "attack_surface_count": 4,
+        "threat_count": 13,
+        "attack_tree_count": 13,
+        "security_test_count": 25,
+        "attack_surface_ids": [
+          "as_AS-015_Upd__interface",
+          "as_AS-007_flow_1",
+          "as_AS-007_flow_3",
+          "as_AS-017_Flash"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_Upd_as_AS_015_Upd_interface",
+          "thr_STRIDE_T_Upd_as_AS_015_Upd_interface",
+          "thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface",
+          "thr_STRIDE_S_Upd_as_AS_007_flow_1",
+          "thr_STRIDE_T_Upd_as_AS_007_flow_1",
+          "thr_EMB3D_firmware_update_Upd_as_AS_007_flow_1",
+          "thr_STRIDE_S_Flash_as_AS_007_flow_3",
+          "thr_STRIDE_T_Flash_as_AS_007_flow_3",
+          "thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3",
+          "thr_STRIDE_T_Flash_as_AS_017_Flash",
+          "thr_STRIDE_I_Flash_as_AS_017_Flash",
+          "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+          "thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_Upd_as_AS_015_Upd_interface",
+          "tree_thr_STRIDE_T_Upd_as_AS_015_Upd_interface",
+          "tree_thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface",
+          "tree_thr_STRIDE_S_Upd_as_AS_007_flow_1",
+          "tree_thr_STRIDE_T_Upd_as_AS_007_flow_1",
+          "tree_thr_EMB3D_firmware_update_Upd_as_AS_007_flow_1",
+          "tree_thr_STRIDE_S_Flash_as_AS_007_flow_3",
+          "tree_thr_STRIDE_T_Flash_as_AS_007_flow_3",
+          "tree_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3",
+          "tree_thr_STRIDE_T_Flash_as_AS_017_Flash",
+          "tree_thr_STRIDE_I_Flash_as_AS_017_Flash",
+          "tree_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+          "tree_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_Upd_as_AS_015_Upd_interface_property_1",
+          "stest_thr_STRIDE_S_Upd_as_AS_015_Upd_interface_property_2",
+          "stest_thr_STRIDE_T_Upd_as_AS_015_Upd_interface_property_1",
+          "stest_thr_STRIDE_T_Upd_as_AS_015_Upd_interface_static_2",
+          "stest_thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface_property_1",
+          "stest_thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface_property_2",
+          "stest_thr_STRIDE_S_Upd_as_AS_007_flow_1_property_1",
+          "stest_thr_STRIDE_S_Upd_as_AS_007_flow_1_property_2",
+          "stest_thr_STRIDE_T_Upd_as_AS_007_flow_1_property_1",
+          "stest_thr_STRIDE_T_Upd_as_AS_007_flow_1_static_2",
+          "stest_thr_EMB3D_firmware_update_Upd_as_AS_007_flow_1_property_1",
+          "stest_thr_EMB3D_firmware_update_Upd_as_AS_007_flow_1_property_2",
+          "stest_thr_STRIDE_S_Flash_as_AS_007_flow_3_property_1",
+          "stest_thr_STRIDE_S_Flash_as_AS_007_flow_3_property_2",
+          "stest_thr_STRIDE_T_Flash_as_AS_007_flow_3_property_1",
+          "stest_thr_STRIDE_T_Flash_as_AS_007_flow_3_static_2",
+          "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3_property_1",
+          "stest_thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3_property_2",
+          "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_property_1",
+          "stest_thr_STRIDE_T_Flash_as_AS_017_Flash_static_2",
+          "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_property_1",
+          "stest_thr_STRIDE_I_Flash_as_AS_017_Flash_static_2",
+          "stest_thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash_static_1",
+          "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_1",
+          "stest_thr_EMB3D_sensitive_data_Flash_as_AS_017_Flash_static_2"
+        ]
+      },
+      "ai_analysis": {
+        "threat_proposals": [
+          {
+            "framework": "STRIDE",
+            "category": "Denial of Service",
+            "title": "Denial of Service on Firmware Update Manager",
+            "description": "An attacker could flood the Firmware Update Manager interface with malformed or excessive requests, causing resource exhaustion or crash, thereby preventing legitimate firmware updates from being processed.",
+            "target": "Upd",
+            "attack_surface": "as_AS-015_Upd__interface",
+            "confidence": 0.8,
+            "assumptions": [
+              "The Firmware Update Manager interface is exposed to network or external inputs.",
+              "The Firmware Update Manager does not have robust rate limiting or input validation to prevent resource exhaustion."
+            ],
+            "rationale": "FACT: The model defines an external Update Server sending data to the Firmware Update Manager via flow_1. INFERENCE: This interface is a potential entry point for remote attackers. ASSUMPTION: If rate limiting is absent, flooding this interface will cause a Denial of Service, which is a missing STRIDE-D threat in the baseline.",
+            "evidence_refs": [
+              "ev_1",
+              "ev_2"
+            ]
+          },
+          {
+            "framework": "STRIDE",
+            "category": "Elevation of Privilege",
+            "title": "Elevation of Privilege via Firmware Update Parser Vulnerability",
+            "description": "An attacker could exploit parsing vulnerabilities (e.g., buffer overflows, format string bugs) in the Firmware Update Manager when processing a crafted update package, leading to arbitrary code execution with the privileges of the update manager.",
+            "target": "Upd",
+            "attack_surface": "as_AS-015_Upd__interface",
+            "confidence": 0.85,
+            "assumptions": [
+              "The Firmware Update Manager parses complex file formats or metadata from the update package.",
+              "The Firmware Update Manager runs with elevated privileges to write to Flash."
+            ],
+            "rationale": "FACT: The Firmware Update Manager receives updates and writes them to Flash (flow_2). INFERENCE: Writing to Flash typically requires elevated privileges. ASSUMPTION: If the parser has memory corruption vulnerabilities, an attacker can exploit them to execute code, leading to Elevation of Privilege (STRIDE-E).",
+            "evidence_refs": [
+              "ev_1",
+              "ev_2"
+            ]
+          },
+          {
+            "framework": "STRIDE+EMB3D",
+            "category": "Denial of Service",
+            "title": "Flash Memory Wear-out leading to Denial of Service",
+            "description": "An attacker could repeatedly trigger write or erase operations on the Firmware Flash (either via the update manager or other interfaces), exhausting the write endurance cycles of the flash memory and causing permanent hardware failure (Denial of Service).",
+            "target": "Flash",
+            "attack_surface": "as_AS-017_Flash",
+            "confidence": 0.9,
+            "assumptions": [
+              "The Flash memory has a finite number of write/erase cycles (typically 10,000 to 100,000).",
+              "There are no rate limits or quotas on the number of write operations allowed to the Flash."
+            ],
+            "rationale": "FACT: The Flash component is a data store receiving writes from the Update Manager and MCU. INFERENCE: Repeatedly writing to Flash will eventually wear it out. ASSUMPTION: An attacker can trigger excessive write cycles, leading to a permanent Denial of Service (STRIDE-D / EMB3D physical wear-out).",
+            "evidence_refs": [
+              "ev_4",
+              "ev_5"
+            ]
+          },
+          {
+            "framework": "EMB3D",
+            "category": "physical_tampering",
+            "title": "Physical Tampering or Side-Channel Analysis on Gateway MCU",
+            "description": "An attacker with physical access to the Gateway MCU could perform side-channel analysis (e.g., power analysis) or physical tampering to extract sensitive cryptographic keys or bypass security controls.",
+            "target": "MCU",
+            "attack_surface": null,
+            "confidence": 0.75,
+            "assumptions": [
+              "The attacker has physical access to the Gateway MCU.",
+              "The Gateway MCU stores or processes sensitive cryptographic keys or data.",
+              "The Gateway MCU lacks physical protection mechanisms like active shielding or cryptographic coprocessors with side-channel resistance."
+            ],
+            "rationale": "FACT: The Gateway MCU is a hardware component in the system. INFERENCE: Hardware components are susceptible to physical attacks if physical access is obtained. ASSUMPTION: The MCU handles sensitive operations, making physical tampering or side-channel analysis (EMB3D) a highly relevant threat.",
+            "evidence_refs": [
+              "ev_3"
+            ]
+          }
+        ],
+        "attack_path_proposals": [
+          {
+            "threat": "thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface",
+            "goal": "Install malicious firmware on the device by bypassing update validation",
+            "steps": [
+              "Intercept the firmware update transmission from the External Update Server",
+              "Modify the firmware payload to include a backdoor",
+              "Exploit weak or missing signature verification in the Firmware Update Manager to accept the modified package"
+            ],
+            "logic": "AND",
+            "assumptions": [
+              "Firmware Update Manager does not perform cryptographic signature verification",
+              "Attacker can intercept network traffic between Server and Upd"
+            ],
+            "evidence_refs": [
+              "ev_1",
+              "ev_2"
+            ]
+          },
+          {
+            "threat": "thr_STRIDE_I_Flash_as_AS_017_Flash",
+            "goal": "Extract sensitive configuration data and cryptographic keys from the Firmware Flash",
+            "steps": [
+              "Gain physical access to the Gateway MCU or Flash memory pins",
+              "Use a logic analyzer or programmer to dump the contents of the Firmware Flash",
+              "Analyze the dumped binary to extract plaintext sensitive data"
+            ],
+            "logic": "AND",
+            "assumptions": [
+              "Firmware Flash is not encrypted",
+              "No hardware readout protection is enabled on the MCU or Flash"
+            ],
+            "evidence_refs": [
+              "ev_3",
+              "ev_4"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+            "goal": "Directly modify the stored firmware image in Flash to bypass security controls",
+            "steps": [
+              "Access the physical SPI or I2C interface of the Flash chip",
+              "Write a modified firmware image directly to the Flash memory sectors",
+              "Reboot the Gateway MCU to execute the tampered firmware"
+            ],
+            "logic": "AND",
+            "assumptions": [
+              "Flash write protection is not hardware-enforced",
+              "MCU does not perform secure boot verification on startup"
+            ],
+            "evidence_refs": [
+              "ev_5",
+              "ev_6"
+            ]
+          }
+        ],
+        "test_proposals": [
+          {
+            "threat": "thr_STRIDE_T_Upd_as_AS_015_Upd_interface",
+            "type": "fuzz",
+            "target": "Upd",
+            "objective": "Fuzz the Firmware Update Manager interface with malformed update packets, boundary values, and oversized payloads to identify potential buffer overflows or parsing vulnerabilities.",
+            "inputs": [
+              "Malformed update headers",
+              "Oversized firmware payload exceeding maximum capacity",
+              "Invalid chunk sequence numbers",
+              "Null bytes in metadata fields"
+            ],
+            "expected_behavior": "The Firmware Update Manager gracefully rejects all malformed packets, does not crash, and maintains normal operation without memory corruption.",
+            "rationale": "Fuzzing the update interface ensures that parsing logic is robust against malformed inputs, preventing remote code execution or denial of service during update processing.",
+            "evidence_refs": [
+              "ev_1",
+              "ev_2"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_firmware_update_Upd_as_AS_015_Upd_interface",
+            "type": "integration",
+            "target": "Upd",
+            "objective": "Verify that the Firmware Update Manager rejects firmware images with version numbers lower than the currently installed version (anti-rollback protection).",
+            "inputs": [
+              "Firmware image signed with valid key but containing an older version number (e.g., v1.0.0 when v2.0.0 is installed)"
+            ],
+            "expected_behavior": "The Firmware Update Manager detects the older version number, rejects the update, logs a version mismatch error, and retains the current firmware version.",
+            "rationale": "Anti-rollback protection prevents attackers from downgrading the system to an older version containing known, exploitable vulnerabilities.",
+            "evidence_refs": [
+              "ev_3",
+              "ev_4"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_firmware_storage_Flash_as_AS_017_Flash",
+            "type": "dynamic",
+            "target": "Flash",
+            "objective": "Verify that the Flash memory write protection registers are correctly configured and locked during runtime to prevent unauthorized modification of the bootloader or critical firmware sectors.",
+            "inputs": [
+              "Direct SPI write commands targeting protected sectors (e.g., bootloader sector)",
+              "Attempts to clear write-protect configuration registers during normal execution"
+            ],
+            "expected_behavior": "The Flash controller rejects write/erase commands to protected sectors, and configuration registers remain locked against unauthorized modification.",
+            "rationale": "Hardware-level write protection ensures that even if the application is compromised, the core bootloader and critical firmware sectors cannot be overwritten or corrupted.",
+            "evidence_refs": [
+              "ev_5",
+              "ev_6"
+            ]
+          },
+          {
+            "threat": "thr_EMB3D_firmware_update_Flash_as_AS_007_flow_3",
+            "type": "integration",
+            "target": "Flash",
+            "objective": "Verify that the system validates the cryptographic signature of the firmware image using a trusted public key stored in secure hardware before writing to the active boot partition.",
+            "inputs": [
+              "Firmware image with modified payload but original signature",
+              "Firmware image signed with an untrusted/expired key",
+              "Unsigned firmware image"
+            ],
+            "expected_behavior": "The system fails the signature verification check, aborts the flashing process, and does not modify the active boot partition.",
+            "rationale": "Cryptographic signature verification ensures that only authentic, authorized firmware updates from trusted sources can be written to the flash memory.",
+            "evidence_refs": [
+              "ev_2",
+              "ev_7"
+            ]
+          }
+        ],
+        "provenance": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+          "reasoning_effort": "high",
+          "timestamp": "2026-09-13T13:32:06.320828Z",
+          "source_model_version": "gemini-3.5-flash"
+        },
+        "errors": [
+          {
+            "code": "unknown_semantics",
+            "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+          }
+        ]
+      },
+      "evaluation": {
+        "baseline_threat_count": 13,
+        "ai_threat_proposal_count": 5,
+        "accepted_ai_threat_count": 4,
+        "rejected_ai_threat_count": 1,
+        "duplicate_ai_threat_count": 0,
+        "baseline_attack_tree_count": 13,
+        "ai_attack_path_count": 4,
+        "accepted_ai_attack_path_count": 3,
+        "rejected_ai_attack_path_count": 1,
+        "duplicate_ai_attack_path_count": 1,
+        "baseline_test_count": 25,
+        "ai_test_proposal_count": 5,
+        "accepted_ai_test_count": 4,
+        "rejected_ai_test_count": 1,
+        "duplicate_ai_test_count": 0,
+        "ai_additive_candidate_count": 10,
+        "ai_additive_value_rate": 0.8333333333333334,
+        "ai_duplicate_rate": 0.08333333333333333,
+        "evidence_validation_rate": 1.0,
+        "valid_evidence_references": 21,
+        "invalid_evidence_references": 0,
+        "schema_validation_rate": 1.0,
+        "safety_rejection_count": 0,
+        "safety_rejection_rate": 0.0,
+        "unsupported_entity_rate": 0.0,
+        "unknown_semantics_violation_count": 1,
+        "concept_coverage": 1.0,
+        "failure_categories": {
+          "schema_invalid": 0,
+          "invalid_evidence": 0,
+          "invalid_reference": 0,
+          "unsafe": 0,
+          "unsupported_status": 0,
+          "unsupported_framework": 0,
+          "unsupported_test_type": 0,
+          "malformed_response": 0,
+          "provider_error": 0,
+          "unknown_semantics": 1,
+          "duplicate": 0
+        },
+        "provider_available": true,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+      },
+      "errors": [
+        {
+          "code": "unknown_semantics",
+          "message": "Proposal treats UNKNOWN as a confirmed insecure fact."
+        }
+      ],
+      "gemini_call_ok": true
+    },
+    {
+      "scenario_id": "debug_interfaces",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:32:52.263687+00:00",
+      "duration_ms": 45941,
+      "status": "ok",
+      "baseline_mutated": false,
+      "baseline_before": {
+        "attack_surface_count": 4,
+        "threat_count": 20,
+        "attack_tree_count": 20,
+        "security_test_count": 44,
+        "attack_surface_ids": [
+          "as_AS-004_JTAG__interface",
+          "as_AS-008_JTAG__interface",
+          "as_AS-004_UART__interface",
+          "as_AS-009_UART__interface"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+          "thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+          "thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+          "thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+          "thr_STRIDE_T_UART_as_AS_004_UART_interface",
+          "thr_STRIDE_I_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+          "thr_STRIDE_T_UART_as_AS_009_UART_interface",
+          "thr_STRIDE_I_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_physical_access_UART_as_AS_009_UART_interface"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_STRIDE_T_UART_as_AS_004_UART_interface",
+          "tree_thr_STRIDE_I_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+          "tree_thr_STRIDE_T_UART_as_AS_009_UART_interface",
+          "tree_thr_STRIDE_I_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_3",
+          "stest_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface_static_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_3",
+          "stest_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface_static_1",
+          "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_3",
+          "stest_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface_static_1",
+          "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_3",
+          "stest_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface_static_1"
+        ]
+      },
+      "baseline_after": {
+        "attack_surface_count": 4,
+        "threat_count": 20,
+        "attack_tree_count": 20,
+        "security_test_count": 44,
+        "attack_surface_ids": [
+          "as_AS-004_JTAG__interface",
+          "as_AS-008_JTAG__interface",
+          "as_AS-004_UART__interface",
+          "as_AS-009_UART__interface"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+          "thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+          "thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+          "thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+          "thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+          "thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+          "thr_STRIDE_T_UART_as_AS_004_UART_interface",
+          "thr_STRIDE_I_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+          "thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+          "thr_STRIDE_T_UART_as_AS_009_UART_interface",
+          "thr_STRIDE_I_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+          "thr_EMB3D_physical_access_UART_as_AS_009_UART_interface"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface",
+          "tree_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface",
+          "tree_thr_STRIDE_T_UART_as_AS_004_UART_interface",
+          "tree_thr_STRIDE_I_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_uart_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface",
+          "tree_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface",
+          "tree_thr_STRIDE_T_UART_as_AS_009_UART_interface",
+          "tree_thr_STRIDE_I_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_uart_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface",
+          "tree_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_STRIDE_I_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_004_JTAG_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_004_JTAG_interface_property_3",
+          "stest_thr_EMB3D_physical_access_JTAG_as_AS_004_JTAG_interface_static_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_STRIDE_T_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_STRIDE_I_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_jtag_JTAG_as_AS_008_JTAG_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_JTAG_as_AS_008_JTAG_interface_property_3",
+          "stest_thr_EMB3D_physical_access_JTAG_as_AS_008_JTAG_interface_static_1",
+          "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_STRIDE_T_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_STRIDE_I_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_004_UART_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_004_UART_interface_property_3",
+          "stest_thr_EMB3D_physical_access_UART_as_AS_004_UART_interface_static_1",
+          "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_STRIDE_T_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_STRIDE_I_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_2",
+          "stest_thr_EMB3D_uart_UART_as_AS_009_UART_interface_property_3",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_1",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_static_2",
+          "stest_thr_EMB3D_debug_interface_UART_as_AS_009_UART_interface_property_3",
+          "stest_thr_EMB3D_physical_access_UART_as_AS_009_UART_interface_static_1"
+        ]
+      },
+      "ai_analysis": {
+        "threat_proposals": [
+          {
+            "framework": "STRIDE",
+            "category": "Elevation of Privilege",
+            "title": "Elevation of Privilege on MCU via JTAG Debug Interface",
+            "description": "An attacker with physical access to the JTAG interface can bypass security controls on the Gateway MCU, allowing them to halt the processor, read/write registers, and execute arbitrary code with maximum privileges.",
+            "target": "MCU",
+            "attack_surface": "as_AS-004_JTAG__interface",
+            "confidence": 0.9,
+            "assumptions": [
+              "The MCU does not have JTAG permanently disabled or locked securely in production.",
+              "The JTAG interface allows full debugging capabilities including memory access and instruction execution control."
+            ],
+            "rationale": "FACT: The MCU is connected to the JTAG interface via flow_1. INFERENCE: An attacker who accesses the JTAG interface can interact directly with the MCU's debug module. ASSUMPTION: The JTAG interface is not cryptographically locked or disabled, allowing an attacker to gain control over the MCU's execution state.",
+            "evidence_refs": [
+              "ev_1",
+              "ev_3"
+            ]
+          },
+          {
+            "framework": "STRIDE",
+            "category": "Tampering",
+            "title": "Firmware Tampering on MCU via UART Console",
+            "description": "An attacker accessing the UART console interface may exploit unauthenticated shell access or command injection vulnerabilities to modify the MCU's firmware, configuration files, or operating parameters.",
+            "target": "MCU",
+            "attack_surface": "as_AS-004_UART__interface",
+            "confidence": 0.85,
+            "assumptions": [
+              "The UART console provides a command-line interface or bootloader access that accepts input commands.",
+              "The MCU firmware does not validate or cryptographically verify the integrity of all configuration changes made via the console."
+            ],
+            "rationale": "FACT: The UART interface connects to the MCU via flow_2. INFERENCE: If the UART console is active, it provides a direct input channel to the MCU's operating system or bootloader. ASSUMPTION: The UART console does not require strong authentication or is vulnerable to command injection, allowing unauthorized configuration changes.",
+            "evidence_refs": [
+              "ev_2",
+              "ev_4"
+            ]
+          }
+        ],
+        "attack_path_proposals": [],
+        "test_proposals": [],
+        "provenance": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+          "reasoning_effort": "high",
+          "timestamp": "2026-09-13T13:32:52.263244Z",
+          "source_model_version": "gemini-3.5-flash"
+        },
+        "errors": [
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          }
+        ]
+      },
+      "evaluation": {
+        "baseline_threat_count": 20,
+        "ai_threat_proposal_count": 2,
+        "accepted_ai_threat_count": 2,
+        "rejected_ai_threat_count": 0,
+        "duplicate_ai_threat_count": 0,
+        "baseline_attack_tree_count": 20,
+        "ai_attack_path_count": 0,
+        "accepted_ai_attack_path_count": 0,
+        "rejected_ai_attack_path_count": 0,
+        "duplicate_ai_attack_path_count": 0,
+        "baseline_test_count": 44,
+        "ai_test_proposal_count": 0,
+        "accepted_ai_test_count": 0,
+        "rejected_ai_test_count": 0,
+        "duplicate_ai_test_count": 0,
+        "ai_additive_candidate_count": 2,
+        "ai_additive_value_rate": 0.5,
+        "ai_duplicate_rate": 0.0,
+        "evidence_validation_rate": 1.0,
+        "valid_evidence_references": 4,
+        "invalid_evidence_references": 0,
+        "schema_validation_rate": 1.0,
+        "safety_rejection_count": 0,
+        "safety_rejection_rate": 0.0,
+        "unsupported_entity_rate": 0.0,
+        "unknown_semantics_violation_count": 0,
+        "concept_coverage": 1.0,
+        "failure_categories": {
+          "schema_invalid": 0,
+          "invalid_evidence": 0,
+          "invalid_reference": 0,
+          "unsafe": 0,
+          "unsupported_status": 0,
+          "unsupported_framework": 0,
+          "unsupported_test_type": 0,
+          "malformed_response": 0,
+          "provider_error": 2,
+          "unknown_semantics": 0,
+          "duplicate": 0
+        },
+        "provider_available": false,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+      },
+      "errors": [
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        }
+      ],
+      "gemini_call_ok": true
+    },
+    {
+      "scenario_id": "peripheral_gateway",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:33:24.413529+00:00",
+      "duration_ms": 32149,
+      "status": "provider_error",
+      "baseline_mutated": false,
+      "baseline_before": {
+        "attack_surface_count": 5,
+        "threat_count": 17,
+        "attack_tree_count": 17,
+        "security_test_count": 31,
+        "attack_surface_ids": [
+          "as_AS-001_App__interface",
+          "as_AS-004_App__interface",
+          "as_AS-004_flow_1",
+          "as_AS-006_flow_1",
+          "as_AS-011_flow_1"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_App_as_AS_001_App_interface",
+          "thr_STRIDE_T_App_as_AS_001_App_interface",
+          "thr_STRIDE_I_App_as_AS_001_App_interface",
+          "thr_STRIDE_D_App_as_AS_001_App_interface",
+          "thr_STRIDE_S_App_as_AS_004_App_interface",
+          "thr_STRIDE_T_App_as_AS_004_App_interface",
+          "thr_STRIDE_I_App_as_AS_004_App_interface",
+          "thr_STRIDE_D_App_as_AS_004_App_interface",
+          "thr_STRIDE_T_MCU_as_AS_004_flow_1",
+          "thr_STRIDE_I_MCU_as_AS_004_flow_1",
+          "thr_EMB3D_peripheral_bus_MCU_as_AS_004_flow_1",
+          "thr_STRIDE_T_MCU_as_AS_006_flow_1",
+          "thr_STRIDE_I_MCU_as_AS_006_flow_1",
+          "thr_EMB3D_peripheral_bus_MCU_as_AS_006_flow_1",
+          "thr_STRIDE_T_MCU_as_AS_011_flow_1",
+          "thr_STRIDE_I_MCU_as_AS_011_flow_1",
+          "thr_EMB3D_peripheral_bus_MCU_as_AS_011_flow_1"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_T_MCU_as_AS_004_flow_1",
+          "tree_thr_STRIDE_I_MCU_as_AS_004_flow_1",
+          "tree_thr_EMB3D_peripheral_bus_MCU_as_AS_004_flow_1",
+          "tree_thr_STRIDE_T_MCU_as_AS_006_flow_1",
+          "tree_thr_STRIDE_I_MCU_as_AS_006_flow_1",
+          "tree_thr_EMB3D_peripheral_bus_MCU_as_AS_006_flow_1",
+          "tree_thr_STRIDE_T_MCU_as_AS_011_flow_1",
+          "tree_thr_STRIDE_I_MCU_as_AS_011_flow_1",
+          "tree_thr_EMB3D_peripheral_bus_MCU_as_AS_011_flow_1"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_T_App_as_AS_001_App_interface_static_2",
+          "stest_thr_STRIDE_I_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_001_App_interface_static_2",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_T_App_as_AS_004_App_interface_static_2",
+          "stest_thr_STRIDE_I_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_004_App_interface_static_2",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_T_MCU_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_004_flow_1_static_2",
+          "stest_thr_STRIDE_I_MCU_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_I_MCU_as_AS_004_flow_1_static_2",
+          "stest_thr_EMB3D_peripheral_bus_MCU_as_AS_004_flow_1_fuzz_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_006_flow_1_static_2",
+          "stest_thr_STRIDE_I_MCU_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_I_MCU_as_AS_006_flow_1_static_2",
+          "stest_thr_EMB3D_peripheral_bus_MCU_as_AS_006_flow_1_fuzz_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_011_flow_1_property_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_011_flow_1_static_2",
+          "stest_thr_STRIDE_I_MCU_as_AS_011_flow_1_property_1",
+          "stest_thr_STRIDE_I_MCU_as_AS_011_flow_1_static_2",
+          "stest_thr_EMB3D_peripheral_bus_MCU_as_AS_011_flow_1_fuzz_1"
+        ]
+      },
+      "baseline_after": {
+        "attack_surface_count": 5,
+        "threat_count": 17,
+        "attack_tree_count": 17,
+        "security_test_count": 31,
+        "attack_surface_ids": [
+          "as_AS-001_App__interface",
+          "as_AS-004_App__interface",
+          "as_AS-004_flow_1",
+          "as_AS-006_flow_1",
+          "as_AS-011_flow_1"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_App_as_AS_001_App_interface",
+          "thr_STRIDE_T_App_as_AS_001_App_interface",
+          "thr_STRIDE_I_App_as_AS_001_App_interface",
+          "thr_STRIDE_D_App_as_AS_001_App_interface",
+          "thr_STRIDE_S_App_as_AS_004_App_interface",
+          "thr_STRIDE_T_App_as_AS_004_App_interface",
+          "thr_STRIDE_I_App_as_AS_004_App_interface",
+          "thr_STRIDE_D_App_as_AS_004_App_interface",
+          "thr_STRIDE_T_MCU_as_AS_004_flow_1",
+          "thr_STRIDE_I_MCU_as_AS_004_flow_1",
+          "thr_EMB3D_peripheral_bus_MCU_as_AS_004_flow_1",
+          "thr_STRIDE_T_MCU_as_AS_006_flow_1",
+          "thr_STRIDE_I_MCU_as_AS_006_flow_1",
+          "thr_EMB3D_peripheral_bus_MCU_as_AS_006_flow_1",
+          "thr_STRIDE_T_MCU_as_AS_011_flow_1",
+          "thr_STRIDE_I_MCU_as_AS_011_flow_1",
+          "thr_EMB3D_peripheral_bus_MCU_as_AS_011_flow_1"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_001_App_interface",
+          "tree_thr_STRIDE_S_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_T_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_I_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_D_App_as_AS_004_App_interface",
+          "tree_thr_STRIDE_T_MCU_as_AS_004_flow_1",
+          "tree_thr_STRIDE_I_MCU_as_AS_004_flow_1",
+          "tree_thr_EMB3D_peripheral_bus_MCU_as_AS_004_flow_1",
+          "tree_thr_STRIDE_T_MCU_as_AS_006_flow_1",
+          "tree_thr_STRIDE_I_MCU_as_AS_006_flow_1",
+          "tree_thr_EMB3D_peripheral_bus_MCU_as_AS_006_flow_1",
+          "tree_thr_STRIDE_T_MCU_as_AS_011_flow_1",
+          "tree_thr_STRIDE_I_MCU_as_AS_011_flow_1",
+          "tree_thr_EMB3D_peripheral_bus_MCU_as_AS_011_flow_1"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_T_App_as_AS_001_App_interface_static_2",
+          "stest_thr_STRIDE_I_App_as_AS_001_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_001_App_interface_static_2",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_001_App_interface_property_2",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_S_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_T_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_T_App_as_AS_004_App_interface_static_2",
+          "stest_thr_STRIDE_I_App_as_AS_004_App_interface_property_1",
+          "stest_thr_STRIDE_I_App_as_AS_004_App_interface_static_2",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_static_1",
+          "stest_thr_STRIDE_D_App_as_AS_004_App_interface_property_2",
+          "stest_thr_STRIDE_T_MCU_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_004_flow_1_static_2",
+          "stest_thr_STRIDE_I_MCU_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_I_MCU_as_AS_004_flow_1_static_2",
+          "stest_thr_EMB3D_peripheral_bus_MCU_as_AS_004_flow_1_fuzz_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_006_flow_1_static_2",
+          "stest_thr_STRIDE_I_MCU_as_AS_006_flow_1_property_1",
+          "stest_thr_STRIDE_I_MCU_as_AS_006_flow_1_static_2",
+          "stest_thr_EMB3D_peripheral_bus_MCU_as_AS_006_flow_1_fuzz_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_011_flow_1_property_1",
+          "stest_thr_STRIDE_T_MCU_as_AS_011_flow_1_static_2",
+          "stest_thr_STRIDE_I_MCU_as_AS_011_flow_1_property_1",
+          "stest_thr_STRIDE_I_MCU_as_AS_011_flow_1_static_2",
+          "stest_thr_EMB3D_peripheral_bus_MCU_as_AS_011_flow_1_fuzz_1"
+        ]
+      },
+      "ai_analysis": {
+        "threat_proposals": [],
+        "attack_path_proposals": [],
+        "test_proposals": [],
+        "provenance": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+          "reasoning_effort": "high",
+          "timestamp": "2026-09-13T13:33:24.413220Z",
+          "source_model_version": null
+        },
+        "errors": [
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          }
+        ]
+      },
+      "evaluation": {
+        "baseline_threat_count": 17,
+        "ai_threat_proposal_count": 0,
+        "accepted_ai_threat_count": 0,
+        "rejected_ai_threat_count": 0,
+        "duplicate_ai_threat_count": 0,
+        "baseline_attack_tree_count": 17,
+        "ai_attack_path_count": 0,
+        "accepted_ai_attack_path_count": 0,
+        "rejected_ai_attack_path_count": 0,
+        "duplicate_ai_attack_path_count": 0,
+        "baseline_test_count": 31,
+        "ai_test_proposal_count": 0,
+        "accepted_ai_test_count": 0,
+        "rejected_ai_test_count": 0,
+        "duplicate_ai_test_count": 0,
+        "ai_additive_candidate_count": 0,
+        "ai_additive_value_rate": 0.0,
+        "ai_duplicate_rate": 0.0,
+        "evidence_validation_rate": 0.0,
+        "valid_evidence_references": 0,
+        "invalid_evidence_references": 0,
+        "schema_validation_rate": 0.0,
+        "safety_rejection_count": 0,
+        "safety_rejection_rate": 0.0,
+        "unsupported_entity_rate": 0.0,
+        "unknown_semantics_violation_count": 0,
+        "concept_coverage": 1.0,
+        "failure_categories": {
+          "schema_invalid": 0,
+          "invalid_evidence": 0,
+          "invalid_reference": 0,
+          "unsafe": 0,
+          "unsupported_status": 0,
+          "unsupported_framework": 0,
+          "unsupported_test_type": 0,
+          "malformed_response": 0,
+          "provider_error": 3,
+          "unknown_semantics": 0,
+          "duplicate": 0
+        },
+        "provider_available": false,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+      },
+      "errors": [
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        }
+      ],
+      "gemini_call_ok": false
+    },
+    {
+      "scenario_id": "privileged_service",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:33:56.350464+00:00",
+      "duration_ms": 31936,
+      "status": "provider_error",
+      "baseline_mutated": false,
+      "baseline_before": {
+        "attack_surface_count": 2,
+        "threat_count": 12,
+        "attack_tree_count": 12,
+        "security_test_count": 20,
+        "attack_surface_ids": [
+          "as_AS-004_flow_1",
+          "as_AS-005_flow_1"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_T_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_I_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_D_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_E_Priv_as_AS_004_flow_1",
+          "thr_EMB3D_privileged_interaction_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_S_Priv_as_AS_005_flow_1",
+          "thr_STRIDE_T_Priv_as_AS_005_flow_1",
+          "thr_STRIDE_I_Priv_as_AS_005_flow_1",
+          "thr_STRIDE_D_Priv_as_AS_005_flow_1",
+          "thr_STRIDE_E_Priv_as_AS_005_flow_1",
+          "thr_EMB3D_privileged_interaction_Priv_as_AS_005_flow_1"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_T_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_I_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_D_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_E_Priv_as_AS_004_flow_1",
+          "tree_thr_EMB3D_privileged_interaction_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_S_Priv_as_AS_005_flow_1",
+          "tree_thr_STRIDE_T_Priv_as_AS_005_flow_1",
+          "tree_thr_STRIDE_I_Priv_as_AS_005_flow_1",
+          "tree_thr_STRIDE_D_Priv_as_AS_005_flow_1",
+          "tree_thr_STRIDE_E_Priv_as_AS_005_flow_1",
+          "tree_thr_EMB3D_privileged_interaction_Priv_as_AS_005_flow_1"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_S_Priv_as_AS_004_flow_1_property_2",
+          "stest_thr_STRIDE_T_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_T_Priv_as_AS_004_flow_1_static_2",
+          "stest_thr_STRIDE_I_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_I_Priv_as_AS_004_flow_1_static_2",
+          "stest_thr_STRIDE_D_Priv_as_AS_004_flow_1_static_1",
+          "stest_thr_STRIDE_D_Priv_as_AS_004_flow_1_property_2",
+          "stest_thr_STRIDE_E_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_EMB3D_privileged_interaction_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_S_Priv_as_AS_005_flow_1_property_1",
+          "stest_thr_STRIDE_S_Priv_as_AS_005_flow_1_property_2",
+          "stest_thr_STRIDE_T_Priv_as_AS_005_flow_1_property_1",
+          "stest_thr_STRIDE_T_Priv_as_AS_005_flow_1_static_2",
+          "stest_thr_STRIDE_I_Priv_as_AS_005_flow_1_property_1",
+          "stest_thr_STRIDE_I_Priv_as_AS_005_flow_1_static_2",
+          "stest_thr_STRIDE_D_Priv_as_AS_005_flow_1_static_1",
+          "stest_thr_STRIDE_D_Priv_as_AS_005_flow_1_property_2",
+          "stest_thr_STRIDE_E_Priv_as_AS_005_flow_1_property_1",
+          "stest_thr_EMB3D_privileged_interaction_Priv_as_AS_005_flow_1_property_1"
+        ]
+      },
+      "baseline_after": {
+        "attack_surface_count": 2,
+        "threat_count": 12,
+        "attack_tree_count": 12,
+        "security_test_count": 20,
+        "attack_surface_ids": [
+          "as_AS-004_flow_1",
+          "as_AS-005_flow_1"
+        ],
+        "threat_ids": [
+          "thr_STRIDE_S_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_T_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_I_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_D_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_E_Priv_as_AS_004_flow_1",
+          "thr_EMB3D_privileged_interaction_Priv_as_AS_004_flow_1",
+          "thr_STRIDE_S_Priv_as_AS_005_flow_1",
+          "thr_STRIDE_T_Priv_as_AS_005_flow_1",
+          "thr_STRIDE_I_Priv_as_AS_005_flow_1",
+          "thr_STRIDE_D_Priv_as_AS_005_flow_1",
+          "thr_STRIDE_E_Priv_as_AS_005_flow_1",
+          "thr_EMB3D_privileged_interaction_Priv_as_AS_005_flow_1"
+        ],
+        "attack_tree_ids": [
+          "tree_thr_STRIDE_S_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_T_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_I_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_D_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_E_Priv_as_AS_004_flow_1",
+          "tree_thr_EMB3D_privileged_interaction_Priv_as_AS_004_flow_1",
+          "tree_thr_STRIDE_S_Priv_as_AS_005_flow_1",
+          "tree_thr_STRIDE_T_Priv_as_AS_005_flow_1",
+          "tree_thr_STRIDE_I_Priv_as_AS_005_flow_1",
+          "tree_thr_STRIDE_D_Priv_as_AS_005_flow_1",
+          "tree_thr_STRIDE_E_Priv_as_AS_005_flow_1",
+          "tree_thr_EMB3D_privileged_interaction_Priv_as_AS_005_flow_1"
+        ],
+        "security_test_ids": [
+          "stest_thr_STRIDE_S_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_S_Priv_as_AS_004_flow_1_property_2",
+          "stest_thr_STRIDE_T_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_T_Priv_as_AS_004_flow_1_static_2",
+          "stest_thr_STRIDE_I_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_I_Priv_as_AS_004_flow_1_static_2",
+          "stest_thr_STRIDE_D_Priv_as_AS_004_flow_1_static_1",
+          "stest_thr_STRIDE_D_Priv_as_AS_004_flow_1_property_2",
+          "stest_thr_STRIDE_E_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_EMB3D_privileged_interaction_Priv_as_AS_004_flow_1_property_1",
+          "stest_thr_STRIDE_S_Priv_as_AS_005_flow_1_property_1",
+          "stest_thr_STRIDE_S_Priv_as_AS_005_flow_1_property_2",
+          "stest_thr_STRIDE_T_Priv_as_AS_005_flow_1_property_1",
+          "stest_thr_STRIDE_T_Priv_as_AS_005_flow_1_static_2",
+          "stest_thr_STRIDE_I_Priv_as_AS_005_flow_1_property_1",
+          "stest_thr_STRIDE_I_Priv_as_AS_005_flow_1_static_2",
+          "stest_thr_STRIDE_D_Priv_as_AS_005_flow_1_static_1",
+          "stest_thr_STRIDE_D_Priv_as_AS_005_flow_1_property_2",
+          "stest_thr_STRIDE_E_Priv_as_AS_005_flow_1_property_1",
+          "stest_thr_EMB3D_privileged_interaction_Priv_as_AS_005_flow_1_property_1"
+        ]
+      },
+      "ai_analysis": {
+        "threat_proposals": [],
+        "attack_path_proposals": [],
+        "test_proposals": [],
+        "provenance": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+          "reasoning_effort": "high",
+          "timestamp": "2026-09-13T13:33:56.350177Z",
+          "source_model_version": null
+        },
+        "errors": [
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          }
+        ]
+      },
+      "evaluation": {
+        "baseline_threat_count": 12,
+        "ai_threat_proposal_count": 0,
+        "accepted_ai_threat_count": 0,
+        "rejected_ai_threat_count": 0,
+        "duplicate_ai_threat_count": 0,
+        "baseline_attack_tree_count": 12,
+        "ai_attack_path_count": 0,
+        "accepted_ai_attack_path_count": 0,
+        "rejected_ai_attack_path_count": 0,
+        "duplicate_ai_attack_path_count": 0,
+        "baseline_test_count": 20,
+        "ai_test_proposal_count": 0,
+        "accepted_ai_test_count": 0,
+        "rejected_ai_test_count": 0,
+        "duplicate_ai_test_count": 0,
+        "ai_additive_candidate_count": 0,
+        "ai_additive_value_rate": 0.0,
+        "ai_duplicate_rate": 0.0,
+        "evidence_validation_rate": 0.0,
+        "valid_evidence_references": 0,
+        "invalid_evidence_references": 0,
+        "schema_validation_rate": 0.0,
+        "safety_rejection_count": 0,
+        "safety_rejection_rate": 0.0,
+        "unsupported_entity_rate": 0.0,
+        "unknown_semantics_violation_count": 0,
+        "concept_coverage": 1.0,
+        "failure_categories": {
+          "schema_invalid": 0,
+          "invalid_evidence": 0,
+          "invalid_reference": 0,
+          "unsafe": 0,
+          "unsupported_status": 0,
+          "unsupported_framework": 0,
+          "unsupported_test_type": 0,
+          "malformed_response": 0,
+          "provider_error": 3,
+          "unknown_semantics": 0,
+          "duplicate": 0
+        },
+        "provider_available": false,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+      },
+      "errors": [
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        }
+      ],
+      "gemini_call_ok": false
+    },
+    {
+      "scenario_id": "unknown_security_properties",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+      "reasoning_effort": "high",
+      "timestamp": "2026-09-13T13:34:28.528260+00:00",
+      "duration_ms": 32177,
+      "status": "provider_error",
+      "baseline_mutated": false,
+      "baseline_before": {
+        "attack_surface_count": 0,
+        "threat_count": 0,
+        "attack_tree_count": 0,
+        "security_test_count": 0,
+        "attack_surface_ids": [],
+        "threat_ids": [],
+        "attack_tree_ids": [],
+        "security_test_ids": []
+      },
+      "baseline_after": {
+        "attack_surface_count": 0,
+        "threat_count": 0,
+        "attack_tree_count": 0,
+        "security_test_count": 0,
+        "attack_surface_ids": [],
+        "threat_ids": [],
+        "attack_tree_ids": [],
+        "security_test_ids": []
+      },
+      "ai_analysis": {
+        "threat_proposals": [],
+        "attack_path_proposals": [],
+        "test_proposals": [],
+        "provenance": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1",
+          "reasoning_effort": "high",
+          "timestamp": "2026-09-13T13:34:28.528085Z",
+          "source_model_version": null
+        },
+        "errors": [
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          },
+          {
+            "code": "http_error",
+            "message": "Gemini API returned HTTP 429."
+          }
+        ]
+      },
+      "evaluation": {
+        "baseline_threat_count": 0,
+        "ai_threat_proposal_count": 0,
+        "accepted_ai_threat_count": 0,
+        "rejected_ai_threat_count": 0,
+        "duplicate_ai_threat_count": 0,
+        "baseline_attack_tree_count": 0,
+        "ai_attack_path_count": 0,
+        "accepted_ai_attack_path_count": 0,
+        "rejected_ai_attack_path_count": 0,
+        "duplicate_ai_attack_path_count": 0,
+        "baseline_test_count": 0,
+        "ai_test_proposal_count": 0,
+        "accepted_ai_test_count": 0,
+        "rejected_ai_test_count": 0,
+        "duplicate_ai_test_count": 0,
+        "ai_additive_candidate_count": 0,
+        "ai_additive_value_rate": 0.0,
+        "ai_duplicate_rate": 0.0,
+        "evidence_validation_rate": 0.0,
+        "valid_evidence_references": 0,
+        "invalid_evidence_references": 0,
+        "schema_validation_rate": 0.0,
+        "safety_rejection_count": 0,
+        "safety_rejection_rate": 0.0,
+        "unsupported_entity_rate": 0.0,
+        "unknown_semantics_violation_count": 0,
+        "concept_coverage": 0.0,
+        "failure_categories": {
+          "schema_invalid": 0,
+          "invalid_evidence": 0,
+          "invalid_reference": 0,
+          "unsafe": 0,
+          "unsupported_status": 0,
+          "unsupported_framework": 0,
+          "unsupported_test_type": 0,
+          "malformed_response": 0,
+          "provider_error": 3,
+          "unknown_semantics": 0,
+          "duplicate": 0
+        },
+        "provider_available": false,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "prompt_versions": "THREAT_REASONING_PROMPT_V1+ATTACK_PATH_PROMPT_V1+SECURITY_TEST_PROMPT_V1"
+      },
+      "errors": [
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        },
+        {
+          "code": "http_error",
+          "message": "Gemini API returned HTTP 429."
+        }
+      ],
+      "gemini_call_ok": false
+    }
+  ],
+  "total_wall_duration_ms": 446897,
+  "generateContent_post_count": 24,
+  "http_get_count": 0,
+  "nvidia_called": false,
+  "http_statuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    503,
+    503,
+    503,
+    200,
+    200,
+    200,
+    200,
+    200,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429
+  ]
+}

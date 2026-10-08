@@ -1,0 +1,592 @@
+{
+  "schema_version": "final_technical_evaluation_v1",
+  "task": "2.1",
+  "timestamp": "2026-09-19T19:42:13Z",
+  "inventory": [
+    {
+      "family": "deterministic_gateway",
+      "status": "available",
+      "path": "experiments/results/final_mvp_demo_20260919T192154Z.json",
+      "schema_version": "final_mvp_demo_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "source_structure",
+      "status": "available",
+      "path": "experiments/results/source_structure_20260919T140211Z.json",
+      "schema_version": "source_structure_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "source_evidence",
+      "status": "available",
+      "path": "experiments/results/source_evidence_20260919T133305Z.json",
+      "schema_version": "source_evidence_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "source_alignment",
+      "status": "available",
+      "path": "experiments/results/source_alignment_20260919T173158Z.json",
+      "schema_version": "source_alignment_eval_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "source_alignment_gap",
+      "status": "available",
+      "path": "experiments/results/source_alignment_gap_20260919T171057Z.json",
+      "schema_version": "source_alignment_gap_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "contextual_alignment",
+      "status": "available",
+      "path": "experiments/results/contextual_alignment_value_20260919T171057Z.json",
+      "schema_version": "contextual_alignment_value_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "identity_binding_drift",
+      "status": "available",
+      "path": "experiments/results/identity_binding_drift_validation_20260919T173156Z.json",
+      "schema_version": "identity_binding_drift_validation_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "identity_binding_integration",
+      "status": "available",
+      "path": "experiments/results/identity_binding_project_integration_20260919T183200Z.json",
+      "schema_version": "identity_binding_project_integration_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "identity_binding_boundary",
+      "status": "available",
+      "path": "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json",
+      "schema_version": "identity_binding_mvp_boundary_audit_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "mvp_demo",
+      "status": "available",
+      "path": "experiments/results/final_mvp_demo_20260919T192154Z.json",
+      "schema_version": "final_mvp_demo_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "release_audit",
+      "status": "available",
+      "path": "experiments/results/research_release_audit_20260919T012547Z.json",
+      "schema_version": "research_release_audit_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "research_synthesis",
+      "status": "available",
+      "path": "experiments/results/research_evidence_synthesis_20260919T010841Z.json",
+      "schema_version": "research_evidence_synthesis_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "live_llm_pilot",
+      "status": "available",
+      "path": "experiments/results/live_llm_pilot_20260918T233032Z.json",
+      "schema_version": "live_llm_pilot_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "live_llm_expanded",
+      "status": "available",
+      "path": "experiments/results/live_llm_expanded_gt_pilot_20260919T004416Z.json",
+      "schema_version": "live_llm_expanded_gt_pilot_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "gemini_availability",
+      "status": "available",
+      "path": "experiments/results/gemini_availability_20260919T011332Z.json",
+      "schema_version": "gemini_availability_eval_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    },
+    {
+      "family": "identity_binding_provenance",
+      "status": "available",
+      "path": "experiments/results/identity_binding_provenance_20260919T174407Z.json",
+      "schema_version": "identity_binding_provenance_v1",
+      "note": "Latest timestamped artifact for this prefix."
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension": "A. Architecture understanding",
+      "what_is_evaluated": "Mermaid \u2192 CanonicalModel entity counts",
+      "evaluation_method": "evaluate_project_scenario + final_mvp_demo",
+      "dataset": "connected_sensor_gateway",
+      "metric_or_observable": "6/4/8 entities",
+      "result": "(6, 4, 8)",
+      "interpretation": "Architecture-first model construction is repeatable on the fixture.",
+      "limitation": "Fixture-scale, not a product inventory.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json",
+        "experiments/results/research_release_audit_20260919T012547Z.json"
+      ]
+    },
+    {
+      "dimension": "B. Attack-surface extraction",
+      "what_is_evaluated": "Deterministic surface rules",
+      "evaluation_method": "project pipeline freeze",
+      "dataset": "connected_sensor_gateway",
+      "metric_or_observable": "attack_surface_count",
+      "result": "15",
+      "interpretation": "Surfaces are interaction-point candidates.",
+      "limitation": "Not confirmed exposures.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json"
+      ]
+    },
+    {
+      "dimension": "C. Threat generation",
+      "what_is_evaluated": "STRIDE + selected EMB3D candidate threats",
+      "evaluation_method": "project pipeline freeze",
+      "dataset": "connected_sensor_gateway",
+      "metric_or_observable": "threat_count",
+      "result": "58 candidate threats",
+      "interpretation": "Generation of candidates, not vulnerability confirmation.",
+      "limitation": "Candidates are not confirmed findings.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json"
+      ]
+    },
+    {
+      "dimension": "D. Attack-tree generation",
+      "what_is_evaluated": "Trees from candidate threats",
+      "evaluation_method": "project pipeline freeze",
+      "dataset": "connected_sensor_gateway",
+      "metric_or_observable": "attack_tree_count",
+      "result": "58",
+      "interpretation": "Trees follow candidate threats.",
+      "limitation": "Tree existence does not prove exploitability.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json"
+      ]
+    },
+    {
+      "dimension": "E. Security-test generation",
+      "what_is_evaluated": "Test specifications",
+      "evaluation_method": "project pipeline freeze",
+      "dataset": "connected_sensor_gateway",
+      "metric_or_observable": "security_test_count",
+      "result": "117 specifications",
+      "interpretation": "Specifications with NOT RUN until the validation harness is used.",
+      "limitation": "Not hardware execution.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json"
+      ]
+    },
+    {
+      "dimension": "F. Safe validation",
+      "what_is_evaluated": "Local validation harness outcomes",
+      "evaluation_method": "project pipeline freeze",
+      "dataset": "connected_sensor_gateway",
+      "metric_or_observable": "validation_result_count",
+      "result": "117",
+      "interpretation": "Safe local checks, including INCONCLUSIVE when evidence is insufficient.",
+      "limitation": "Intentionally not operational exploitation.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json",
+        "experiments/results/research_release_audit_20260919T012547Z.json"
+      ]
+    },
+    {
+      "dimension": "G. AI augmentation",
+      "what_is_evaluated": "MockLLM regression and stored Gemini runs",
+      "evaluation_method": "final_mvp_demo MockLLM; stored live_llm_pilot / gemini_availability",
+      "dataset": "gateway + three live scenarios",
+      "metric_or_observable": "accepted/rejected; provider HTTP status",
+      "result": "MockLLM accepted_threats=1 rejected=5; Gemini availability=stopped_persistent_429",
+      "interpretation": "Offline MockLLM shows validation gates. Live Gemini availability was unstable.",
+      "limitation": "MockLLM is not real-world LLM performance. 429 is availability, not quality.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json",
+        "experiments/results/live_llm_pilot_20260918T233032Z.json",
+        "experiments/results/gemini_availability_20260919T011332Z.json"
+      ]
+    },
+    {
+      "dimension": "H. Embedded-security knowledge augmentation",
+      "what_is_evaluated": "TROPIC retrieval and applicability",
+      "evaluation_method": "stored research_release_audit tropic evidence",
+      "dataset": "connected_sensor_gateway",
+      "metric_or_observable": "retrieved vs AI-context vs holdout",
+      "result": "12 retrieved \u2192 7 AI-context; holdout 5/6 in research_release_audit",
+      "interpretation": "Knowledge filtering is separate from threat-generation quality.",
+      "limitation": "Retrieved \u2260 applicable. Offline CONTROL vs TROPIC is not production LLM effectiveness.",
+      "evidence_paths": [
+        "experiments/results/research_release_audit_20260919T012547Z.json"
+      ]
+    },
+    {
+      "dimension": "I. Architecture/source correspondence",
+      "what_is_evaluated": "L1/L2/L3 and IdentityBinding overlay",
+      "evaluation_method": "source_alignment + contextual_alignment_value + boundary audit",
+      "dataset": "gateway vs embedded_probe",
+      "metric_or_observable": "matched pairs; L3 accepted",
+      "result": "L1/L2 MQTT/JTAG/UART/Flash; L3 accepted recorded in experiments/results/contextual_alignment_value_20260919T171057Z.json",
+      "interpretation": "Conservative correspondence only.",
+      "limitation": "L3 did not increase real gateway coverage.",
+      "evidence_paths": [
+        "experiments/results/source_alignment_20260919T173158Z.json",
+        "experiments/results/contextual_alignment_value_20260919T171057Z.json",
+        "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json"
+      ]
+    },
+    {
+      "dimension": "J. Architecture-vs-implementation drift",
+      "what_is_evaluated": "compare_drift after alignment/bindings",
+      "evaluation_method": "final_mvp_demo + identity_binding audits",
+      "dataset": "Handler HTTPS + configuration; gateway source fixture",
+      "metric_or_observable": "finding counts",
+      "result": "{'source_fixture_findings': 0, 'source_l1_l2': ['Flash', 'JTAG', 'MQTT', 'UART'], 'no_binding_findings': 0, 'valid_binding_findings': 1, 'unresolved_findings': 0, 'unknown_findings': 0, 'presentation': 'drift finding between expected and observed security properties'}",
+      "interpretation": "Drift is a known-vs-known property mismatch, not a vulnerability.",
+      "limitation": "Zero source-fixture drift is not proof of zero defects.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json",
+        "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json"
+      ]
+    },
+    {
+      "dimension": "K. Evidence/provenance",
+      "what_is_evaluated": "IDs from architecture through binding to DriftFinding",
+      "evaluation_method": "identity_binding_mvp_boundary_audit + demo provenance_summary",
+      "dataset": "Handler binding case",
+      "metric_or_observable": "provenance complete",
+      "result": "True",
+      "interpretation": "Binding-driven drift is independently auditable.",
+      "limitation": "DriftFindingView uses binding IDs rather than a nested configuration-evidence object.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json",
+        "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json"
+      ]
+    },
+    {
+      "dimension": "L. Safety/UNKNOWN handling",
+      "what_is_evaluated": "UNKNOWN, unmatched IDs, binding isolation",
+      "evaluation_method": "boundary audit unknown_safety / binding_isolation",
+      "dataset": "API negatives A\u2013J",
+      "metric_or_observable": "PASS/FAIL",
+      "result": "unknown_safety=PASS isolation=PASS",
+      "interpretation": "Missing information is not treated as disabled/insecure.",
+      "limitation": "Reduced observability is not a security proof.",
+      "evidence_paths": [
+        "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json"
+      ]
+    },
+    {
+      "dimension": "M. Reproducibility",
+      "what_is_evaluated": "Repeated serialized evaluation dumps",
+      "evaluation_method": "demo/boundary repeatable flags + this report",
+      "dataset": "connected_sensor_gateway",
+      "metric_or_observable": "byte-identical dumps excluding timestamps",
+      "result": "demo_repeatable=True boundary_repeatable=True",
+      "interpretation": "Deterministic offline path is reproducible.",
+      "limitation": "Live Gemini is not part of the reproducible demo.",
+      "evidence_paths": [
+        "experiments/results/final_mvp_demo_20260919T192154Z.json",
+        "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json"
+      ]
+    }
+  ],
+  "deterministic_baseline": {
+    "scenario": "connected_sensor_gateway",
+    "components": 6,
+    "interfaces": 4,
+    "flows": 8,
+    "attack_surfaces": 15,
+    "candidate_threats": 58,
+    "attack_trees": 58,
+    "security_tests": 117,
+    "validation_results": 117,
+    "current_counts": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "current_match": true,
+    "detection_vs_generation": "surfaces=detection candidates; threats=candidate generation; tests=specifications; validation_results=safe local harness outcomes"
+  },
+  "ai_evaluation": {
+    "mockllm_demo": {
+      "mode": "MockLLMProvider",
+      "ai_enabled": true,
+      "ai_output_status": "evaluated",
+      "accepted_threats": 1,
+      "accepted_paths": 1,
+      "accepted_tests": 1,
+      "rejected": 5,
+      "label": "AI proposal; accepted/rejected; evidence-backed; not a confirmed finding",
+      "deterministic_counts_unchanged": true
+    },
+    "live_pilot_status": "completed",
+    "live_expanded_status": "partially_completed",
+    "gemini_availability": "stopped_persistent_429",
+    "provider_state": "provider_still_unstable",
+    "separation": "HTTP 429/provider_failed are availability, not AI quality. MockLLM is not production LLM performance.",
+    "final_demo_depends_on_live": false
+  },
+  "tropic_evaluation": {
+    "from_release_audit": {
+      "candidates": 12,
+      "ai_context": 7,
+      "direct": 4,
+      "conditional": 3,
+      "not_relevant": 5,
+      "unresolved": 0,
+      "context_ids": [
+        "physical:fi_dbg",
+        "physical:attack_15",
+        "physical:bus_tampering",
+        "physical:jtag_reactivation",
+        "software:boot_cf_sca",
+        "software:buff_overflow_fi",
+        "software:code_exe"
+      ],
+      "fido_dma_excluded": true,
+      "canonical_unmutated": true
+    },
+    "release_summary_excerpt": "12 candidates -> 7 AI-context records; holdout 5/6 recorded in research_release_audit",
+    "knowledge_vs_generation_vs_availability": "retrieval/applicability is knowledge filtering; MockLLM A/B is controlled generation; Gemini 429 is availability",
+    "artifact": "experiments/results/research_release_audit_20260919T012547Z.json"
+  },
+  "correspondence": {
+    "hierarchy": [
+      "L1 exact ID",
+      "L2 deterministic semantic identity",
+      "explicit 1:1 IdentityBinding",
+      "bounded L3",
+      "unmatched"
+    ],
+    "excluded": [
+      "fuzzy matching",
+      "embeddings",
+      "LLM correspondence",
+      "automatic name-based binding"
+    ],
+    "exclusion_reason": "Those mechanisms would invent correspondence without explicit identity evidence.",
+    "gateway_l1_l2": [
+      "Flash",
+      "JTAG",
+      "MQTT",
+      "UART"
+    ],
+    "l3_real_fixture": 0,
+    "source_drift": 0,
+    "zero_drift_meaning": "Zero drift is not proof that no implementation defect exists.",
+    "artifacts": [
+      "experiments/results/source_alignment_20260919T173158Z.json",
+      "experiments/results/contextual_alignment_value_20260919T171057Z.json"
+    ]
+  },
+  "drift_detection": {
+    "without_binding": 0,
+    "valid_binding_findings": 1,
+    "unresolved": 0,
+    "unknown": 0,
+    "handler_case": {
+      "expected": "enabled",
+      "observed": "disabled",
+      "architecture_entity_id": "Handler__interface",
+      "implementation_entity_id": "handle_request__interface",
+      "architecture_evidence_id": "ev_1",
+      "implementation_evidence_id": "cfg_interface_handle_request__interface",
+      "identity_binding_id": "cfg_bind_Handler__interface_handle_request__interface_interface",
+      "identity_binding_evidence_ids": [
+        "cfg_bind_ev_cfg_bind_Handler__interface_handle_request__interface_interface"
+      ]
+    },
+    "not_a_vulnerability": true,
+    "artifacts": [
+      "experiments/results/final_mvp_demo_20260919T192154Z.json",
+      "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json"
+    ]
+  },
+  "safety": {
+    "unknown_preserved": true,
+    "candidate_threats_remain_candidates": true,
+    "ai_does_not_modify_canonical_model": true,
+    "ai_validated_before_acceptance": true,
+    "bindings_do_not_set_properties": true,
+    "incomplete_correspondence_no_drift": true,
+    "evidence": [
+      "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json",
+      "experiments/results/research_release_audit_20260919T012547Z.json",
+      "experiments/results/final_mvp_demo_20260919T192154Z.json"
+    ]
+  },
+  "reproducibility": {
+    "demo_command": "python -m app.evaluation.final_mvp_demo",
+    "evaluation_command": "python -m app.evaluation.final_technical_evaluation",
+    "frontend_command": "cd frontend && npm test -- --run",
+    "backend_command": "docker compose exec backend pytest -q",
+    "baseline_counts": [
+      6,
+      4,
+      8,
+      15,
+      58,
+      58,
+      117,
+      117
+    ],
+    "recorded_frontend_tests": "45 passed (Task 2.0)",
+    "recorded_backend_tests": "838 passed, 9 skipped (Task 2.0)",
+    "demo_repeatable": true,
+    "boundary_repeatable": true,
+    "artifact_paths": [
+      "experiments/results/final_mvp_demo_20260919T192154Z.json",
+      "experiments/results/identity_binding_mvp_boundary_audit_20260919T191227Z.json",
+      "experiments/results/research_release_audit_20260919T012547Z.json",
+      "experiments/results/gemini_availability_20260919T011332Z.json",
+      "experiments/results/live_llm_pilot_20260918T233032Z.json",
+      "experiments/results/live_llm_expanded_gt_pilot_20260919T004416Z.json"
+    ]
+  },
+  "claim_evidence_matrix": [
+    {
+      "claim": "architecture diagrams can be transformed into a canonical security model",
+      "evidence": "gateway freeze match=True via evaluate_project_scenario and final_mvp_demo",
+      "status": "SUPPORTED",
+      "qualification": "Demonstrated on the Connected Sensor Gateway Mermaid fixture."
+    },
+    {
+      "claim": "deterministic rules can identify embedded attack surfaces",
+      "evidence": "attack_surface_count=15 on the gateway fixture",
+      "status": "SUPPORTED",
+      "qualification": "Surfaces are candidates, not confirmed exposures."
+    },
+    {
+      "claim": "STRIDE + selected EMB3D can produce candidate threats",
+      "evidence": "threat_count=58; frameworks STRIDE and EMB3D in final_mvp_demo",
+      "status": "SUPPORTED",
+      "qualification": "These are candidate threats, not confirmed vulnerabilities."
+    },
+    {
+      "claim": "attack trees can be generated deterministically",
+      "evidence": "attack_tree_count=58 matching candidate threats",
+      "status": "SUPPORTED",
+      "qualification": "Trees follow generated candidates."
+    },
+    {
+      "claim": "security-test specifications can be generated deterministically",
+      "evidence": "security_test_count=117 specifications",
+      "status": "SUPPORTED",
+      "qualification": "Specifications are not executed hardware tests."
+    },
+    {
+      "claim": "AI can augment the deterministic baseline",
+      "evidence": "MockLLM demo accepted_threats=1; live Gemini stopped_persistent_429",
+      "status": "PARTIALLY_SUPPORTED",
+      "qualification": "Offline MockLLM augmentation is demonstrated. Live Gemini/NVIDIA was unstable and is not required for the demo. MockLLM is not production LLM performance."
+    },
+    {
+      "claim": "AI output can be constrained by evidence/schema/safety validation",
+      "evidence": "final_mvp_demo rejected=5; research_release_audit AI safety boundaries; evaluate_project_ai_mock",
+      "status": "SUPPORTED",
+      "qualification": "Validator gates are demonstrated on MockLLM fixtures, not as a quality judge."
+    },
+    {
+      "claim": "TROPIC knowledge can provide additional embedded-security context",
+      "evidence": "research_release_audit: 12 candidates \u2192 7 AI-context records; holdout 5/6",
+      "status": "PARTIALLY_SUPPORTED",
+      "qualification": "Retrieval/applicability is supported as knowledge context. It is not architecture evidence and not a live LLM quality result."
+    },
+    {
+      "claim": "architecture/source correspondence can be performed conservatively",
+      "evidence": "source_alignment L1/L2 MQTT/JTAG/UART/Flash; L3=0 on real fixture",
+      "status": "PARTIALLY_SUPPORTED",
+      "qualification": "Conservative matches exist. Coverage is incomplete; unmatched entities remain."
+    },
+    {
+      "claim": "explicit implementation identity bindings can enable auditable drift detection",
+      "evidence": "valid binding \u2192 1 encryption drift finding with complete provenance in final_mvp_demo",
+      "status": "SUPPORTED",
+      "qualification": "The finding is a known-vs-known property mismatch, not a vulnerability."
+    },
+    {
+      "claim": "UNKNOWN semantics prevent unsupported security conclusions",
+      "evidence": "boundary unknown_safety=PASS; demo unknown findings=0",
+      "status": "SUPPORTED",
+      "qualification": "UNKNOWN/missing is not treated as disabled."
+    },
+    {
+      "claim": "the system detects vulnerabilities automatically",
+      "evidence": "No evaluation treats generated threats or drift findings as confirmed vulnerabilities.",
+      "status": "NOT_SUPPORTED",
+      "qualification": "Candidate generation and drift comparison are not automatic vulnerability detection."
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "Architecture-first scope: CanonicalModel is driven by the architecture artifact.",
+      "evidence": "project pipeline / release audit"
+    },
+    {
+      "statement": "C/C++ source support is bounded to the conservative extractor and fixtures.",
+      "evidence": "experiments/results/source_alignment_20260919T173158Z.json"
+    },
+    {
+      "statement": "No general-purpose code vulnerability analysis is implemented.",
+      "evidence": "source extraction README + NOT_SUPPORTED automatic-vulnerability claim"
+    },
+    {
+      "statement": "Implementation correspondence is limited; many gateway/source entities remain unmatched.",
+      "evidence": "experiments/results/source_alignment_20260919T173158Z.json"
+    },
+    {
+      "statement": "Explicit identity binding is required for certain cross-artifact drift cases.",
+      "evidence": "final_mvp_demo no-binding vs valid-binding"
+    },
+    {
+      "statement": "L3 did not improve real gateway coverage.",
+      "evidence": "experiments/results/contextual_alignment_value_20260919T171057Z.json"
+    },
+    {
+      "statement": "Source fixture limitations constrain which properties are known and comparable.",
+      "evidence": "experiments/results/source_alignment_20260919T173158Z.json"
+    },
+    {
+      "statement": "Live provider rate limiting/availability blocked reliable live quality evaluation.",
+      "evidence": "experiments/results/gemini_availability_20260919T011332Z.json"
+    },
+    {
+      "statement": "MockLLM is not representative of production LLM behavior.",
+      "evidence": "final_mvp_demo ai_mode MockLLMProvider"
+    },
+    {
+      "statement": "Candidate threats are not confirmed vulnerabilities.",
+      "evidence": "final_mvp_demo threat_summary.label"
+    },
+    {
+      "statement": "Validation is intentionally safe and limited.",
+      "evidence": "security_test_summary specifications; validation harness"
+    },
+    {
+      "statement": "No proof that zero detected drift means zero real-world drift.",
+      "evidence": "gateway vs embedded_probe drift_count=0"
+    }
+  ],
+  "research_position": {
+    "demonstrated": "The MVP transforms a Connected Sensor Gateway Mermaid architecture into a repeatable CanonicalModel, then generates candidate attack surfaces, STRIDE/EMB3D candidate threats, attack trees, security-test specifications, and safe local validation results at frozen counts 6/4/8/15/58/58/117/117. Optional MockLLM proposals are validated and kept out of CanonicalModel. Conservatively aligned architecture/source pairs (MQTT/JTAG/UART/Flash) do not imply defects. Explicit 1:1 IdentityBindings can unlock compare_drift for known-vs-known properties, with full provenance, without treating UNKNOWN or unmatched IDs as insecure.",
+    "future_work": "Richer implementation evidence before additional L3 rules; live-provider stability before live quality claims; broader source-language and correspondence coverage; reviewed ground-truth expansion remains a benchmark, not automatic vulnerability confirmation."
+  },
+  "production_semantics_changed": false,
+  "repeatable": true,
+  "notes": [
+    "Missing tropic-specific timestamped JSON families are marked unavailable; TROPIC figures are taken from the stored research_release_audit artifact and its cited modules.",
+    "This report does not rank CONTROL against TROPIC."
+  ]
+}

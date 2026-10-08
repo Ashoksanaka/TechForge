@@ -1,0 +1,6 @@
+flowchart LR
+    Client[External Client]
+    App[HTTPS API]
+    Store[(Application Database)]
+    Client -->|HTTPS| App
+    App --> Store

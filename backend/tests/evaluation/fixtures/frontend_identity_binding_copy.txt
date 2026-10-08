@@ -1,0 +1,1 @@
+Optional identity_bindings are explicit configuration mappings, not automatically discovered relationships.

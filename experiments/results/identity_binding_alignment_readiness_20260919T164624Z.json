@@ -1,0 +1,488 @@
+{
+  "schema_version": "identity_binding_alignment_readiness_v1",
+  "task": "1.93",
+  "timestamp": "2026-09-19T16:46:24Z",
+  "frozen_baseline": {
+    "architecture_components": 6,
+    "architecture_interfaces": 4,
+    "architecture_datastores": 1,
+    "architecture_flows": 8,
+    "source_components": 1,
+    "source_interfaces": 11,
+    "source_datastores": 1,
+    "source_flows": 1,
+    "l1_l2_matches": [
+      "MQTT",
+      "JTAG",
+      "UART",
+      "Flash"
+    ],
+    "l3_accepted_pairs": 0,
+    "drift_findings": 0
+  },
+  "fixture_inventory": [
+    "A_handler_function.json",
+    "B_sensor_class.json",
+    "C_mqtt_interface.json",
+    "G_one_to_many.json"
+  ],
+  "valid_bindings": [
+    {
+      "case_id": "A_handler_function",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "VALID_EXPLICIT_BINDING",
+      "unique": true,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "C_mqtt_interface",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "implementation_kind": "interface",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "VALID_EXPLICIT_BINDING",
+      "unique": true,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=MQTT__interface implementation_entity_id=src_iface_proto_mqtt"
+    },
+    {
+      "case_id": "E_update_module",
+      "architecture_entity_id": "Update",
+      "implementation_entity_id": "src_fn_firmware_c_firmware_update",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "VALID_EXPLICIT_BINDING",
+      "unique": true,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Update implementation_entity_id=src_fn_firmware_c_firmware_update"
+    }
+  ],
+  "invalid_bindings": [
+    {
+      "case_id": "B_sensor_class",
+      "architecture_entity_id": "Sensor",
+      "implementation_entity_id": "src_su_b_class_cpp_class_sensordriver_1",
+      "implementation_kind": "module",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "UNRESOLVED_ENTITY",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Sensor implementation_entity_id=src_su_b_class_cpp_class_sensordriver_1"
+    },
+    {
+      "case_id": "D_spi_operation",
+      "architecture_entity_id": "SPI__interface",
+      "implementation_entity_id": "src_periph_firmware_c_spi_spi_transfer_28",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "UNRESOLVED_ENTITY",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=SPI__interface implementation_entity_id=src_periph_firmware_c_spi_spi_transfer_28"
+    },
+    {
+      "case_id": "F_http_endpoint",
+      "architecture_entity_id": "HTTP__interface",
+      "implementation_entity_id": "src_iface_proto_http",
+      "implementation_kind": "endpoint",
+      "endpoint": "http://device",
+      "protocol": "http",
+      "classification": "UNRESOLVED_ENTITY",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "endpoint",
+        "protocol",
+        "port",
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=HTTP__interface implementation_entity_id=src_iface_proto_http"
+    },
+    {
+      "case_id": "I_duplicate_ids",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": null,
+      "endpoint": null,
+      "protocol": null,
+      "classification": "DUPLICATE_BINDING",
+      "unique": false,
+      "schema_accepted": false,
+      "identity_fields": [],
+      "descriptive_fields": [],
+      "detail": "rejected by ConfigurationArtifact/IdentityBinding schema"
+    },
+    {
+      "case_id": "J_malformed_evidence",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": null,
+      "endpoint": null,
+      "protocol": null,
+      "classification": "INVALID_BINDING",
+      "unique": false,
+      "schema_accepted": false,
+      "identity_fields": [],
+      "descriptive_fields": [],
+      "detail": "rejected by ConfigurationArtifact/IdentityBinding schema"
+    },
+    {
+      "case_id": "J_security_field_rejected",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": null,
+      "endpoint": null,
+      "protocol": null,
+      "classification": "INVALID_BINDING",
+      "unique": false,
+      "schema_accepted": false,
+      "identity_fields": [],
+      "descriptive_fields": [],
+      "detail": "rejected by ConfigurationArtifact/IdentityBinding schema"
+    },
+    {
+      "case_id": "K_missing_architecture",
+      "architecture_entity_id": "NoSuchComponent",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "UNRESOLVED_ENTITY",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=NoSuchComponent implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "L_missing_implementation",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "NoSuchImpl",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "UNRESOLVED_ENTITY",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=NoSuchImpl"
+    }
+  ],
+  "ambiguity_cases": [
+    {
+      "case_id": "G_one_to_many",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "AMBIGUOUS_BINDING",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "H_many_to_one",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "AMBIGUOUS_BINDING",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "M_ambiguous_multiple",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "AMBIGUOUS_BINDING",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    }
+  ],
+  "cardinality_cases": [
+    {
+      "case_id": "G_one_to_many",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "AMBIGUOUS_BINDING",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "H_many_to_one",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "AMBIGUOUS_BINDING",
+      "unique": false,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    }
+  ],
+  "provenance_results": [
+    {
+      "case_id": "A_handler_function",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": "function",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "VALID_EXPLICIT_BINDING",
+      "unique": true,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=Handler implementation_entity_id=src_fn_firmware_c_handle_request"
+    },
+    {
+      "case_id": "C_mqtt_interface",
+      "architecture_entity_id": "MQTT__interface",
+      "implementation_entity_id": "src_iface_proto_mqtt",
+      "implementation_kind": "interface",
+      "endpoint": null,
+      "protocol": null,
+      "classification": "VALID_EXPLICIT_BINDING",
+      "unique": true,
+      "schema_accepted": true,
+      "identity_fields": [
+        "architecture_entity_id",
+        "implementation_entity_id"
+      ],
+      "descriptive_fields": [
+        "implementation_kind"
+      ],
+      "detail": "provenance=configuration/parser excerpt=$.identity_bindings[0] architecture_entity_id=MQTT__interface implementation_entity_id=src_iface_proto_mqtt"
+    },
+    {
+      "case_id": "J_malformed_evidence",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": null,
+      "endpoint": null,
+      "protocol": null,
+      "classification": "INVALID_BINDING",
+      "unique": false,
+      "schema_accepted": false,
+      "identity_fields": [],
+      "descriptive_fields": [],
+      "detail": "rejected by ConfigurationArtifact/IdentityBinding schema"
+    },
+    {
+      "case_id": "J_security_field_rejected",
+      "architecture_entity_id": "Handler",
+      "implementation_entity_id": "src_fn_firmware_c_handle_request",
+      "implementation_kind": null,
+      "endpoint": null,
+      "protocol": null,
+      "classification": "INVALID_BINDING",
+      "unique": false,
+      "schema_accepted": false,
+      "identity_fields": [],
+      "descriptive_fields": [],
+      "detail": "rejected by ConfigurationArtifact/IdentityBinding schema"
+    }
+  ],
+  "security_property_isolation": [
+    "IdentityBinding has no encrypted/authenticated/exposure/privilege/trust fields.",
+    "HTTPS endpoint binding does not set encrypted=enabled.",
+    "Handler function binding does not set privilege=system.",
+    "build_configuration_model still ignores bindings."
+  ],
+  "alignment_safety_experiment": [
+    {
+      "pair": "Handler \u2194 handle_request",
+      "without_binding_matched": false,
+      "with_binding_candidate": true,
+      "production_alignment_unchanged": true
+    },
+    {
+      "pair": "Sensor \u2194 SensorDriver",
+      "without_binding_matched": false,
+      "with_binding_candidate": false,
+      "production_alignment_unchanged": true
+    },
+    {
+      "pair": "Update \u2194 firmware_update",
+      "without_binding_matched": false,
+      "with_binding_candidate": true,
+      "production_alignment_unchanged": true
+    }
+  ],
+  "drift_eligibility_analysis": [
+    {
+      "case_id": "A_unknown_observed",
+      "creates_drift_finding": false,
+      "eligible_for_property_compare": false,
+      "detail": "Explicit binding + UNKNOWN observed property \u2192 no drift."
+    },
+    {
+      "case_id": "B_enabled_vs_disabled",
+      "creates_drift_finding": false,
+      "eligible_for_property_compare": true,
+      "detail": "Binding would make entities comparable; enabled vs disabled could be drift only after a future alignment consumer."
+    },
+    {
+      "case_id": "C_enabled_vs_unknown",
+      "creates_drift_finding": false,
+      "eligible_for_property_compare": false,
+      "detail": "Explicit binding + observed unknown \u2192 no drift."
+    },
+    {
+      "case_id": "D_missing_implementation_evidence",
+      "creates_drift_finding": false,
+      "eligible_for_property_compare": false,
+      "detail": "Unresolved/missing implementation entity \u2192 invalid correspondence, no drift."
+    }
+  ],
+  "safety_audit": {
+    "no_name_inference": true,
+    "no_protocol_only": true,
+    "no_port_only": true,
+    "no_file_name": true,
+    "no_function_name": true,
+    "no_namespace": true,
+    "no_spi_dma": true,
+    "no_jtag_uart_fi": true,
+    "no_mcu_rot": true,
+    "no_firmware_secure_boot": true,
+    "no_https_encryption": true,
+    "no_socket_exposure": true,
+    "no_unknown_disabled": true,
+    "no_ambiguous_confirmed": true,
+    "violations": 0
+  },
+  "decision": {
+    "outcome": "SAFE_ALIGNMENT_INPUT",
+    "recommended_next_task": "Implement IdentityBinding as an explicit alignment input.",
+    "reason": "A 1:1 IdentityBinding with configuration provenance and resolvable entity IDs is an explicit deterministic correspondence. It is not name similarity. Cardinality collisions stay ambiguous. Unknown IDs stay unresolved. Security properties stay separate. Production alignment is unchanged."
+  },
+  "recommended_next_task": "Implement IdentityBinding as an explicit alignment input.",
+  "repeatable": true,
+  "gateway_freeze": [
+    6,
+    4,
+    8,
+    15,
+    58,
+    58,
+    117,
+    117
+  ],
+  "gateway_freeze_passed": true,
+  "notes": [
+    "Task 1.93 does not consume IdentityBinding in production alignment.",
+    "Optional protocol/port/endpoint/bus are descriptive, not identity."
+  ]
+}

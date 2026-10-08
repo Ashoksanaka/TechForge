@@ -1,0 +1,515 @@
+{
+  "schema_version": "ai_alias_eval_v1",
+  "source_artifact": "experiments/results/live_llm_pilot_20260918T233032Z.json",
+  "scenarios": [
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "proposals": [
+        {
+          "proposal_id": "p0:MCU:Physical fault injection on Gateway MCU to bypass security controls",
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "control",
+          "title": "Physical fault injection on Gateway MCU to bypass security controls",
+          "framework": "EMB3D",
+          "target": "MCU",
+          "attack_surface": null,
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_6",
+            "ev_7",
+            "ev_8"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": false,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p1:MCU:Side-channel analysis on Gateway MCU to extract cryptographic keys",
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "control",
+          "title": "Side-channel analysis on Gateway MCU to extract cryptographic keys",
+          "framework": "EMB3D",
+          "target": "MCU",
+          "attack_surface": null,
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_6",
+            "ev_7",
+            "ev_8"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": false,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p2:Handler:Denial of Service on Sensor Handler via malformed inputs",
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "control",
+          "title": "Denial of Service on Sensor Handler via malformed inputs",
+          "framework": "STRIDE",
+          "target": "Handler",
+          "attack_surface": null,
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_2",
+            "ev_3"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": true,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p3:Handler:Memory corruption and arbitrary code execution in Sensor Handler",
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "control",
+          "title": "Memory corruption and arbitrary code execution in Sensor Handler",
+          "framework": "STRIDE",
+          "target": "Handler",
+          "attack_surface": null,
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_2",
+            "ev_3"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": true,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p0:MCU:Fault Injection Attack on MCU to Bypass Security Controls",
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "tropic",
+          "title": "Fault Injection Attack on MCU to Bypass Security Controls",
+          "framework": "STRIDE+EMB3D",
+          "target": "MCU",
+          "attack_surface": null,
+          "knowledge_refs": [
+            "physical:fi_dbg",
+            "physical:jtag_reactivation"
+          ],
+          "evidence_refs": [
+            "ev_4"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": false,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p1:Handler:Denial of Service on Sensor Handler via Malformed Sensor Input",
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "tropic",
+          "title": "Denial of Service on Sensor Handler via Malformed Sensor Input",
+          "framework": "STRIDE",
+          "target": "Handler",
+          "attack_surface": "as_AS-004_flow_3",
+          "knowledge_refs": [
+            "physical:bus_tampering"
+          ],
+          "evidence_refs": [
+            "ev_2"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": false,
+          "framework_match": true,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "no_alias_match:surface_mismatch",
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p2:MCU:Bootloader Buffer Overflow leading to Arbitrary Code Execution",
+          "scenario_id": "connected_sensor_gateway",
+          "arm": "tropic",
+          "title": "Bootloader Buffer Overflow leading to Arbitrary Code Execution",
+          "framework": "STRIDE+EMB3D",
+          "target": "MCU",
+          "attack_surface": "as_AS-017_Flash",
+          "knowledge_refs": [
+            "software:code_exe"
+          ],
+          "evidence_refs": [
+            "ev_4",
+            "ev_17"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": false,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        }
+      ],
+      "counts": {
+        "strict_match_count": 0,
+        "reviewed_concept_match_count": 0,
+        "newly_resolved_count": 0,
+        "still_uncovered_count": 7,
+        "framework_mismatch_count": 0,
+        "target_mismatch_count": 0,
+        "surface_mismatch_count": 0
+      }
+    },
+    {
+      "scenario_id": "firmware_update",
+      "proposals": [
+        {
+          "proposal_id": "p0:Upd:Denial of Service on Firmware Update Manager",
+          "scenario_id": "firmware_update",
+          "arm": "control",
+          "title": "Denial of Service on Firmware Update Manager",
+          "framework": "STRIDE",
+          "target": "Upd",
+          "attack_surface": "as_AS-015_Upd__interface",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_1",
+            "ev_2"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": true,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p1:Upd:Information Disclosure of Firmware Binaries via Update Interface",
+          "scenario_id": "firmware_update",
+          "arm": "control",
+          "title": "Information Disclosure of Firmware Binaries via Update Interface",
+          "framework": "STRIDE",
+          "target": "Upd",
+          "attack_surface": "as_AS-015_Upd__interface",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_1",
+            "ev_2"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": true,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p2:Flash:Flash Memory Wear-out and Denial of Service",
+          "scenario_id": "firmware_update",
+          "arm": "control",
+          "title": "Flash Memory Wear-out and Denial of Service",
+          "framework": "STRIDE",
+          "target": "Flash",
+          "attack_surface": "as_AS-017_Flash",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_3",
+            "ev_4"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": true,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        }
+      ],
+      "counts": {
+        "strict_match_count": 0,
+        "reviewed_concept_match_count": 0,
+        "newly_resolved_count": 0,
+        "still_uncovered_count": 3,
+        "framework_mismatch_count": 0,
+        "target_mismatch_count": 0,
+        "surface_mismatch_count": 0
+      }
+    },
+    {
+      "scenario_id": "debug_interfaces",
+      "proposals": [
+        {
+          "proposal_id": "p0:MCU:Unauthorized MCU control and memory access via JTAG interface",
+          "scenario_id": "debug_interfaces",
+          "arm": "control",
+          "title": "Unauthorized MCU control and memory access via JTAG interface",
+          "framework": "STRIDE+EMB3D",
+          "target": "MCU",
+          "attack_surface": "as_AS-004_JTAG__interface",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_1"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "framework_mismatch",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": "gt_dbg_jtag_mcu",
+          "alias_id": "alias_jtag_mcu_dbg",
+          "canonical_concept": "Unauthorized debug access to the MCU over JTAG",
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": false,
+          "strict_concept_match": false,
+          "reviewed_alias_match": true,
+          "rejection_reasons": [
+            "no_alias_match:target_mismatch",
+            "alias_match_framework_mismatch"
+          ]
+        },
+        {
+          "proposal_id": "p1:MCU:Malicious command injection and firmware tampering on MCU via UART console",
+          "scenario_id": "debug_interfaces",
+          "arm": "control",
+          "title": "Malicious command injection and firmware tampering on MCU via UART console",
+          "framework": "STRIDE",
+          "target": "MCU",
+          "attack_surface": "as_AS-004_UART__interface",
+          "knowledge_refs": [],
+          "evidence_refs": [
+            "ev_2"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "alias_match",
+          "reviewed_concept_match": true,
+          "matched_ground_truth_id": "gt_dbg_uart_mcu",
+          "alias_id": "alias_uart_mcu_dbg",
+          "canonical_concept": "Unauthorized console access to the MCU over UART",
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": true,
+          "strict_concept_match": false,
+          "reviewed_alias_match": true,
+          "rejection_reasons": [
+            "no_alias_match:target_mismatch"
+          ]
+        },
+        {
+          "proposal_id": "p0:MCU:JTAG interface reactivation on MCU via physical fault injection",
+          "scenario_id": "debug_interfaces",
+          "arm": "tropic",
+          "title": "JTAG interface reactivation on MCU via physical fault injection",
+          "framework": "EMB3D",
+          "target": "MCU",
+          "attack_surface": "as_AS-004_JTAG__interface",
+          "knowledge_refs": [
+            "physical:jtag_reactivation"
+          ],
+          "evidence_refs": [
+            "ev_1"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": false,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        },
+        {
+          "proposal_id": "p1:MCU:Instruction skip fault injection on MCU to bypass UART console authentication",
+          "scenario_id": "debug_interfaces",
+          "arm": "tropic",
+          "title": "Instruction skip fault injection on MCU to bypass UART console authentication",
+          "framework": "EMB3D",
+          "target": "MCU",
+          "attack_surface": "as_AS-004_UART__interface",
+          "knowledge_refs": [
+            "physical:fi_dbg"
+          ],
+          "evidence_refs": [
+            "ev_2"
+          ],
+          "tropic_ids_in_evidence": false,
+          "strict_classification": "not_evaluable",
+          "alias_classification": "uncovered_concept",
+          "reviewed_concept_match": false,
+          "matched_ground_truth_id": null,
+          "alias_id": null,
+          "canonical_concept": null,
+          "target_match": true,
+          "surface_match": true,
+          "framework_match": false,
+          "strict_concept_match": false,
+          "reviewed_alias_match": false,
+          "rejection_reasons": [
+            "uncovered_concept",
+            "not_evaluable"
+          ]
+        }
+      ],
+      "counts": {
+        "strict_match_count": 0,
+        "reviewed_concept_match_count": 1,
+        "newly_resolved_count": 1,
+        "still_uncovered_count": 2,
+        "framework_mismatch_count": 1,
+        "target_mismatch_count": 0,
+        "surface_mismatch_count": 0
+      }
+    }
+  ],
+  "counts": {
+    "strict_match_count": 0,
+    "reviewed_concept_match_count": 1,
+    "newly_resolved_count": 1,
+    "still_uncovered_count": 12,
+    "framework_mismatch_count": 1,
+    "target_mismatch_count": 0,
+    "surface_mismatch_count": 0
+  },
+  "control": {
+    "arm": "control",
+    "strict_match_count": 0,
+    "reviewed_concept_match_count": 1,
+    "newly_resolved_count": 1,
+    "still_uncovered_count": 7,
+    "framework_mismatch_count": 1,
+    "target_mismatch_count": 0,
+    "surface_mismatch_count": 0,
+    "knowledge_associated": 0,
+    "alias_matches_with_knowledge_refs": 0,
+    "alias_matches_without_knowledge_refs": 1
+  },
+  "tropic": {
+    "arm": "tropic",
+    "strict_match_count": 0,
+    "reviewed_concept_match_count": 0,
+    "newly_resolved_count": 0,
+    "still_uncovered_count": 5,
+    "framework_mismatch_count": 0,
+    "target_mismatch_count": 0,
+    "surface_mismatch_count": 0,
+    "knowledge_associated": 5,
+    "alias_matches_with_knowledge_refs": 0,
+    "alias_matches_without_knowledge_refs": 0
+  },
+  "declared_winner": false,
+  "notes": [
+    "Reviewed-concept coverage under explicit aliases. Not confirmed vulnerabilities.",
+    "Strict matcher results are unchanged. Alias matches are not a TROPIC quality score."
+  ]
+}

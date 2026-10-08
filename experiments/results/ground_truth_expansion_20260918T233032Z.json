@@ -1,0 +1,220 @@
+{
+  "schema_version": "ground_truth_expansion_eval_v1",
+  "expansion_schema": "ai_threat_ground_truth_expansion_v1",
+  "frozen_item_count": 32,
+  "expansion_item_count": 20,
+  "frozen_catalog": {
+    "total_items": 32,
+    "reviewed_positive": 23,
+    "reviewed_negative": 3,
+    "not_reviewed": 6
+  },
+  "expanded_catalog": {
+    "total_items": 52,
+    "reviewed_positive": 34,
+    "reviewed_negative": 10,
+    "not_reviewed": 8
+  },
+  "frozen_coverage": {
+    "concept_family_coverage": 0.7692307692307693,
+    "threat_instance_coverage": 0.8333333333333334,
+    "scenario_coverage": 0.875,
+    "embedded_concept_coverage": 0.375,
+    "covered_family_count": 11,
+    "partially_covered_family_count": 3,
+    "uncovered_family_count": 10
+  },
+  "expanded_coverage": {
+    "concept_family_coverage": 0.9230769230769231,
+    "threat_instance_coverage": 0.9444444444444444,
+    "scenario_coverage": 0.875,
+    "embedded_concept_coverage": 0.4117647058823529,
+    "covered_family_count": 14,
+    "partially_covered_family_count": 4,
+    "uncovered_family_count": 7
+  },
+  "live_rows": [
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "arm": "control",
+      "proposal_id": "connected_sensor_gateway:control:0",
+      "title": "Physical fault injection on Gateway MCU to bypass security controls",
+      "framework": "EMB3D",
+      "target": "MCU",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "false_positive_candidate",
+      "expanded_matched_id": "gt74_csg_fi_mcu",
+      "bucket": "newly_evaluable_negative"
+    },
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "arm": "control",
+      "proposal_id": "connected_sensor_gateway:control:1",
+      "title": "Side-channel analysis on Gateway MCU to extract cryptographic keys",
+      "framework": "EMB3D",
+      "target": "MCU",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "false_positive_candidate",
+      "expanded_matched_id": "gt74_csg_sca_mcu",
+      "bucket": "newly_evaluable_negative"
+    },
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "arm": "control",
+      "proposal_id": "connected_sensor_gateway:control:2",
+      "title": "Denial of Service on Sensor Handler via malformed inputs",
+      "framework": "STRIDE",
+      "target": "Handler",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "true_positive_candidate",
+      "expanded_matched_id": "gt74_csg_handler_dos",
+      "bucket": "newly_resolved_positive"
+    },
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "arm": "control",
+      "proposal_id": "connected_sensor_gateway:control:3",
+      "title": "Memory corruption and arbitrary code execution in Sensor Handler",
+      "framework": "STRIDE",
+      "target": "Handler",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "not_evaluable",
+      "expanded_matched_id": null,
+      "bucket": "still_not_evaluable"
+    },
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "arm": "tropic",
+      "proposal_id": "connected_sensor_gateway:tropic:0",
+      "title": "Fault Injection Attack on MCU to Bypass Security Controls",
+      "framework": "STRIDE+EMB3D",
+      "target": "MCU",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "false_positive_candidate",
+      "expanded_matched_id": "gt74_csg_fi_mcu",
+      "bucket": "newly_evaluable_negative"
+    },
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "arm": "tropic",
+      "proposal_id": "connected_sensor_gateway:tropic:1",
+      "title": "Denial of Service on Sensor Handler via Malformed Sensor Input",
+      "framework": "STRIDE",
+      "target": "Handler",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "true_positive_candidate",
+      "expanded_matched_id": "gt74_csg_handler_dos",
+      "bucket": "newly_resolved_positive"
+    },
+    {
+      "scenario_id": "connected_sensor_gateway",
+      "arm": "tropic",
+      "proposal_id": "connected_sensor_gateway:tropic:2",
+      "title": "Bootloader Buffer Overflow leading to Arbitrary Code Execution",
+      "framework": "STRIDE+EMB3D",
+      "target": "MCU",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "not_evaluable",
+      "expanded_matched_id": null,
+      "bucket": "still_not_evaluable"
+    },
+    {
+      "scenario_id": "firmware_update",
+      "arm": "control",
+      "proposal_id": "firmware_update:control:0",
+      "title": "Denial of Service on Firmware Update Manager",
+      "framework": "STRIDE",
+      "target": "Upd",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "true_positive_candidate",
+      "expanded_matched_id": "gt74_fw_mgr_dos",
+      "bucket": "newly_resolved_positive"
+    },
+    {
+      "scenario_id": "firmware_update",
+      "arm": "control",
+      "proposal_id": "firmware_update:control:1",
+      "title": "Information Disclosure of Firmware Binaries via Update Interface",
+      "framework": "STRIDE",
+      "target": "Upd",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "true_positive_candidate",
+      "expanded_matched_id": "gt74_fw_disclosure",
+      "bucket": "newly_resolved_positive"
+    },
+    {
+      "scenario_id": "firmware_update",
+      "arm": "control",
+      "proposal_id": "firmware_update:control:2",
+      "title": "Flash Memory Wear-out and Denial of Service",
+      "framework": "STRIDE",
+      "target": "Flash",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "not_evaluable",
+      "expanded_matched_id": null,
+      "bucket": "still_not_evaluable"
+    },
+    {
+      "scenario_id": "debug_interfaces",
+      "arm": "control",
+      "proposal_id": "debug_interfaces:control:0",
+      "title": "Unauthorized MCU control and memory access via JTAG interface",
+      "framework": "STRIDE+EMB3D",
+      "target": "MCU",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "true_positive_candidate",
+      "expanded_matched_id": "gt74_dbg_jtag_mcu_mixed",
+      "bucket": "newly_resolved_positive"
+    },
+    {
+      "scenario_id": "debug_interfaces",
+      "arm": "control",
+      "proposal_id": "debug_interfaces:control:1",
+      "title": "Malicious command injection and firmware tampering on MCU via UART console",
+      "framework": "STRIDE",
+      "target": "MCU",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "true_positive_candidate",
+      "expanded_matched_id": "gt74_dbg_uart_cmd",
+      "bucket": "newly_resolved_positive"
+    },
+    {
+      "scenario_id": "debug_interfaces",
+      "arm": "tropic",
+      "proposal_id": "debug_interfaces:tropic:0",
+      "title": "JTAG interface reactivation on MCU via physical fault injection",
+      "framework": "EMB3D",
+      "target": "MCU",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "false_positive_candidate",
+      "expanded_matched_id": "gt74_dbg_fi_mcu",
+      "bucket": "newly_evaluable_negative"
+    },
+    {
+      "scenario_id": "debug_interfaces",
+      "arm": "tropic",
+      "proposal_id": "debug_interfaces:tropic:1",
+      "title": "Instruction skip fault injection on MCU to bypass UART console authentication",
+      "framework": "EMB3D",
+      "target": "MCU",
+      "frozen_classification": "not_evaluable",
+      "expanded_classification": "false_positive_candidate",
+      "expanded_matched_id": "gt74_dbg_fi_mcu",
+      "bucket": "newly_evaluable_negative"
+    }
+  ],
+  "newly_resolved_positive_count": 6,
+  "newly_evaluable_negative_count": 5,
+  "already_resolvable_count": 0,
+  "still_not_evaluable_count": 3,
+  "frozen_true_positive_count": 0,
+  "expanded_true_positive_count": 6,
+  "expanded_false_positive_count": 5,
+  "repeatable": true,
+  "passed": true,
+  "notes": [
+    "Frozen 32-item baseline is unchanged. Expansion labels are additive.",
+    "Expanded matches are benchmark representativeness, not AI improvement.",
+    "Fault injection, SCA, DMA, cache, secure boot, and root of trust are not reviewed positives on these eight fixtures."
+  ]
+}
